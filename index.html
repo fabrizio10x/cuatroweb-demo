@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="dark scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,26 +13,61 @@
 
   <link
     rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230B0B0D'/%3E%3Ctext x='10' y='30' fill='%237DE6DC' font-size='30' font-family='sans-serif'%3E4%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23050B0E'/%3E%3Ctext x='10' y='30' fill='%232DD4BF' font-size='30' font-weight='bold' font-family='sans-serif'%3E4%3C/text%3E%3C/svg%3E"
   >
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
 
-  <style>
-    /* =====================================================
-       IDENTIDAD
-       ===================================================== */
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#050B0E',
+              900: '#0A1418',
+              850: '#0F1D22',
+            },
+            aqua: {
+              DEFAULT: '#2DD4BF',
+              deep: '#14B8A6',
+              mint: '#5EEAD4',
+            }
+          }
+        }
+      }
+    };
+  </script>
 
+  <style>
     :root {
-      --black: #001b1b;
-      --white: #effbf8;
-      --gray: #a5bfbd;
-      --lime: #7de6dc;
-      --pink: #f4d5f8;
+      --bg-obsidian: #050B0E;
+      --bg-petroleum: #0A1418;
+      --surface-glass: rgba(15, 29, 34, 0.7);
+      --border-aqua: rgba(45, 212, 191, 0.18);
+      --aqua: #2DD4BF;
+      --aqua-deep: #14B8A6;
+      --mint: #5EEAD4;
+      --cubie-size: 52px;
+      --cubie-step: 56px;
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --cubie-size: 38px;
+        --cubie-step: 41px;
+      }
     }
 
     * {
@@ -40,3155 +75,2241 @@
     }
 
     html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 96px;
     }
 
     body {
       margin: 0;
       overflow-x: clip;
-      background: var(--black);
-      color: var(--white);
-      font-family: Manrope, Arial, sans-serif;
-      font-size: 16px;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
-
-    a:focus-visible,
-    button:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid var(--lime);
-      outline-offset: 5px;
-    }
-
-    p {
-      font-weight: 400;
-    }
-
-    h2 {
-      margin: 30px 0 55px;
-      font-size: clamp(40px, 4.5vw, 68px);
-      font-weight: 600;
-      letter-spacing: -.04em;
-      line-height: 1.12;
-    }
-
-    h3 {
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -.025em;
-      line-height: 1.3;
-    }
-
-    .eyebrow {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      line-height: 1.7;
-    }
-
-    .section {
-      padding: 95px 6%;
-      scroll-margin-top: 20px;
-    }
-
-    .section-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .section-top p {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .light {
-      background: #edf8f5;
-      color: #002925;
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      margin-top: 30px;
-    }
-
-    .split h2 {
-      margin-top: 0;
-    }
-
-    .split p {
-      color: var(--gray);
-      line-height: 1.75;
-    }
-
-    .split .lead {
-      margin-top: 0;
-      color: var(--white);
-      font-size: 28px;
-      line-height: 1.4;
+      background-color: var(--bg-obsidian);
+      color: #EFFBF8;
+      font-family: 'Manrope', system-ui, sans-serif;
     }
 
     /* =====================================================
-       HEADER Y LOGO
+       ARCHITECTURAL GRID & LIQUID MESH ORBS (MONOPO & DALA)
        ===================================================== */
-
-    header {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 105px;
-      padding: 0 6%;
-      background: #003e3c;
-      border-bottom: 1px solid #a9efe41c;
+    .arch-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
     }
 
-    header .brand,
-    footer .brand {
-      position: relative;
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      width: 210px;
-      height: 46px;
-      overflow: visible;
-    }
-
-    header .brand img,
-    footer .brand img {
-      position: static;
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      margin: 0;
-      object-fit: contain;
-      object-position: left center;
-      transform: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 34px;
-      color: #c3c3c8;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    nav a:hover {
-      color: #a6fff2;
-    }
-
-    /* =====================================================
-       BOTONES
-       ===================================================== */
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 25px;
-      border: 0;
-      border-radius: 9px;
-      background: linear-gradient(
-        105deg,
-        #c8fff6 0%,
-        #e7fcf6 65%,
-        #f4d5f8 100%
-      );
-      color: #002925;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform .25s, box-shadow .25s;
-    }
-
-    .button:hover {
-      background: linear-gradient(105deg, #dcfff9, #f9e6fc);
-      box-shadow: 0 6px 30px #7de6dc20;
-      transform: translateY(-3px);
-    }
-
-    .small {
-      padding: 13px 24px;
-      font-size: 14px;
-    }
-
-    .secondary {
-      background: transparent;
-      color: var(--white);
-      border: 1px solid #ffffff60;
-    }
-
-    .secondary:hover {
-      background: #ffffff15;
-    }
-
-    /* =====================================================
-       HERO
-       ===================================================== */
-
-    .hero {
-      position: relative;
-      isolation: isolate;
-      min-height: 700px;
-      padding: 75px 6% 120px;
-      overflow: hidden;
-      background:
-        radial-gradient(
-          ellipse at 85% 65%,
-          #007a7880,
-          transparent 48%
-        ),
-        linear-gradient(
-          120deg,
-          #001b1b 20%,
-          #002d2b 100%
-        );
-    }
-
-    .hero::before {
-      content: "";
+    .liquid-orb {
       position: absolute;
-      inset: 0;
-      z-index: -1;
+      border-radius: 9999px;
+      filter: blur(95px);
       pointer-events: none;
-      background:
-        radial-gradient(
-          ellipse at 77% 70%,
-          #17483a38,
-          transparent 48%
-        ),
-        radial-gradient(
-          ellipse at 60% 35%,
-          #112e261f,
-          transparent 60%
-        );
+      will-change: transform, opacity;
     }
 
-    .hero > .eyebrow,
-    .hero > h1,
-    .hero > .hero-bottom {
-      position: relative;
-      z-index: 2;
-      max-width: 59%;
-      pointer-events: none;
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -10%;
+      right: 4%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, rgba(20, 184, 166, 0.05) 60%, transparent 100%);
+      animation: liquidFloatA 18s ease-in-out infinite alternate;
     }
 
-    .hero > .eyebrow {
-      display: inline-block;
-      max-width: none;
-      padding: 8px 14px;
-      border: 1px solid #76d9cd40;
-      border-radius: 30px;
-      background: #003e3c80;
-      color: #c4eee7;
-      font-size: 10px;
-      letter-spacing: .12em;
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      bottom: -8%;
+      left: -6%;
+      background: radial-gradient(circle, rgba(14, 116, 144, 0.28) 0%, rgba(10, 20, 24, 0.05) 65%, transparent 100%);
+      animation: liquidFloatB 22s ease-in-out infinite alternate;
     }
 
-    .hero > .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 5px;
-      height: 5px;
-      margin-right: 10px;
-      border: 1px solid #a4c8b0;
-      border-radius: 50%;
+    .orb-3 {
+      width: 340px;
+      height: 340px;
+      top: 38%;
+      left: 44%;
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.14) 0%, transparent 70%);
+      animation: liquidFloatA 15s ease-in-out infinite alternate-reverse;
     }
 
-    .hero h1 {
-      margin: 30px 0 25px;
-      font-size: clamp(48px, 5vw, 75px);
-      font-weight: 600;
-      letter-spacing: -.045em;
-      line-height: 1.1;
-    }
-
-    .hero-line {
-      display: block !important;
-      color: var(--white) !important;
-    }
-
-    .hero-line:first-child {
-      color: #858b89 !important;
-    }
-
-    .hero-line.accent-line,
-    .hero-line:last-child {
-      color: #effbf8 !important;
-    }
-
-    .hero-bottom {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .hero-bottom p {
-      max-width: 440px;
-      margin: 0 0 22px;
-      color: #a7b0ab;
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 8px;
-      pointer-events: auto;
-    }
-
-    .hero .button {
-      padding: 16px 24px;
-      font-size: 14px;
-    }
-
-    .hero .button.secondary {
-      padding-left: 10px;
-      background: transparent;
-      color: #effbf8;
-      border: 1px solid #b4e7df55;
-    }
-
-    .hero .button.secondary:hover {
-      background: #9de9dc12;
-      color: white;
-      box-shadow: none;
-    }
-
-    .hero-footnote {
-      position: absolute;
-      right: 6%;
-      bottom: 25px;
-      left: 6%;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 22px;
-      color: #a5bfbd;
-      font-size: 11px;
-      letter-spacing: .1em;
-    }
-
-    .hero-footnote a {
-      color: #d5d9cc;
-      font-size: 12px;
-      letter-spacing: 0;
-    }
-
-    .vertical {
-      display: none;
-    }
-
-    /* =====================================================
-       HERO: PIEZAS DE CRISTAL
-       ===================================================== */
-
-    .glass-scene {
-      position: absolute;
-      z-index: 1;
-      pointer-events: none;
-      perspective: 1400px;
-    }
-
-    .slab-scene {
-      top: 70px;
-      right: -8%;
-      bottom: auto;
-      left: auto;
-      width: 67%;
-      height: 590px;
-      overflow: visible;
-      opacity: 1;
-      transform: none;
-    }
-
-    .slab-scene::after {
-      content: "";
-      position: absolute;
-      bottom: 65px;
-      left: 35%;
-      z-index: -1;
-      width: 45%;
-      height: 100px;
-      border-radius: 50%;
-      background: #52bfa526;
-      filter: blur(50px);
-    }
-
-    .signal-trails {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      opacity: .8;
-      filter: drop-shadow(0 0 5px #66cf9a0a);
-    }
-
-    .slab-assembly {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      transform:
-        rotateX(var(--tilt-x, 0deg))
-        rotateY(var(--tilt-y, 0deg));
-      transition: transform 1.2s ease;
-    }
-
-    .solid-slab {
-      position: absolute;
-      width: 185px;
-      height: 185px;
-      transform-style: preserve-3d;
-      --sx: 0px;
-      --sz: 0px;
-      animation: slab-drift 12s ease-in-out infinite;
-    }
-
-    .slab-code {
-      top: 57%;
-      left: 33%;
-      opacity: .65;
-      --sz: -50px;
-      animation-delay: -4s;
-    }
-
-    .slab-main {
-      top: 47%;
-      left: 48%;
-      z-index: 3;
-      --sz: 45px;
-      animation-delay: -1s;
-    }
-
-    .slab-network {
-      top: 59%;
-      left: 66%;
-      opacity: .48;
-      --sz: -20px;
-      animation-delay: -8s;
-    }
-
-    .slab-face {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 1px solid #a2e4ce50;
-      border-radius: 22px;
-      background: linear-gradient(
-        145deg,
-        #6da3936b,
-        #265345b3 30%,
-        #102c25ed 80%
-      );
-      background-position:
-        var(--reflection-x, 50%)
-        var(--reflection-y, 50%);
-      color: #b9f7e8;
-      box-shadow:
-        inset 0 2px 2px #d0fff840,
-        inset 0 -1px 2px #1b5445,
-        0 25px 45px #0008;
-      backdrop-filter: blur(5px);
-      transform: translateZ(12px);
-      transition: box-shadow 1.2s ease;
-    }
-
-    .slab-face::after {
-      content: "";
-      position: absolute;
-      inset: -100%;
-      background: linear-gradient(
-        110deg,
-        transparent 42%,
-        #b2f4dd25 49%,
-        transparent 56%
-      );
-      transform: translateX(-35%);
-      animation: slab-light 10s ease-in-out infinite;
-    }
-
-    .slab-face svg {
-      width: 58%;
-      height: 58%;
-      color: #77bba3;
-      opacity: .8;
-      filter: drop-shadow(0 2px 0 #061910);
-    }
-
-    .slab-main .slab-face {
-      border-color: #9ce2c470;
-      background: linear-gradient(
-        145deg,
-        #9ad8c59c,
-        #356e5abf 30%,
-        #123d2fe8 70%
-      );
-      box-shadow:
-        inset 0 2px 2px #d0fff840,
-        inset 0 -1px 2px #1b5445,
-        0 25px 45px #0008,
-        0 0 40px #5dcba10b;
-    }
-
-    .slab-main .slab-face svg {
-      color: #9cccb5;
-    }
-
-    .slab-edge {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #1a3d30, #061410);
-      box-shadow:
-        0 15px 0 #071a13,
-        0 16px 1px #72ae8920,
-        0 40px 40px #0007;
-      transform: translateZ(-4px);
-    }
-
-    .scene-paused .solid-slab,
-    .scene-paused .slab-face::after {
-      animation-play-state: paused;
-    }
-
-    @keyframes slab-drift {
-      0%,
-      100% {
-        transform:
-          translate3d(0, 0, var(--sz))
-          rotateX(45deg)
-          rotateY(-12deg)
-          rotateZ(-28deg);
+    @keyframes liquidFloatA {
+      0% {
+        transform: translate3d(-25px, -15px, 0) scale(0.95);
+        opacity: 0.75;
       }
-
       50% {
-        transform:
-          translate3d(0, -12px, var(--sz))
-          rotateX(49deg)
-          rotateY(-9deg)
-          rotateZ(-25deg);
-      }
-    }
-
-    @keyframes slab-light {
-      0%,
-      15%,
-      100% {
-        transform: translateX(-35%);
-        opacity: 0;
-      }
-
-      35%,
-      65% {
         opacity: 1;
       }
+      100% {
+        transform: translate3d(35px, 28px, 0) scale(1.1);
+        opacity: 0.8;
+      }
+    }
 
-      80% {
-        transform: translateX(35%);
-        opacity: 0;
+    @keyframes liquidFloatB {
+      0% {
+        transform: translate3d(20px, 25px, 0) scale(1.05);
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(-30px, -20px, 0) scale(0.92);
+        opacity: 0.9;
       }
     }
 
     /* =====================================================
-       HERO: LUCES, PARTÍCULAS Y SEÑALES
+       GLASS SURFACES & SPOTLIGHT CARDS (RESEND & VIVID)
        ===================================================== */
-
-    .hero-atmosphere {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-      mask-image: none;
-      -webkit-mask-image: none;
+    .glass-panel {
+      background: rgba(15, 29, 34, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(45, 212, 191, 0.18);
     }
 
-    .ambient-light {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      will-change: transform;
+    .spotlight-card {
+      position: relative;
+      background: rgba(15, 29, 34, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(45, 212, 191, 0.16);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .light-a {
-      top: 5%;
-      left: 50%;
-      width: 60%;
-      height: 110%;
-      background: radial-gradient(
-        ellipse,
-        #00bfc354,
-        transparent 65%
-      );
-      animation: ambient-drift 22s ease-in-out infinite alternate;
-    }
-
-    .light-b {
-      top: 24%;
-      left: 55%;
-      width: 50%;
-      height: 60%;
-      opacity: .5;
-      background: radial-gradient(
-        ellipse,
-        #1d8b7b30,
-        transparent 65%
-      );
-      animation:
-        ambient-drift-secondary 28s ease-in-out infinite alternate;
-    }
-
-    .hero-grain {
-      position: absolute;
-      inset: 0;
-      background-image: url("assets/hero-grain.svg");
-      background-repeat: repeat;
-      opacity: .055;
-      mix-blend-mode: soft-light;
-    }
-
-    .signal-pulse {
-      stroke-dasharray: 22 978;
-      stroke-dashoffset: 1000;
-      stroke-linecap: round;
-      opacity: 0;
-      animation: signal-flow 14s linear infinite;
-    }
-
-    .signal-pulse.pulse-3 {
-      animation-delay: -4.5s;
-      animation-duration: 17s;
-    }
-
-    .signal-pulse.pulse-6 {
-      animation-delay: -9s;
-      animation-duration: 19s;
-    }
-
-    .data-constellation {
-      position: absolute;
-      inset: 0;
-      display: block;
-      pointer-events: none;
-    }
-
-    .data-point {
-      position: absolute;
-      top: var(--point-y);
-      left: var(--point-x);
-      width: 2px;
-      height: 2px;
-      border-radius: 50%;
-      background: #bedbd0;
-      box-shadow: 0 0 7px #b4ffca30;
-      opacity: .3;
-      will-change: opacity;
-      animation:
-        node-breathe
-        var(--point-duration)
-        ease-in-out
-        var(--point-delay)
-        infinite;
-    }
-
-    .data-point:nth-child(3n) {
-      background: #7de6dc;
-      box-shadow: 0 0 10px #7de6dc40;
-    }
-
-    .star-point {
-      width: 3px;
-      height: 3px;
-      background: #d1eddd;
-    }
-
-    .star-point::before,
-    .star-point::after {
+    .spotlight-card::before {
       content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+        rgba(45, 212, 191, 0.55),
+        rgba(94, 234, 212, 0.12) 40%,
+        transparent 70%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+        rgba(45, 212, 191, 0.11),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.75), 0 0 30px rgba(45, 212, 191, 0.08);
+    }
+
+    /* =====================================================
+       3D RUBIK'S CUBE ARCHITECTURE (CSS 3D PRESERVE-3D)
+       ===================================================== */
+    .rubik-stage {
+      perspective: 1100px;
+      user-select: none;
+    }
+
+    .rubik-tilt-wrapper {
+      transform-style: preserve-3d;
+      transform: rotateX(var(--cube-tilt-x, -24deg)) rotateY(var(--cube-tilt-y, -36deg));
+      transition: transform 0.25s ease-out;
+    }
+
+    .rubik-spin-container {
+      position: relative;
+      width: calc(var(--cubie-step) * 3);
+      height: calc(var(--cubie-step) * 3);
+      transform-style: preserve-3d;
+    }
+
+    .rubik-layer {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cubie {
       position: absolute;
       top: 50%;
       left: 50%;
-      background: linear-gradient(
-        transparent,
-        #a6dabf,
-        transparent
-      );
-      transform: translate(-50%, -50%);
+      width: var(--cubie-size);
+      height: var(--cubie-size);
+      margin-top: calc(var(--cubie-size) / -2);
+      margin-left: calc(var(--cubie-size) / -2);
+      transform-style: preserve-3d;
     }
 
-    .star-point::before {
-      width: 1px;
-      height: 11px;
-    }
-
-    .star-point::after {
-      width: 11px;
-      height: 1px;
-      background: linear-gradient(
-        to right,
-        transparent,
-        #a6dabf,
-        transparent
-      );
-    }
-
-    .data-lightbeam {
+    .cubie-face {
       position: absolute;
-      top: -650px;
-      left: 65%;
-      display: block;
-      width: 170px;
-      height: 1000px;
-      background: linear-gradient(
-        to right,
-        transparent 20%,
-        #7de6dc03 40%,
-        #7de6dc13 49%,
-        #d2fff50a 52%,
-        transparent 72%
-      );
-      opacity: .5;
-      filter: blur(9px);
-      transform: rotate(48deg);
-      transform-origin: center;
-      pointer-events: none;
-      animation: beam-shift 24s ease-in-out infinite alternate;
+      inset: 0;
+      border-radius: 7px;
+      backface-visibility: visible;
+      overflow: hidden;
     }
 
-    .data-lightbeam::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 49%;
-      width: 1px;
-      background: linear-gradient(
-        transparent,
-        #d9f7b530,
-        transparent
-      );
+    /* Matte Obsidian + Neon Aqua Circuit Face */
+    .face-obsidian {
+      background: linear-gradient(145deg, #0c191e 0%, #050b0e 100%);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      box-shadow:
+        inset 0 0 12px rgba(45, 212, 191, 0.14),
+        0 0 10px rgba(5, 11, 14, 0.8);
     }
 
-    .effects-paused .ambient-light,
-    .effects-paused .signal-pulse,
-    .effects-paused .solid-slab,
-    .effects-paused .slab-face::after,
-    .effects-paused .data-point,
-    .effects-paused .data-lightbeam {
+    /* Translucent Frosted Aqua Crystal Face */
+    .face-crystal {
+      background: linear-gradient(
+        135deg,
+        rgba(94, 234, 212, 0.28) 0%,
+        rgba(45, 212, 191, 0.12) 50%,
+        rgba(10, 20, 24, 0.65) 100%
+      );
+      border: 1px solid rgba(94, 234, 212, 0.65);
+      box-shadow:
+        inset 0 1px 4px rgba(255, 255, 255, 0.35),
+        inset 0 0 16px rgba(45, 212, 191, 0.3),
+        0 0 18px rgba(45, 212, 191, 0.2);
+    }
+
+    /* Internal Dark Core Face */
+    .face-inner {
+      background: #04090b;
+      border: 1px solid rgba(45, 212, 191, 0.1);
+    }
+
+    .face-front  { transform: translateZ(calc(var(--cubie-size) / 2)); }
+    .face-back   { transform: rotateY(180deg) translateZ(calc(var(--cubie-size) / 2)); }
+    .face-right  { transform: rotateY(90deg) translateZ(calc(var(--cubie-size) / 2)); }
+    .face-left   { transform: rotateY(-90deg) translateZ(calc(var(--cubie-size) / 2)); }
+    .face-top    { transform: rotateX(90deg) translateZ(calc(var(--cubie-size) / 2)); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(calc(var(--cubie-size) / 2)); }
+
+    /* AuthKit Floating Tags around the Cube */
+    .cube-pill {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cube-pill.pill-active {
+      border-color: rgba(45, 212, 191, 0.85);
+      background: rgba(15, 29, 34, 0.94);
+      box-shadow: 0 0 28px rgba(45, 212, 191, 0.32), inset 0 0 12px rgba(45, 212, 191, 0.18);
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .cube-pill.pill-active .pill-dot {
+      background-color: #2DD4BF;
+      box-shadow: 0 0 10px #2DD4BF;
+    }
+
+    /* =====================================================
+       MARQUEE INFINITE TICKER
+       ===================================================== */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .animate-marquee-infinite {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .animate-marquee-infinite:hover {
       animation-play-state: paused;
     }
 
-    @keyframes ambient-drift {
-      0% {
-        transform: translate3d(-7%, -3%, 0) scale(.94);
-        opacity: .55;
-      }
-
-      50% {
-        opacity: .85;
-      }
-
-      100% {
-        transform: translate3d(8%, 8%, 0) scale(1.08);
-        opacity: .65;
-      }
-    }
-
-    @keyframes ambient-drift-secondary {
-      from {
-        transform: translate3d(5%, 7%, 0) scale(1);
-      }
-
-      to {
-        transform: translate3d(-12%, -8%, 0) scale(1.12);
-      }
-    }
-
-    @keyframes signal-flow {
-      0% {
-        stroke-dashoffset: 1000;
-        opacity: 0;
-      }
-
-      12% {
-        opacity: 0;
-      }
-
-      23%,
-      70% {
-        opacity: .6;
-      }
-
-      88%,
-      100% {
-        stroke-dashoffset: 0;
-        opacity: 0;
-      }
-    }
-
-    @keyframes node-breathe {
-      0%,
-      100% {
-        opacity: .15;
-        transform: translate3d(0, 0, 0);
-      }
-
-      45% {
-        opacity: .58;
-      }
-
-      65% {
-        opacity: .28;
-        transform: translate3d(2px, -6px, 0);
-      }
-    }
-
-    @keyframes beam-shift {
-      0% {
-        transform: translateX(-35px) rotate(48deg);
-        opacity: .35;
-      }
-
-      50% {
-        opacity: .65;
-      }
-
-      100% {
-        transform: translateX(65px) rotate(43deg);
-        opacity: .42;
-      }
-    }
-
     /* =====================================================
-       CLIENTES
+       DALA & VIVID UNFOLD / SCALE REVEAL ON SCROLL
        ===================================================== */
-
-    .clients {
-      padding: 25px 6% 55px;
-      background: #001b1b;
-      text-align: left;
-    }
-
-    .clients > .eyebrow,
-    .clients > .client-note {
-      display: none;
-    }
-
-    .clients h2 {
-      margin: 0 0 18px;
-      color: var(--gray);
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0;
-      line-height: 1.5;
-    }
-
-    .clients h2 br {
-      display: none;
-    }
-
-    .client-logos {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .real-clients {
-      gap: 45px;
-      max-width: 1100px;
-      margin: 0;
-    }
-
-    .real-clients a {
-      padding: 12px 0;
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -.04em;
-    }
-
-    .real-clients a > span {
-      display: block;
-      margin-top: 8px;
-      color: #909098;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: .08em;
-    }
-
-    .real-clients a:hover {
-      color: var(--lime);
-    }
-
-    /* =====================================================
-       SERVICIOS
-       ===================================================== */
-
-    .web-services {
-      padding-top: 100px;
-      padding-bottom: 80px;
-      background: #111310;
-    }
-
-    .section-intro {
-      max-width: 700px;
-      margin-top: -20px;
-      margin-bottom: 45px;
-      color: var(--gray);
-      line-height: 1.8;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid #ffffff20;
-      border-left: 1px solid #ffffff20;
-    }
-
-    .feature-grid article {
-      padding: 38px;
-      border-right: 1px solid #ffffff20;
-      border-bottom: 1px solid #ffffff20;
-      border-radius: 0;
-      background: transparent;
-      transition: background .4s;
-    }
-
-    .feature-grid article:hover {
-      background: #1b2016;
-    }
-
-    .feature-icon {
-      display: inline-block;
-      padding: 0;
-      color: #93939b;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .feature-grid h3 {
-      margin-top: 28px;
-      font-size: 24px;
-    }
-
-    .feature-grid p {
-      color: var(--gray);
-      font-size: 16px;
-      line-height: 1.7;
-    }
-
-    .feature-label {
-      display: block;
-      margin-top: 25px;
-      padding-top: 18px;
-      color: var(--lime);
-      font-size: 12px;
-      letter-spacing: .06em;
-      line-height: 1.7;
-    }
-
-    /* =====================================================
-       MARQUESINA
-       ===================================================== */
-
-    .marquee {
-      padding: 35px 0 55px;
-      overflow: hidden;
-      background: #002724;
-      pointer-events: none;
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: none !important;
-    }
-
-    .marquee-track span {
-      padding-right: 20px;
-      color: #baf9eb;
-      font-size: clamp(65px, 10vw, 155px);
-      font-weight: 800;
-      letter-spacing: -.055em;
-      line-height: 1;
-      white-space: nowrap;
-      opacity: .045;
-    }
-
-    /* =====================================================
-       PROYECTOS
-       ===================================================== */
-
-    .real-project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 50px 36px;
-    }
-
-    .real-project-grid > .project:last-child {
-      grid-column: auto;
-      width: 100%;
-      max-width: none;
-      margin: 0;
-    }
-
-    .project[hidden] {
-      display: none;
-    }
-
-    .portfolio-cover {
-      position: relative;
-      display: block;
-      height: 420px;
-      min-height: 0;
-      padding: 45px;
-      overflow: hidden;
-      border: 1px solid #d6fff018;
-      border-radius: 3px;
-      background: #e4e1da;
-      perspective: 1000px;
-      transition: transform .2s;
-    }
-
-    .portfolio-cover:hover {
-      transform: none;
-    }
-
-    .portfolio-cover.horizons {
-      background: #d5dee2;
-    }
-
-    .portfolio-cover.diana {
-      height: 420px;
-      background: #d8d2e1;
-    }
-
-    .portfolio-cover.restaurant {
-      background: #d9cec1;
-    }
-
-    .portfolio-cover.divino-project {
-      display: block;
-      padding: 45px;
-      background: #dce8ee;
-    }
-
-    .theatre {
-      color: #fff5e6;
-    }
-
-    .horizons {
-      color: #e9f2f5;
-    }
-
-    .diana {
-      color: #40294d;
-    }
-
-    .project-browser {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 10px 12px;
-      border-radius: 7px 7px 0 0;
-      background: #202024;
-      color: #b8b8bd;
-      box-shadow: 0 15px 40px #0002;
-      transform: rotateX(3deg);
-    }
-
-    .project-browser > span {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #626269;
-    }
-
-    .project-browser small {
-      margin-left: 12px;
-      font-size: 11px;
-      letter-spacing: .03em;
-    }
-
-    .project-shot {
-      height: 320px;
-      overflow: hidden;
-      border-radius: 0 0 6px 6px;
-      box-shadow: 0 25px 45px #0002;
-    }
-
-    .project-shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-      transform: translateY(0);
-      transition: transform 1s cubic-bezier(.2, .65, .3, 1);
-    }
-
-    .portfolio-cover:hover .project-shot img,
-    .portfolio-cover:focus .project-shot img {
-      transform: translateY(-18%);
-    }
-
-    .project-visit {
-      position: absolute;
-      right: 20px;
-      bottom: 18px;
-      padding: 12px 18px;
-      border-radius: 30px;
-      background: var(--black);
-      color: white;
-      font-size: 12px;
+    .reveal-unfold {
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity .3s, transform .3s;
-    }
-
-    .portfolio-cover:hover .project-visit,
-    .portfolio-cover:focus-visible .project-visit {
-      opacity: 1;
-      transform: none;
-    }
-
-    .project-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .project-meta h3 {
-      margin: 20px 0 7px;
-      font-size: 25px;
-    }
-
-    .project-meta p {
-      color: #505057;
-      font-size: 14px;
-    }
-
-    .demo-badge {
-      padding: 7px 10px;
-      border: 1px solid #001b1b30;
-      border-radius: 20px;
-      font-size: 11px;
-      letter-spacing: .1em;
-    }
-
-    .project-description,
-    .portfolio-note {
-      color: #505057;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .project-description {
-      max-width: 500px;
-    }
-
-    .portfolio-note {
-      margin-top: 35px;
-    }
-
-    .project-new {
-      position: absolute;
-      right: 18px;
-      bottom: 18px;
-      padding: 11px 15px;
-      border-radius: 25px;
-      background: var(--lime);
-      color: var(--black);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .08em;
-    }
-
-    .restaurant .project-new {
-      right: auto;
-      left: 18px;
-    }
-
-    .restaurant .project-visit {
-      bottom: 65px;
-    }
-
-    .divino-project .project-shot {
-      height: 320px;
-    }
-
-    /* =====================================================
-       ALCANCE DEL SERVICIO
-       ===================================================== */
-
-    .included {
-      padding-top: 35px;
-    }
-
-    .included .split {
-      margin-top: 35px;
-    }
-
-    .included .included-lead {
-      margin-top: 0;
-      color: #505057;
-      font-size: 22px;
-      line-height: 1.5;
-    }
-
-    .included-list {
-      margin: 28px 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .included-list li {
-      padding: 16px 0;
-      border-bottom: 1px solid #001b1b20;
-      font-size: 16px;
-    }
-
-    .included-list li::before {
-      content: "+";
-      margin-right: 15px;
-      color: #365000;
-      font-weight: 800;
-    }
-
-    .text-link {
-      display: inline-block;
-      padding-bottom: 6px;
-      border-bottom: 1px solid;
-      font-weight: 800;
-    }
-
-    .text-link:hover {
-      color: #365000;
-    }
-
-    /* =====================================================
-       ENFOQUE Y PROCESO
-       ===================================================== */
-
-    .approach {
-      padding-top: 120px;
-      padding-bottom: 120px;
-      background: #001b1b;
-    }
-
-    .principle {
-      padding: 24px 0;
-      border-top: 1px solid #ffffff25;
-    }
-
-    .principle strong,
-    .principle span {
-      display: block;
-    }
-
-    .principle span {
-      margin-top: 10px;
-      color: var(--gray);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-    }
-
-    .steps article {
-      padding: 32px;
-      border-top: 1px solid #001b1b30;
-      border-left: 1px solid #001b1b20;
-    }
-
-    .steps article:last-child {
-      border-right: 1px solid #001b1b20;
-    }
-
-    .steps b {
-      display: inline-block;
-      padding: 0;
-      color: #003c36;
-      background: #c4e9df;
-      border-radius: 0;
-      font-size: 14px;
-    }
-
-    .steps h3 {
-      margin-top: 30px;
-    }
-
-    .steps p {
-      color: #44635f;
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    /* =====================================================
-       TECNOLOGÍA
-       ===================================================== */
-
-    .technology {
-      padding-top: 50px;
-      padding-bottom: 70px;
-    }
-
-    .technology .section-top {
-      align-items: center;
-    }
-
-    .tech-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      font-weight: 600;
-    }
-
-    .tech-list span {
-      margin-right: 30px;
-      padding: 15px 0;
-      border-bottom: 1px solid #001b1b30;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    /* =====================================================
-       FAQ
-       ===================================================== */
-
-    details {
-      padding: 24px 0;
-      border-bottom: 1px solid #ffffff30;
-    }
-
-    summary {
-      font-size: 18px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    details p {
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    /* =====================================================
-       CONTACTO
-       ===================================================== */
-
-    .contact {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      padding-top: 110px;
-      padding-bottom: 110px;
-      border-radius: 0;
-      background:
-        radial-gradient(
-          ellipse at 10% 100%,
-          #00655d80,
-          transparent 60%
-        ),
-        #003b37;
-      color: #effbf8;
-    }
-
-    .contact h2 {
-      font-size: clamp(44px, 4.5vw, 70px);
-    }
-
-    .contact h2 span {
-      color: #a0e4d6;
-    }
-
-    .contact p,
-    .contact .form-note {
-      color: #bdd3ce;
-      line-height: 1.75;
-    }
-
-    form {
-      display: grid;
-      gap: 22px;
-    }
-
-    label {
-      display: grid;
-      gap: 10px;
-      font-size: 14px;
-    }
-
-    input,
-    textarea,
-    select {
-      width: 100%;
-      outline: none;
-      font: inherit;
-    }
-
-    .contact input,
-    .contact select,
-    .contact textarea {
-      padding: 14px 0;
-      border: 0;
-      border-bottom: 1px solid #b1e6db55;
-      border-radius: 0;
-      background: transparent;
-      color: #effbf8;
-    }
-
-    .contact input::placeholder,
-    .contact textarea::placeholder {
-      color: #a8c4be;
-    }
-
-    .contact select option {
-      background: #003b37;
-      color: #effbf8;
-    }
-
-    .contact input:focus,
-    .contact textarea:focus,
-    .contact select:focus {
-      border-color: #b9f6e8;
-      outline: 1px solid #b9f6e8;
-      outline-offset: 5px;
-    }
-
-    form .button {
-      justify-self: start;
-    }
-
-    .contact .button,
-    .contact .button:hover {
-      background: linear-gradient(105deg, #c8fff6, #f4d5f8);
-      color: #002925;
-    }
-
-    .brief-intro h3 {
-      margin: 0;
-    }
-
-    .brief-intro p {
-      margin: 10px 0;
-      font-size: 14px;
-    }
-
-    .form-note {
-      margin: 0;
-      font-size: 14px;
-    }
-
-    #success {
-      margin: 0;
-    }
-
-    .contact #success {
-      color: #e5fff5;
-    }
-
-    /* =====================================================
-       FOOTER
-       ===================================================== */
-
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 25px;
-      padding: 55px 6%;
-      background: #001715;
-    }
-
-    footer .brand {
-      width: 200px;
-    }
-
-    footer p,
-    footer span,
-    footer > a:not(.brand) {
-      color: var(--gray);
-      font-size: 12px;
-    }
-
-    /* =====================================================
-       APARICIÓN DE CONTENIDO
-       ===================================================== */
-
-    .motion-ready .reveal {
-      opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(24px) scale(0.95);
       transition:
-        opacity .9s ease,
-        transform .9s cubic-bezier(.2, .7, .2, 1);
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .motion-ready .reveal.is-visible {
+    .reveal-unfold.is-revealed {
       opacity: 1;
-      transform: none;
+      transform: translateY(0) scale(1);
     }
 
     /* =====================================================
-       RESPONSIVE
+       PORTFOLIO BROWSER PREVIEW MOTION
        ===================================================== */
-
-    @media (min-width: 1600px) {
-      .hero {
-        min-height: 700px;
-      }
+    .mockup-viewport-inner {
+      transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
-    @media (max-width: 1100px) {
-      .hero h1 {
-        font-size: 57px;
-      }
-
-      .hero-bottom {
-        max-width: 450px;
-      }
-
-      .feature-grid article {
-        padding: 28px;
-      }
-
-      .portfolio-cover {
-        height: 350px;
-        padding: 28px;
-      }
-
-      .project-shot,
-      .divino-project .project-shot {
-        height: 275px;
-      }
-
-      .portfolio-cover.divino-project {
-        padding: 28px;
-      }
-
-      .slab-scene {
-        right: -12%;
-        width: 70%;
-      }
-
-      .solid-slab {
-        width: 155px;
-        height: 155px;
-      }
-    }
-
-    @media (max-width: 1000px) {
-      nav {
-        gap: 20px;
-      }
-
-      .split,
-      .contact {
-        gap: 40px;
-      }
-
-      .steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .feature-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .real-clients a {
-        font-size: 24px;
-      }
-    }
-
-    @media (max-width: 800px) {
-      .hero h1 {
-        font-size: 48px;
-      }
-
-      .hero > .eyebrow,
-      .hero > h1,
-      .hero > .hero-bottom {
-        max-width: 64%;
-      }
-
-      .hero-bottom {
-        max-width: 500px;
-      }
-
-      .real-project-grid {
-        gap: 30px;
-      }
-
-      .portfolio-cover {
-        padding: 20px;
-      }
-
-      .feature-grid article {
-        padding: 25px;
-      }
-
-      .real-clients {
-        gap: 15px;
-      }
-
-      .slab-scene {
-        right: -18%;
-        width: 75%;
-        opacity: .8;
-      }
-
-      .solid-slab {
-        width: 140px;
-        height: 140px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      html {
-        scroll-padding-top: 80px;
-      }
-
-      header {
-        height: 85px;
-        padding: 0 5%;
-      }
-
-      header .brand {
-        width: 170px;
-        height: 38px;
-      }
-
-      header .brand img {
-        position: static;
-        width: 100%;
-        height: 100%;
-      }
-
-      nav {
-        display: none;
-      }
-
-      .small {
-        padding: 12px 18px;
-      }
-
-      .hero {
-        min-height: 900px;
-        padding: 35px 5% 100px;
-      }
-
-      .hero > .eyebrow,
-      .hero > h1,
-      .hero > .hero-bottom {
-        max-width: 100%;
-      }
-
-      .hero > .eyebrow {
-        padding: 7px 10px;
-        font-size: 8px;
-      }
-
-      .hero h1 {
-        margin: 28px 0 22px;
-        font-size: clamp(35px, 8.4vw, 52px);
-        letter-spacing: -.04em;
-        line-height: 1.12;
-      }
-
-      .hero-bottom p {
-        max-width: 330px;
-        font-size: 15px;
-      }
-
-      .hero-actions {
-        gap: 10px;
-      }
-
-      .hero .button {
-        padding: 14px 20px;
-        font-size: 13px;
-      }
-
-      .hero-footnote {
-        right: 5%;
-        bottom: 20px;
-        left: 5%;
-        gap: 20px;
-        font-size: 8px;
-        line-height: 1.6;
-      }
-
-      .hero-footnote a {
-        font-size: 11px;
-        white-space: nowrap;
-      }
-
-      .slab-scene {
-        top: auto;
-        right: auto;
-        bottom: 65px;
-        left: -20%;
-        width: 140%;
-        height: 380px;
-        opacity: 1;
-        transform: none;
-      }
-
-      .solid-slab {
-        width: 120px;
-        height: 120px;
-      }
-
-      .slab-code {
-        top: 48%;
-        left: 27%;
-      }
-
-      .slab-main {
-        top: 37%;
-        left: 44%;
-      }
-
-      .slab-network {
-        top: 51%;
-        left: 62%;
-      }
-
-      .slab-face,
-      .slab-edge {
-        border-radius: 15px;
-      }
-
-      .slab-scene::after {
-        bottom: 50px;
-        height: 70px;
-      }
-
-      .light-a {
-        top: 5%;
-        left: 50%;
-        width: 60%;
-        height: 110%;
-        opacity: .55;
-        animation-duration: 32s;
-      }
-
-      .light-b {
-        display: none;
-      }
-
-      .signal-pulse {
-        stroke-width: 1;
-        animation-duration: 22s !important;
-      }
-
-      .signal-pulse.pulse-3,
-      .signal-pulse.pulse-6 {
-        display: none;
-      }
-
-      .hero-grain {
-        opacity: .035;
-      }
-
-      .data-lightbeam {
-        display: none;
-      }
-
-      .data-point:nth-child(n + 9) {
-        display: none;
-      }
-
-      .data-constellation {
-        top: 45%;
-        height: 45%;
-        transform: translateX(-15%);
-      }
-
-      .data-point {
-        box-shadow: none;
-        animation-duration: 10s;
-      }
-
-      .star-point::before {
-        height: 7px;
-      }
-
-      .star-point::after {
-        width: 7px;
-      }
-
-      .section {
-        padding: 65px 5%;
-      }
-
-      .section-top p {
-        display: none;
-      }
-
-      h2 {
-        margin-bottom: 35px;
-        letter-spacing: -.035em;
-      }
-
-      .split {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .split h2 {
-        margin-bottom: 10px;
-      }
-
-      .clients {
-        padding: 25px 5% 45px;
-      }
-
-      .clients h2 {
-        font-size: 15px;
-      }
-
-      .real-clients {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-      }
-
-      .real-clients a {
-        font-size: 17px;
-      }
-
-      .real-clients a > span {
-        font-size: 10px;
-        letter-spacing: 0;
-        line-height: 1.5;
-      }
-
-      .web-services {
-        padding-top: 65px;
-        padding-bottom: 30px;
-      }
-
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-grid h3 {
-        font-size: 23px;
-      }
-
-      .marquee {
-        padding: 25px 0 35px;
-      }
-
-      .real-project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .portfolio-cover,
-      .portfolio-cover.diana {
-        height: 340px;
-        padding: 24px;
-      }
-
-      .portfolio-cover.divino-project {
-        padding: 24px;
-      }
-
-      .project-shot,
-      .divino-project .project-shot {
-        height: 265px;
-      }
-
-      .project-visit {
-        opacity: 1;
-        transform: none;
-      }
-
-      .included {
-        padding-top: 20px;
-      }
-
-      .steps article {
-        padding: 22px 15px;
-      }
-
-      .approach {
-        padding: 65px 5%;
-      }
-
-      .tech-list span {
-        margin-right: 15px;
-        padding: 15px 0;
-        font-size: 14px;
-      }
-
-      .contact {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 65px 5%;
-      }
-
-      .contact h2 {
-        font-size: 52px;
-      }
-
-      footer {
-        display: grid;
-        gap: 16px;
-        padding: 35px 5%;
-      }
-
-      footer .brand {
-        width: 185px;
-        height: 42px;
-      }
-
-      footer p {
-        margin: 0;
-      }
+    .spotlight-card:hover .mockup-viewport-inner {
+      transform: translateY(-10px) scale(1.02);
     }
 
     /* =====================================================
-       ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+       ACCESSIBILITY: REDUCED MOTION
        ===================================================== */
-
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      * {
-        transition: none !important;
-      }
-
-      .motion-ready .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-
-      .portfolio-cover:hover .project-shot img,
-      .portfolio-cover:focus .project-shot img {
-        transform: none;
-      }
-
-      .solid-slab {
-        animation: none;
-        transform:
-          translate3d(0, 0, var(--sz))
-          rotateX(45deg)
-          rotateY(-12deg)
-          rotateZ(-28deg);
-      }
-
-      .slab-face::after {
-        animation: none;
-        opacity: .2;
-      }
-
-      .slab-assembly {
-        transition: none;
-      }
-
-      .ambient-light,
-      .signal-pulse,
-      .data-point,
-      .data-lightbeam {
+      .liquid-orb,
+      .animate-marquee-infinite {
         animation: none !important;
-        will-change: auto;
       }
-
-      .light-a {
-        opacity: .65;
-      }
-
-      .signal-pulse {
-        opacity: 0;
-      }
-
-      .data-point {
-        opacity: .28;
-      }
-
-      .data-lightbeam {
-        opacity: .35;
+      .reveal-unfold {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
       }
     }
   </style>
 </head>
 
-<body>
-  <!--
-    Archivos necesarios en la carpeta assets:
+<body class="bg-[#050B0E] text-[#EFFBF8] antialiased selection:bg-[#2DD4BF] selection:text-[#050B0E]">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-[#050B0E]/85 backdrop-blur-xl border-b border-[#2DD4BF]/15">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group" aria-label="cuatroweb inicio">
+        <img
+          src="assets/cuatroweb-transparent.svg"
+          alt="cuatroweb"
+          class="h-10 w-auto max-w-[195px] object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <span class="hidden items-center gap-2.5 font-extrabold text-xl tracking-tight text-white">
+          <span class="h-8 w-8 rounded-lg bg-[#2DD4BF]/15 border border-[#2DD4BF]/50 flex items-center justify-center text-[#2DD4BF] font-mono text-base">4</span>
+          <span>cuatro<span class="text-[#2DD4BF]">web</span></span>
+        </span>
+      </a>
 
-    cuatroweb-transparent.svg
-    hero-grain.svg
-    puroteatro.png
-    horizons.png
-    diana.png
-    restaurante-peruano.png
-    divino-nino-project.png
-  -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#servicios" class="hover:text-[#2DD4BF] transition-colors">Servicios</a>
+        <a href="#proyectos" class="hover:text-[#2DD4BF] transition-colors">Proyectos</a>
+        <a href="#clientes" class="hover:text-[#2DD4BF] transition-colors">Clientes</a>
+        <a href="#proceso" class="hover:text-[#2DD4BF] transition-colors">Proceso</a>
+      </nav>
 
-  <header>
-    <a href="#" class="brand" aria-label="cuatroweb inicio">
-      <img
-        src="assets/cuatroweb-transparent.svg"
-        alt="cuatroweb"
-      >
-    </a>
-
-    <nav aria-label="Navegación principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#clientes">Clientes</a>
-      <a href="#proceso">Proceso</a>
-    </nav>
-
-    <a class="button small" href="#contacto">Hablemos</a>
+      <div class="flex items-center gap-3">
+        <a
+          href="#contacto"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#050B0E] text-sm font-bold shadow-lg shadow-[#2DD4BF]/20 transition-all hover:-translate-y-0.5"
+        >
+          <span>Hablemos</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-atmosphere" aria-hidden="true">
-        <div class="ambient-light light-a"></div>
-        <div class="ambient-light light-b"></div>
-        <div class="data-lightbeam"></div>
+    <!-- =====================================================
+         HERO: LIQUID MESH + ARCHITECTURAL GRID + 3D RUBIK'S CUBE
+         ===================================================== -->
+    <section id="hero-section" class="relative min-h-[86vh] flex items-center overflow-hidden bg-[#050B0E] border-b border-[#2DD4BF]/15">
+      <!-- Atmospheric Mesh Orbs & Grid -->
+      <div class="absolute inset-0 arch-grid pointer-events-none" aria-hidden="true"></div>
+      <div class="liquid-orb orb-1" aria-hidden="true"></div>
+      <div class="liquid-orb orb-2" aria-hidden="true"></div>
+      <div class="liquid-orb orb-3" aria-hidden="true"></div>
 
-        <div class="data-constellation">
-          <span
-            class="data-point"
-            style="--point-x:48%;--point-y:17%;--point-delay:0s;--point-duration:6s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:56%;--point-y:12%;--point-delay:-.73s;--point-duration:7s"
-          ></span>
-          <span
-            class="data-point star-point"
-            style="--point-x:64%;--point-y:20%;--point-delay:-1.46s;--point-duration:8s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:73%;--point-y:15%;--point-delay:-2.19s;--point-duration:9s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:83%;--point-y:23%;--point-delay:-2.92s;--point-duration:10s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:92%;--point-y:13%;--point-delay:-3.65s;--point-duration:6s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:52%;--point-y:32%;--point-delay:-4.38s;--point-duration:7s"
-          ></span>
-          <span
-            class="data-point star-point"
-            style="--point-x:69%;--point-y:34%;--point-delay:-5.11s;--point-duration:8s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:78%;--point-y:29%;--point-delay:-5.84s;--point-duration:9s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:94%;--point-y:39%;--point-delay:-6.57s;--point-duration:10s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:61%;--point-y:47%;--point-delay:-7.3s;--point-duration:6s"
-          ></span>
-          <span
-            class="data-point star-point"
-            style="--point-x:86%;--point-y:43%;--point-delay:-8.03s;--point-duration:7s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:43%;--point-y:69%;--point-delay:-8.76s;--point-duration:8s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:55%;--point-y:76%;--point-delay:-9.49s;--point-duration:9s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:67%;--point-y:82%;--point-delay:-10.22s;--point-duration:10s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:82%;--point-y:77%;--point-delay:-10.95s;--point-duration:6s"
-          ></span>
-          <span
-            class="data-point star-point"
-            style="--point-x:93%;--point-y:71%;--point-delay:-11.68s;--point-duration:7s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:75%;--point-y:60%;--point-delay:-12.41s;--point-duration:8s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:57%;--point-y:57%;--point-delay:-13.14s;--point-duration:9s"
-          ></span>
-          <span
-            class="data-point"
-            style="--point-x:97%;--point-y:56%;--point-delay:-13.87s;--point-duration:10s"
-          ></span>
-        </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-24 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel text-[11px] font-mono uppercase tracking-[0.16em] text-[#5EEAD4] mb-7">
+              <span class="h-2 w-2 rounded-full bg-[#2DD4BF] animate-pulse"></span>
+              <span>DISEÑO WEB PROFESIONAL · DESARROLLO CON IA</span>
+            </div>
 
-        <div class="hero-grain"></div>
-      </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-[-0.04em] leading-[1.06]">
+              <span class="block text-slate-400">Tu web profesional.</span>
+              <span class="block text-white mt-1">Convierte visitas</span>
+              <span class="block bg-gradient-to-r from-[#5EEAD4] via-[#2DD4BF] to-white bg-clip-text text-transparent mt-1">
+                en clientes.
+              </span>
+            </h1>
 
-      <div class="eyebrow">
-        DISEÑO WEB PROFESIONAL · DESARROLLO CON IA
-      </div>
+            <p class="mt-7 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+              Diseñamos webs de alto rendimiento para negocios que quieren
+              escalar y liderar. Diseño a medida, experiencia clara y tecnología
+              al servicio de tus objetivos.
+            </p>
 
-      <h1>
-        <span class="hero-line">Tu web profesional.</span>
-        <span class="hero-line accent-line">Convierte visitas</span>
-        <span class="hero-line accent-line">en clientes.</span>
-      </h1>
+            <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a
+                href="#contacto"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#5EEAD4] hover:brightness-110 text-[#050B0E] text-sm font-extrabold shadow-xl shadow-[#2DD4BF]/25 transition-all hover:-translate-y-0.5"
+              >
+                <span>Empezar mi proyecto</span>
+                <span aria-hidden="true">→</span>
+              </a>
 
-      <div class="hero-bottom">
-        <p>
-          Diseñamos webs de alto rendimiento para negocios que quieren
-          escalar y liderar. Diseño a medida, experiencia clara y tecnología
-          al servicio de tus objetivos.
-        </p>
+              <a
+                href="#proyectos"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl glass-panel hover:border-[#2DD4BF]/50 text-white text-sm font-semibold transition-all hover:-translate-y-0.5"
+              >
+                <span>Ver proyectos</span>
+              </a>
+            </div>
 
-        <div class="hero-actions">
-          <a class="button" href="#contacto">Empezar mi proyecto</a>
-          <a class="button secondary" href="#proyectos">Ver proyectos</a>
-        </div>
-      </div>
+            <!-- Animated Achievement Metrics -->
+            <div class="mt-12 pt-8 border-t border-[#2DD4BF]/15 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight tabular-nums">
+                  <span class="metric-counter" data-target="100" data-suffix="%">0%</span>
+                </p>
+                <p class="mt-1 text-xs text-slate-400">Diseño a medida</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-[#2DD4BF] tracking-tight tabular-nums">
+                  <span class="metric-counter" data-target="2" data-suffix="–4 sem">0</span>
+                </p>
+                <p class="mt-1 text-xs text-slate-400">Tiempo de lanzamiento</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight tabular-nums">
+                  <span class="metric-counter" data-target="24" data-suffix="/7">0</span>
+                </p>
+                <p class="mt-1 text-xs text-slate-400">Agentes IA activos</p>
+              </div>
+            </div>
+          </div>
 
-      <div
-        class="slab-scene glass-scene"
-        role="img"
-        aria-label="Iconos de inteligencia artificial y desarrollo sobre piezas de vidrio iluminadas en tres dimensiones"
-      >
-        <svg
-          class="signal-trails"
-          viewBox="0 0 900 650"
-          fill="none"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient
-              id="trail"
-              x1="180"
-              y1="620"
-              x2="900"
-              y2="70"
-              gradientUnits="userSpaceOnUse"
+          <!-- Right Interactive 3D Rubik's Cube Column ("Arquitectura Web en Construcción") -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div
+              id="rubik-interactive-zone"
+              class="relative w-full max-w-[440px] h-[380px] sm:h-[430px] flex items-center justify-center cursor-pointer"
+              title="Haz clic para ensamblar y acelerar la arquitectura 3D"
             >
-              <stop stop-color="#4ddbb7" stop-opacity="0"></stop>
-              <stop
-                offset=".6"
-                stop-color="#5ec7ac"
-                stop-opacity=".35"
-              ></stop>
-              <stop
-                offset="1"
-                stop-color="#5ec7ac"
-                stop-opacity=".03"
-              ></stop>
-            </linearGradient>
-          </defs>
+              <!-- Radial core glow behind the cube -->
+              <div class="absolute h-64 w-64 rounded-full bg-[#2DD4BF]/20 blur-3xl pointer-events-none"></div>
 
-          <g stroke="url(#trail)" stroke-width="1">
-            <path d="M50 650C380 640 510 460 570 310S760 100 950 100"></path>
-            <path d="M50 650C380 630 500 450 575 320S770 125 950 140"></path>
-            <path d="M50 650C380 620 490 440 580 330S780 150 950 180"></path>
-            <path d="M50 650C380 610 480 430 585 340S790 175 950 220"></path>
-            <path d="M50 650C380 600 470 420 590 350S800 200 950 260"></path>
-            <path d="M50 650C380 590 460 410 595 360S810 225 950 300"></path>
-            <path d="M50 650C380 580 450 400 600 370S820 250 950 340"></path>
-            <path d="M50 650C380 570 440 390 605 380S830 275 950 380"></path>
-          </g>
+              <!-- Floating AuthKit Architectural Pills -->
+              <div
+                data-cube-pill="0"
+                class="cube-pill absolute top-4 left-2 sm:left-0 z-20 glass-panel px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-mono text-slate-200 shadow-lg"
+              >
+                <span class="pill-dot h-2 w-2 rounded-full bg-slate-500 transition-all"></span>
+                <span>UI/UX</span>
+              </div>
 
-          <g
-            class="signal-pulses"
-            stroke="#9ce4cd"
-            stroke-width="1.4"
-            fill="none"
-          >
-            <path
-              class="signal-pulse pulse-1"
-              pathLength="1000"
-              d="M50 650C380 630 500 450 575 320S770 125 950 140"
-            ></path>
-            <path
-              class="signal-pulse pulse-3"
-              pathLength="1000"
-              d="M50 650C380 610 480 430 585 340S790 175 950 220"
-            ></path>
-            <path
-              class="signal-pulse pulse-6"
-              pathLength="1000"
-              d="M50 650C380 580 450 400 600 370S820 250 950 340"
-            ></path>
-          </g>
-        </svg>
+              <div
+                data-cube-pill="1"
+                class="cube-pill absolute top-8 right-1 sm:right-0 z-20 glass-panel px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-mono text-slate-200 shadow-lg"
+              >
+                <span class="pill-dot h-2 w-2 rounded-full bg-slate-500 transition-all"></span>
+                <span>Código Limpio</span>
+              </div>
 
-        <div class="slab-assembly" aria-hidden="true">
-          <div class="solid-slab slab-code">
-            <div class="slab-edge"></div>
-            <div class="slab-face">
-              <svg viewBox="0 0 100 100" fill="none">
-                <path
-                  d="M38 30L18 50L38 70M62 30L82 50L62 70M57 20L43 80"
-                  stroke="currentColor"
-                  stroke-width="6"
-                  stroke-linecap="square"
-                ></path>
-              </svg>
+              <div
+                data-cube-pill="2"
+                class="cube-pill absolute bottom-12 left-1 sm:left-0 z-20 glass-panel px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-mono text-slate-200 shadow-lg"
+              >
+                <span class="pill-dot h-2 w-2 rounded-full bg-slate-500 transition-all"></span>
+                <span>SEO &amp; Velocidad</span>
+              </div>
+
+              <div
+                data-cube-pill="3"
+                class="cube-pill absolute bottom-8 right-2 sm:right-0 z-20 glass-panel px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-mono text-slate-200 shadow-lg"
+              >
+                <span class="pill-dot h-2 w-2 rounded-full bg-slate-500 transition-all"></span>
+                <span>Conversión</span>
+              </div>
+
+              <!-- 3D Rubik's Cube Stage -->
+              <div class="rubik-stage relative z-10 flex items-center justify-center">
+                <div id="rubik-tilt" class="rubik-tilt-wrapper">
+                  <div id="rubik-spin" class="rubik-spin-container">
+                    <div id="rubik-layer-top" class="rubik-layer"></div>
+                    <div id="rubik-layer-mid" class="rubik-layer"></div>
+                    <div id="rubik-layer-bot" class="rubik-layer"></div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div class="solid-slab slab-main">
-            <div class="slab-edge"></div>
-            <div class="slab-face">
-              <svg viewBox="0 0 100 100" fill="none">
-                <rect
-                  x="27"
-                  y="27"
-                  width="46"
-                  height="46"
-                  rx="5"
-                  stroke="currentColor"
-                  stroke-width="4"
-                ></rect>
-                <path
-                  d="M39 14V26M60 14V26M39 74V86M60 74V86M14 39H26M14 60H26M74 39H86M74 60H86"
-                  stroke="currentColor"
-                  stroke-width="4"
-                ></path>
-                <text
-                  x="50"
-                  y="59"
-                  text-anchor="middle"
-                  font-size="26"
-                  font-family="Arial,sans-serif"
-                  fill="currentColor"
-                >IA</text>
-              </svg>
-            </div>
-          </div>
-
-          <div class="solid-slab slab-network">
-            <div class="slab-edge"></div>
-            <div class="slab-face">
-              <svg viewBox="0 0 100 100" fill="none">
-                <path
-                  d="M29 25L51 50L75 32M51 50L31 77M51 50L78 74"
-                  stroke="currentColor"
-                  stroke-width="4"
-                ></path>
-                <circle cx="29" cy="25" r="9" fill="currentColor"></circle>
-                <circle cx="75" cy="32" r="9" fill="currentColor"></circle>
-                <circle cx="51" cy="50" r="11" fill="currentColor"></circle>
-                <circle cx="31" cy="77" r="9" fill="currentColor"></circle>
-                <circle cx="78" cy="74" r="9" fill="currentColor"></circle>
-              </svg>
+            <!-- Interactive Status Bar below Cube -->
+            <div class="mt-2 flex items-center gap-3 text-[11px] font-mono text-slate-400">
+              <span id="cube-status-text" class="text-[#2DD4BF]">● Arquitectura ensamblada</span>
+              <span>·</span>
+              <button
+                type="button"
+                id="cube-boost-btn"
+                class="text-slate-300 hover:text-[#2DD4BF] underline underline-offset-4 cursor-pointer"
+              >
+                Re-ensamblar capas
+              </button>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="hero-footnote">
-        <span>DISEÑO HUMANO. POSIBILIDADES INTELIGENTES.</span>
-        <a href="#servicios">Explora cuatroweb</a>
-      </div>
-
-      <div class="vertical">WEBS / TIENDAS ONLINE / CMS / APPS</div>
-    </section>
-
-    <!-- CLIENTES -->
-    <section id="clientes" class="clients section">
-      <span class="eyebrow">CONEXIONES QUE CONSTRUYEN</span>
-
-      <h2>Clientes que confían<br>en nosotros.</h2>
-
-      <p class="client-note">
-        Proyectos para distintos sectores, con una solución pensada
-        para cada negocio.
-      </p>
-
-      <div class="client-logos real-clients">
-        <a
-          href="https://puroteatro.pe/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          puro teatro
-          <span>PERÚ · CULTURA</span>
-        </a>
-
-        <a
-          href="https://horizonsperu.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          HORIZONS
-          <span>PERÚ · INGENIERÍA</span>
-        </a>
-
-        <a
-          href="https://www.dianaestelar.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Diana Estelar
-          <span>ARGENTINA · MARCA PERSONAL</span>
-        </a>
-
-        <a
-          href="https://joseantonio.com.pe/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          José Antonio
-          <span>PERÚ · GASTRONOMÍA</span>
-        </a>
+        <!-- Hero Footnote -->
+        <div class="mt-14 pt-6 border-t border-[#2DD4BF]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] font-mono tracking-[0.14em] text-slate-400">
+          <span>DISEÑO HUMANO. POSIBILIDADES INTELIGENTES.</span>
+          <a href="#servicios" class="text-[#5EEAD4] hover:text-white transition-colors">
+            Explora cuatroweb ↓
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="section web-services">
-      <div class="section-top">
-        <span class="eyebrow">01 / DISEÑO WEB Y MUCHO MÁS</span>
-        <p>Todo lo que tu presencia<br>digital necesita.</p>
-      </div>
-
-      <h2>Una web a tu medida.<br>Una base para crecer.</h2>
-
-      <p class="section-intro">
-        Trabajamos con emprendedores, pymes, mypes, pequeñas empresas,
-        profesionales independientes y startups. Adaptamos el enfoque
-        a cada cliente y sector.
-      </p>
-
-      <div class="feature-grid">
-        <article>
-          <span class="feature-icon">01</span>
-          <h3>Webs de alto rendimiento</h3>
-          <p>
-            Webs corporativas y landings con estructura clara,
-            desarrollo responsive y atención al rendimiento.
+    <!-- =====================================================
+         CLIENTES
+         ===================================================== -->
+    <section id="clientes" class="py-12 px-5 sm:px-8 bg-[#0A1418] border-b border-[#2DD4BF]/15">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#2DD4BF]">
+              CONEXIONES QUE CONSTRUYEN
+            </span>
+            <h2 class="mt-1 text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Clientes que confían en nosotros.
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+            Proyectos para distintos sectores, con una solución pensada para cada negocio.
           </p>
-          <span class="feature-label">WEB CORPORATIVA · LANDINGS</span>
-        </article>
+        </div>
 
-        <article>
-          <span class="feature-icon">02</span>
-          <h3>Diseño UI/UX a medida</h3>
-          <p>
-            Diseño personalizado para comunicar tu propuesta,
-            facilitar la navegación y guiar al visitante hacia
-            el contacto o la compra.
-          </p>
-          <span class="feature-label">DISEÑO PERSONALIZADO</span>
-        </article>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <a
+            href="https://puroteatro.pe/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="spotlight-card rounded-2xl p-5 group"
+          >
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#2DD4BF] transition-colors block">
+              puro teatro
+            </span>
+            <span class="mt-1.5 block text-[11px] font-mono tracking-wider text-slate-400">
+              PERÚ · CULTURA
+            </span>
+          </a>
 
-        <article>
-          <span class="feature-icon">03</span>
-          <h3>Tiendas online y CMS</h3>
-          <p>
-            E-commerce y contenido administrable para actualizar
-            productos, textos e imágenes desde un panel sencillo.
-          </p>
-          <span class="feature-label">E-COMMERCE · AUTOGESTIÓN</span>
-        </article>
+          <a
+            href="https://horizonsperu.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="spotlight-card rounded-2xl p-5 group"
+          >
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#2DD4BF] transition-colors block">
+              HORIZONS
+            </span>
+            <span class="mt-1.5 block text-[11px] font-mono tracking-wider text-slate-400">
+              PERÚ · INGENIERÍA
+            </span>
+          </a>
 
-        <article>
-          <span class="feature-icon">04</span>
-          <h3>SEO y redes sociales</h3>
-          <p>
-            SEO básico e intermedio, estructura de contenido y gestión
-            de redes para dar continuidad a tu presencia digital.
-          </p>
-          <span class="feature-label">POSICIONAMIENTO · CONTENIDO</span>
-        </article>
+          <a
+            href="https://www.dianaestelar.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="spotlight-card rounded-2xl p-5 group"
+          >
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#2DD4BF] transition-colors block">
+              Diana Estelar
+            </span>
+            <span class="mt-1.5 block text-[11px] font-mono tracking-wider text-slate-400">
+              ARGENTINA · MARCA PERSONAL
+            </span>
+          </a>
 
-        <article>
-          <span class="feature-icon">05</span>
-          <h3>Web apps, sistemas e IA</h3>
-          <p>
-            Portales, sistemas para negocios, integraciones,
-            automatizaciones y agentes IA según las necesidades
-            de tu proyecto.
-          </p>
-          <span class="feature-label">SISTEMAS · INTEGRACIONES · IA</span>
-        </article>
-
-        <article>
-          <span class="feature-icon">06</span>
-          <h3>Lanzamiento y soporte</h3>
-          <p>
-            Hosting, dominio, puesta en marcha y soporte técnico.
-            También ofrecemos planes de mantenimiento mensual.
-          </p>
-          <span class="feature-label">
-            ACOMPAÑAMIENTO DESPUÉS DEL LANZAMIENTO
-          </span>
-        </article>
+          <a
+            href="https://joseantonio.com.pe/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="spotlight-card rounded-2xl p-5 group"
+          >
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#2DD4BF] transition-colors block">
+              José Antonio
+            </span>
+            <span class="mt-1.5 block text-[11px] font-mono tracking-wider text-slate-400">
+              PERÚ · GASTRONOMÍA
+            </span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- MARQUESINA -->
+    <!-- =====================================================
+         01 / SERVICIOS (SPOTLIGHT CARDS)
+         ===================================================== -->
+    <section id="servicios" class="relative py-24 px-5 sm:px-8 bg-[#050B0E] border-b border-[#2DD4BF]/15">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal-unfold flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
+              01 / DISEÑO WEB Y MUCHO MÁS
+            </span>
+            <h2 class="mt-4 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+              Una web a tu medida.<br>Una base para crecer.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-slate-400 max-w-md leading-relaxed">
+            Trabajamos con emprendedores, pymes, mypes, pequeñas empresas,
+            profesionales independientes y startups. Adaptamos el enfoque a cada cliente y sector.
+          </p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 01 -->
+          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
+                  01
+                </span>
+                <span class="h-2 w-2 rounded-full bg-[#2DD4BF]/50"></span>
+              </div>
+              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Webs de alto rendimiento
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+                Webs corporativas y landings con estructura clara, desarrollo responsive y atención al rendimiento.
+              </p>
+            </div>
+            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
+              WEB CORPORATIVA · LANDINGS
+            </span>
+          </article>
+
+          <!-- 02 -->
+          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
+                  02
+                </span>
+                <span class="h-2 w-2 rounded-full bg-[#2DD4BF]/50"></span>
+              </div>
+              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Diseño UI/UX a medida
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+                Diseño personalizado para comunicar tu propuesta, facilitar la navegación y guiar al visitante hacia el contacto o la compra.
+              </p>
+            </div>
+            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
+              DISEÑO PERSONALIZADO
+            </span>
+          </article>
+
+          <!-- 03 -->
+          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
+                  03
+                </span>
+                <span class="h-2 w-2 rounded-full bg-[#2DD4BF]/50"></span>
+              </div>
+              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Tiendas online y CMS
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+                E-commerce y contenido administrable para actualizar productos, textos e imágenes desde un panel sencillo.
+              </p>
+            </div>
+            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
+              E-COMMERCE · AUTOGESTIÓN
+            </span>
+          </article>
+
+          <!-- 04 -->
+          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
+                  04
+                </span>
+                <span class="h-2 w-2 rounded-full bg-[#2DD4BF]/50"></span>
+              </div>
+              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
+                SEO y redes sociales
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+                SEO básico e intermedio, estructura de contenido y gestión de redes para dar continuidad a tu presencia digital.
+              </p>
+            </div>
+            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
+              POSICIONAMIENTO · CONTENIDO
+            </span>
+          </article>
+
+          <!-- 05 -->
+          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
+                  05
+                </span>
+                <span class="h-2 w-2 rounded-full bg-[#2DD4BF]/50"></span>
+              </div>
+              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Web apps, sistemas e IA
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+                Portales, sistemas para negocios, integraciones, automatizaciones y agentes IA según las necesidades de tu proyecto.
+              </p>
+            </div>
+            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
+              SISTEMAS · INTEGRACIONES · IA
+            </span>
+          </article>
+
+          <!-- 06 -->
+          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
+                  06
+                </span>
+                <span class="h-2 w-2 rounded-full bg-[#2DD4BF]/50"></span>
+              </div>
+              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Lanzamiento y soporte
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+                Hosting, dominio, puesta en marcha y soporte técnico. También ofrecemos planes de mantenimiento mensual.
+              </p>
+            </div>
+            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
+              ACOMPAÑAMIENTO DESPUÉS DEL LANZAMIENTO
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUESINA INFINITA -->
     <div
-      class="marquee"
+      class="py-6 overflow-hidden bg-[#0A1418] border-b border-[#2DD4BF]/15 select-none"
       aria-label="Diseño web, desarrollo, rendimiento, innovación y resultados"
     >
-      <div class="marquee-track">
-        <span>
-          DISEÑO WEB · DESARROLLO · RENDIMIENTO · INNOVACIÓN · RESULTADOS ·
+      <div class="animate-marquee-infinite items-center">
+        <span class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#2DD4BF]/15 px-6 whitespace-nowrap">
+          DISEÑO WEB · DESARROLLO · RENDIMIENTO · INNOVACIÓN · RESULTADOS · INTELIGENCIA ARTIFICIAL ·
         </span>
-        <span aria-hidden="true">
-          DISEÑO WEB · DESARROLLO · RENDIMIENTO · INNOVACIÓN · RESULTADOS ·
+        <span aria-hidden="true" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#2DD4BF]/15 px-6 whitespace-nowrap">
+          DISEÑO WEB · DESARROLLO · RENDIMIENTO · INNOVACIÓN · RESULTADOS · INTELIGENCIA ARTIFICIAL ·
         </span>
       </div>
     </div>
 
-    <!-- PROYECTOS -->
-    <section id="proyectos" class="light section">
-      <div class="section-top">
-        <span class="eyebrow">02 / PROYECTOS SELECCIONADOS</span>
-        <p>Distintos negocios.<br>La misma atención al detalle.</p>
-      </div>
-
-      <h2>De la idea<br>a una web real.</h2>
-
-      <div class="real-project-grid">
-        <article class="project">
-          <a
-            class="portfolio-cover theatre"
-            href="https://puroteatro.pe/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="project-browser">
-              <span></span><span></span><span></span>
-              <small>puroteatro.pe</small>
-            </div>
-
-            <div class="project-shot">
-              <img
-                src="assets/puroteatro.png"
-                alt="Captura real de Puro Teatro"
-                loading="lazy"
-              >
-            </div>
-
-            <span class="project-visit">Visitar sitio web</span>
-          </a>
-
-          <div class="project-meta">
-            <div>
-              <h3>Puro Teatro</h3>
-              <p>Portal cultural · Cartelera de teatro</p>
-            </div>
-            <span class="demo-badge">PERÚ</span>
+    <!-- =====================================================
+         02 / PROYECTOS SELECCIONADOS (INTERACTIVE BROWSER MOCKUPS - ZERO IFRAMES)
+         ===================================================== -->
+    <section id="proyectos" class="relative py-24 px-5 sm:px-8 bg-[#050B0E] border-b border-[#2DD4BF]/15 overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal-unfold flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
+              02 / PROYECTOS SELECCIONADOS
+            </span>
+            <h2 class="mt-4 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+              De la idea<br>a una web real.
+            </h2>
           </div>
-
-          <p class="project-description">
-            Un portal para descubrir obras, funciones y novedades
-            del teatro en Lima.
+          <p class="text-sm sm:text-base text-slate-400 max-w-md leading-relaxed">
+            Distintos negocios. La misma atención al detalle. Explora cada arquitectura digital en vivo.
           </p>
-        </article>
-
-        <article class="project">
-          <a
-            class="portfolio-cover horizons"
-            href="https://horizonsperu.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="project-browser">
-              <span></span><span></span><span></span>
-              <small>horizonsperu.com</small>
-            </div>
-
-            <div class="project-shot">
-              <img
-                src="assets/horizons.png"
-                alt="Captura real de Horizons South America"
-                loading="lazy"
-              >
-            </div>
-
-            <span class="project-visit">Visitar sitio web</span>
-          </a>
-
-          <div class="project-meta">
-            <div>
-              <h3>Horizons South America</h3>
-              <p>Sitio corporativo · Ingeniería</p>
-            </div>
-            <span class="demo-badge">PERÚ</span>
-          </div>
-
-          <p class="project-description">
-            Presentación de servicios de LiDAR y topografía aérea
-            para un sector especializado.
-          </p>
-        </article>
-
-        <article class="project">
-          <a
-            class="portfolio-cover diana"
-            href="https://www.dianaestelar.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="project-browser">
-              <span></span><span></span><span></span>
-              <small>dianaestelar.com</small>
-            </div>
-
-            <div class="project-shot">
-              <img
-                src="assets/diana.png"
-                alt="Captura real de Diana Estelar"
-                loading="lazy"
-              >
-            </div>
-
-            <span class="project-visit">Visitar sitio web</span>
-          </a>
-
-          <div class="project-meta">
-            <div>
-              <h3>Diana Estelar</h3>
-              <p>Web profesional · Marca personal</p>
-            </div>
-            <span class="demo-badge">ARGENTINA</span>
-          </div>
-
-          <p class="project-description">
-            Una presencia digital dedicada a sus servicios de sanación
-            y tarot evolutivo.
-          </p>
-        </article>
-
-        <article class="project">
-          <a
-            class="portfolio-cover restaurant"
-            href="https://joseantonio.com.pe/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visitar Restaurante José Antonio"
-          >
-            <div class="project-browser">
-              <span></span><span></span><span></span>
-              <small>joseantonio.com.pe</small>
-            </div>
-
-            <div class="project-shot">
-              <img
-                src="assets/restaurante-peruano.png"
-                alt="Web de restaurante de cocina peruana con platos, bebidas y sedes"
-                loading="lazy"
-              >
-            </div>
-
-            <span class="project-new">NUEVO PROYECTO</span>
-            <span class="project-visit">Visitar sitio web</span>
-          </a>
-
-          <div class="project-meta">
-            <div>
-              <h3>Restaurante José Antonio</h3>
-              <p>Diseño web · Gastronomía</p>
-            </div>
-            <span class="demo-badge">NUEVO</span>
-          </div>
-
-          <p class="project-description">
-            Una experiencia visual que presenta la cocina peruana,
-            los platos de la carta, las bebidas y las sedes del restaurante.
-          </p>
-        </article>
-
-        <article class="project">
-          <a
-            class="portfolio-cover divino-project"
-            href="https://divinoninoperu.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visitar Asociación Civil Divino Niño Jesús"
-          >
-            <div class="project-browser">
-              <span></span><span></span><span></span>
-              <small>divinoninoperu.org</small>
-            </div>
-
-            <div class="project-shot">
-              <img
-                src="assets/divino-nino-project.png"
-                alt="Captura real del sitio Asociación Civil Divino Niño Jesús: salud, apoyo social, actividades y proyectos"
-                loading="lazy"
-              >
-            </div>
-
-            <span class="project-visit">Visitar sitio web</span>
-          </a>
-
-          <div class="project-meta">
-            <div>
-              <h3>Asociación Civil Divino Niño Jesús</h3>
-              <p>Web institucional · Organización sin fines de lucro</p>
-            </div>
-            <span class="demo-badge">PERÚ</span>
-          </div>
-
-          <p class="project-description">
-            Una presencia digital para dar a conocer su labor comunitaria
-            y sus programas de atención médica, social y espiritual en Lima.
-          </p>
-        </article>
-      </div>
-
-      <p class="portfolio-note">
-        Conoce nuestros proyectos y visita los sitios con enlace disponible.
-      </p>
-    </section>
-
-    <!-- QUÉ INCLUYE -->
-    <section class="light section included">
-      <span class="eyebrow">TU WEB, LISTA PARA SALIR AL MUNDO</span>
-
-      <div class="split">
-        <h2>El diseño es<br>solo el comienzo.</h2>
-
-        <div>
-          <p class="included-lead">
-            Una experiencia completa, desde la primera idea
-            hasta el lanzamiento.
-          </p>
-
-          <ul class="included-list">
-            <li>Diseño personalizado para tu marca</li>
-            <li>Adaptación a móvil, tablet y escritorio</li>
-            <li>Optimización SEO básica</li>
-            <li>Hosting, dominio y puesta en marcha</li>
-            <li>Panel administrable cuando el proyecto lo requiere</li>
-            <li>Capacitación y soporte según el alcance acordado</li>
-          </ul>
-
-          <a class="text-link" href="#contacto">
-            Definamos qué necesita tu web
-          </a>
         </div>
-      </div>
-    </section>
 
-    <!-- ENFOQUE -->
-    <section class="section approach" id="enfoque">
-      <span class="eyebrow">03 / NUESTRA FORMA DE PENSAR</span>
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- PROYECTO 1: PURO TEATRO -->
+          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+            <div>
+              <!-- Dark Browser Window Frame -->
+              <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
+                <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
+                    puroteatro.pe
+                  </div>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2DD4BF]/15 text-[#2DD4BF]">
+                    PERÚ
+                  </span>
+                </div>
 
-      <div class="split">
-        <h2>Tu negocio<br>es el punto<br>de partida.</h2>
+                <!-- Bespoke Editorial UI Preview (No broken iframes) -->
+                <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-[#1A0D12] via-[#120A0E] to-[#080B0E] p-6">
+                  <div class="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-amber-500/20 blur-2xl"></div>
+                  <div class="mockup-viewport-inner relative z-10 space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-amber-300/90">
+                        CARTELERA CULTURAL · LIMA
+                      </span>
+                      <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30">
+                        Temporada 2026
+                      </span>
+                    </div>
 
-        <div>
-          <p class="lead">
-            La tecnología tiene sentido cuando resuelve algo real.
-          </p>
+                    <div class="p-4 rounded-xl bg-white/[0.04] border border-amber-200/15 backdrop-blur-sm">
+                      <p class="text-lg sm:text-xl font-bold text-amber-50 tracking-tight">
+                        Descubre las mejores obras en escena
+                      </p>
+                      <p class="mt-1 text-xs text-amber-100/70">
+                        Estrenos, funciones semanales, salas independientes y reservas online.
+                      </p>
+                      <div class="mt-3 flex gap-2">
+                        <span class="px-2.5 py-1 rounded bg-amber-400 text-slate-950 text-[10px] font-bold">
+                          Ver funciones
+                        </span>
+                        <span class="px-2.5 py-1 rounded bg-white/10 text-amber-100 text-[10px]">
+                          Salas de Lima
+                        </span>
+                      </div>
+                    </div>
 
-          <p>
-            Tu web debe explicar lo que haces y ayudar a tu visitante
-            a dar el siguiente paso. Entendemos tu negocio y conectamos
-            diseño, contenido y desarrollo para conseguirlo.
-          </p>
+                    <div class="grid grid-cols-3 gap-2.5">
+                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                        <div class="h-1.5 w-10 rounded bg-amber-400/70 mb-2"></div>
+                        <p class="text-[11px] font-semibold text-white">Drama &amp; Clásicos</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Jue – Dom</p>
+                      </div>
+                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                        <div class="h-1.5 w-10 rounded bg-[#2DD4BF]/70 mb-2"></div>
+                        <p class="text-[11px] font-semibold text-white">Comedia</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">En cartelera</p>
+                      </div>
+                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                        <div class="h-1.5 w-10 rounded bg-rose-400/70 mb-2"></div>
+                        <p class="text-[11px] font-semibold text-white">Estrenos</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Entradas</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-          <div class="principle">
-            <strong>Diseño con intención</strong>
-            <span>
-              Cada elemento ayuda a entender, confiar o actuar.
-            </span>
-          </div>
+              <!-- Tech Tags & Title -->
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
+                  Portal Cultural
+                </span>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                  CMS Cartelera
+                </span>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                  SEO Editorial
+                </span>
+              </div>
 
-          <div class="principle">
-            <strong>IA con utilidad</strong>
-            <span>
-              Asistentes para consultas, clasificación de contactos
-              y automatización de tareas. Definimos contigo dónde
-              aporta valor.
-            </span>
-          </div>
+              <div class="mt-4 flex items-baseline justify-between gap-4">
+                <h3 class="text-2xl font-bold text-white tracking-tight">Puro Teatro</h3>
+                <span class="text-xs font-mono text-slate-400">Cartelera de teatro</span>
+              </div>
 
-          <div class="principle">
-            <strong>Una base para crecer</strong>
-            <span>
-              Empieza con tu web y suma una tienda, un portal
-              o integraciones cuando tu negocio lo necesite.
-            </span>
-          </div>
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                Un portal para descubrir obras, funciones y novedades del teatro en Lima.
+              </p>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
+              <a
+                href="https://puroteatro.pe/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#050B0E] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/20 transition-all"
+              >
+                <span>Ver demo en vivo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="text-xs font-mono text-slate-500">puroteatro.pe</span>
+            </div>
+          </article>
+
+          <!-- PROYECTO 2: HORIZONS SOUTH AMERICA -->
+          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
+                <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
+                    horizonsperu.com
+                  </div>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2DD4BF]/15 text-[#2DD4BF]">
+                    PERÚ
+                  </span>
+                </div>
+
+                <!-- LiDAR & Aerial Topography Vector UI Preview -->
+                <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-[#061822] via-[#0A222E] to-[#050E14] p-6">
+                  <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 400 260" fill="none" aria-hidden="true">
+                    <path d="M-20 210 C 80 150, 160 230, 260 160 S 360 110, 430 140" stroke="#2DD4BF" stroke-width="1.2"/>
+                    <path d="M-20 185 C 90 125, 170 205, 270 135 S 370 85, 430 115" stroke="#2DD4BF" stroke-width="1"/>
+                    <path d="M-20 160 C 100 100, 180 180, 280 110 S 380 60, 430 90" stroke="#38BDF8" stroke-width="1"/>
+                    <path d="M-20 135 C 110 75, 190 155, 290 85 S 390 35, 430 65" stroke="#38BDF8" stroke-width="0.8"/>
+                  </svg>
+
+                  <div class="mockup-viewport-inner relative z-10 space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-sky-300">
+                        INGENIERÍA GEOESPACIAL · LiDAR
+                      </span>
+                      <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-sky-400/15 text-sky-200 border border-sky-400/30">
+                        Precisión Centimétrica
+                      </span>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-[#07161F]/85 border border-sky-300/20 backdrop-blur-sm">
+                      <p class="text-lg sm:text-xl font-bold text-white tracking-tight">
+                        Topografía Aérea &amp; Modelado Digital 3D
+                      </p>
+                      <p class="mt-1 text-xs text-sky-100/75">
+                        Soluciones LiDAR de alta densidad para minería, energía e infraestructura vial.
+                      </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 font-mono">
+                      <div class="p-3 rounded-lg bg-black/45 border border-sky-400/20">
+                        <p class="text-xs font-bold text-[#2DD4BF]">LiDAR</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Nube de puntos</p>
+                      </div>
+                      <div class="p-3 rounded-lg bg-black/45 border border-sky-400/20">
+                        <p class="text-xs font-bold text-sky-300">ORTOFOTOS</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Alta resolución</p>
+                      </div>
+                      <div class="p-3 rounded-lg bg-black/45 border border-sky-400/20">
+                        <p class="text-xs font-bold text-white">GIS / BIM</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Cartografía</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
+                  Sitio Corporativo B2B
+                </span>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                  Ingeniería &amp; LiDAR
+                </span>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                  UI/UX Técnico
+                </span>
+              </div>
+
+              <div class="mt-4 flex items-baseline justify-between gap-4">
+                <h3 class="text-2xl font-bold text-white tracking-tight">Horizons South America</h3>
+                <span class="text-xs font-mono text-slate-400">Ingeniería</span>
+              </div>
+
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                Presentación de servicios de LiDAR y topografía aérea para un sector especializado.
+              </p>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
+              <a
+                href="https://horizonsperu.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#050B0E] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/20 transition-all"
+              >
+                <span>Ver demo en vivo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="text-xs font-mono text-slate-500">horizonsperu.com</span>
+            </div>
+          </article>
+
+          <!-- PROYECTO 3: DIANA ESTELAR -->
+          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
+                <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
+                    dianaestelar.com
+                  </div>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-400/20 text-purple-200">
+                    ARGENTINA
+                  </span>
+                </div>
+
+                <!-- Celestial Brand & Holistic UI Preview -->
+                <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-[#170F24] via-[#110C1B] to-[#080B10] p-6">
+                  <div class="absolute right-6 top-6 h-36 w-36 rounded-full border border-purple-300/20 pointer-events-none"></div>
+                  <div class="absolute right-11 top-11 h-26 w-26 rounded-full border border-[#2DD4BF]/20 pointer-events-none"></div>
+
+                  <div class="mockup-viewport-inner relative z-10 space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-purple-300">
+                        MARCA PERSONAL · BIENESTAR
+                      </span>
+                      <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30">
+                        Sesiones Online
+                      </span>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-white/[0.04] border border-purple-300/20 backdrop-blur-sm">
+                      <p class="text-lg sm:text-xl font-bold text-purple-50 tracking-tight">
+                        Sanación Holística &amp; Tarot Evolutivo
+                      </p>
+                      <p class="mt-1 text-xs text-purple-200/75">
+                        Acompañamiento personalizado, lecturas evolutivas y agenda directa de consultas.
+                      </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="p-3 rounded-lg bg-white/[0.03] border border-purple-300/15">
+                        <p class="text-xs font-bold text-purple-200">✦ Tarot Evolutivo</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Sesiones individuales</p>
+                      </div>
+                      <div class="p-3 rounded-lg bg-white/[0.03] border border-[#2DD4BF]/20">
+                        <p class="text-xs font-bold text-[#5EEAD4]">✦ Armonización</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Reserva directa</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
+                  Marca Personal
+                </span>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                  Diseño Sensorial
+                </span>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                  Conversión
+                </span>
+              </div>
+
+              <div class="mt-4 flex items-baseline justify-between gap-4">
+                <h3 class="text-2xl font-bold text-white tracking-tight">Diana Estelar</h3>
+                <span class="text-xs font-mono text-slate-400">Marca personal</span>
+              </div>
+
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                Una presencia digital dedicada a sus servicios de sanación y tarot evolutivo.
+              </p>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
+              <a
+                href="https://www.dianaestelar.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#050B0E] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/20 transition-all"
+              >
+                <span>Ver demo en vivo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="text-xs font-mono text-slate-500">dianaestelar.com</span>
+            </div>
+          </article>
+
+          <!-- PROYECTO 4: RESTAURANTE JOSÉ ANTONIO -->
+          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
+                <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
+                    joseantonio.com.pe
+                  </div>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2DD4BF] text-[#050B0E] font-bold">
+                    NUEVO
+                  </span>
+                </div>
+
+                <!-- Peruvian Gastronomy Editorial UI Preview -->
+                <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-[#1D150E] via-[#14100C] to-[#080B0E] p-6">
+                  <div class="absolute -left-10 -bottom-10 h-48 w-48 rounded-full bg-orange-500/15 blur-2xl"></div>
+                  <div class="mockup-viewport-inner relative z-10 space-y-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-orange-300">
+                        GASTRONOMÍA CRIOLLA · LIMA
+                      </span>
+                      <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#2DD4BF]/20 text-[#5EEAD4] border border-[#2DD4BF]/30">
+                        Carta &amp; Sedes
+                      </span>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-white/[0.04] border border-orange-200/15 backdrop-blur-sm">
+                      <p class="text-lg sm:text-xl font-bold text-orange-50 tracking-tight">
+                        Tradición y Sabor de la Cocina Peruana
+                      </p>
+                      <p class="mt-1 text-xs text-orange-100/75">
+                        Platos criollos emblemáticos, coctelería de autor y ubicación de sedes.
+                      </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5">
+                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                        <p class="text-[11px] font-bold text-orange-200">La Carta</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Entradas &amp; Fondos</p>
+                      </div>
+                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                        <p class="text-[11px] font-bold text-amber-200">Bebidas</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Pisco &amp; Maridaje</p>
+                      </div>
+                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                        <p class="text-[11px] font-bold text-[#5EEAD4]">Sedes</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">San Isidro · Barranco</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
+                  Gastronomía
+                </span>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                  Carta Digital
+                </span>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                  Multi-Sede
+                </span>
+              </div>
+
+              <div class="mt-4 flex items-baseline justify-between gap-4">
+                <h3 class="text-2xl font-bold text-white tracking-tight">Restaurante José Antonio</h3>
+                <span class="text-xs font-mono text-[#2DD4BF]">NUEVO PROYECTO</span>
+              </div>
+
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                Una experiencia visual que presenta la cocina peruana, los platos de la carta, las bebidas y las sedes del restaurante.
+              </p>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
+              <a
+                href="https://joseantonio.com.pe/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#050B0E] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/20 transition-all"
+              >
+                <span>Ver demo en vivo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="text-xs font-mono text-slate-500">joseantonio.com.pe</span>
+            </div>
+          </article>
+
+          <!-- PROYECTO 5: ASOCIACIÓN CIVIL DIVINO NIÑO JESÚS -->
+          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 lg:col-span-2 flex flex-col justify-between">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7">
+                <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
+                  <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                    </div>
+                    <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
+                      divinoninoperu.org
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2DD4BF]/15 text-[#2DD4BF]">
+                      PERÚ
+                    </span>
+                  </div>
+
+                  <!-- Institutional & Community Health UI Preview -->
+                  <div class="relative h-60 sm:h-64 overflow-hidden bg-gradient-to-br from-[#0A1D24] via-[#0B171D] to-[#060C10] p-6">
+                    <div class="mockup-viewport-inner relative z-10 space-y-4">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-[#5EEAD4]">
+                          IMPACTO SOCIAL · SALUD Y COMUNIDAD
+                        </span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">
+                          Organización sin fines de lucro
+                        </span>
+                      </div>
+
+                      <div class="p-4 rounded-xl bg-white/[0.04] border border-[#2DD4BF]/20">
+                        <p class="text-lg sm:text-xl font-bold text-white tracking-tight">
+                          Programas de Atención Médica, Social y Espiritual
+                        </p>
+                        <p class="mt-1 text-xs text-slate-300">
+                          Transparencia institucional, campañas solidarias y canales de ayuda comunitaria en Lima.
+                        </p>
+                      </div>
+
+                      <div class="grid grid-cols-3 gap-2.5">
+                        <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                          <p class="text-[11px] font-bold text-[#2DD4BF]">Salud</p>
+                          <p class="text-[10px] text-slate-400 mt-0.5">Campañas médicas</p>
+                        </div>
+                        <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                          <p class="text-[11px] font-bold text-sky-300">Apoyo Social</p>
+                          <p class="text-[10px] text-slate-400 mt-0.5">Proyectos activos</p>
+                        </div>
+                        <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                          <p class="text-[11px] font-bold text-emerald-300">Comunidad</p>
+                          <p class="text-[10px] text-slate-400 mt-0.5">Actividades en Lima</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
+                      Web Institucional
+                    </span>
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                      Impacto Social
+                    </span>
+                  </div>
+
+                  <h3 class="mt-4 text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                    Asociación Civil Divino Niño Jesús
+                  </h3>
+                  <p class="mt-1 text-xs font-mono text-[#2DD4BF]">
+                    Organización sin fines de lucro · Perú
+                  </p>
+
+                  <p class="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
+                    Una presencia digital para dar a conocer su labor comunitaria y sus programas de atención médica, social y espiritual en Lima.
+                  </p>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+                  <a
+                    href="https://divinoninoperu.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#050B0E] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/20 transition-all"
+                  >
+                    <span>Ver demo en vivo</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <span class="text-xs font-mono text-slate-500">divinoninoperu.org</span>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
 
-    <!-- PROCESO -->
-    <section class="light section" id="proceso">
-      <span class="eyebrow">04 / DE LA IDEA AL LANZAMIENTO</span>
-
-      <h2>Un proceso claro.<br>Sin vueltas.</h2>
-
-      <div class="steps">
-        <article>
-          <b>01</b>
-          <h3>Entendemos</h3>
-          <p>
-            Definimos objetivos, necesidades y el alcance de tu proyecto.
-          </p>
-        </article>
-
-        <article>
-          <b>02</b>
-          <h3>Diseñamos</h3>
-          <p>
-            Ordenamos la experiencia y construimos una dirección visual.
-          </p>
-        </article>
-
-        <article>
-          <b>03</b>
-          <h3>Desarrollamos</h3>
-          <p>
-            Convertimos el diseño en una solución funcional e integrada.
-          </p>
-        </article>
-
-        <article>
-          <b>04</b>
-          <h3>Lanzamos</h3>
-          <p>
-            Revisamos, publicamos y definimos los siguientes pasos.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- TECNOLOGÍAS -->
-    <section class="technology section light">
-      <span class="eyebrow">HERRAMIENTAS AL SERVICIO DE TU NEGOCIO</span>
-
-      <div class="section-top">
-        <h2>Tecnología que<br>se adapta a ti.</h2>
-        <p>
-          Elegimos las herramientas<br>
-          según el alcance de tu proyecto.
+        <p class="mt-10 text-xs sm:text-sm text-slate-400 font-mono">
+          Conoce nuestros proyectos y visita los sitios con enlace disponible.
         </p>
       </div>
+    </section>
 
-      <div class="tech-list">
-        <span>CMS</span>
-        <span>E-commerce</span>
-        <span>Web apps</span>
-        <span>APIs</span>
-        <span>Inteligencia artificial</span>
-        <span>Analytics</span>
+    <!-- =====================================================
+         QUÉ INCLUYE + ENFOQUE
+         ===================================================== -->
+    <section id="enfoque" class="relative py-24 px-5 sm:px-8 bg-[#0A1418] border-b border-[#2DD4BF]/15">
+      <div class="max-w-7xl mx-auto">
+        <!-- Qué incluye -->
+        <div class="reveal-unfold grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20 border-b border-[#2DD4BF]/15">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
+              TU WEB, LISTA PARA SALIR AL MUNDO
+            </span>
+            <h2 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+              El diseño es<br>solo el comienzo.
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+              Una experiencia completa, desde la primera idea hasta el lanzamiento.
+            </p>
+            <a
+              href="#contacto"
+              class="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#2DD4BF] hover:text-[#5EEAD4] border-b border-[#2DD4BF] pb-1 transition-colors"
+            >
+              <span>Definamos qué necesita tu web</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-7">
+            <ul class="divide-y divide-white/10 border-t border-b border-white/10">
+              <li class="py-4 flex items-center gap-3.5 text-sm sm:text-base text-slate-200">
+                <span class="font-mono font-bold text-[#2DD4BF]">+</span>
+                <span>Diseño personalizado para tu marca</span>
+              </li>
+              <li class="py-4 flex items-center gap-3.5 text-sm sm:text-base text-slate-200">
+                <span class="font-mono font-bold text-[#2DD4BF]">+</span>
+                <span>Adaptación a móvil, tablet y escritorio</span>
+              </li>
+              <li class="py-4 flex items-center gap-3.5 text-sm sm:text-base text-slate-200">
+                <span class="font-mono font-bold text-[#2DD4BF]">+</span>
+                <span>Optimización SEO básica</span>
+              </li>
+              <li class="py-4 flex items-center gap-3.5 text-sm sm:text-base text-slate-200">
+                <span class="font-mono font-bold text-[#2DD4BF]">+</span>
+                <span>Hosting, dominio y puesta en marcha</span>
+              </li>
+              <li class="py-4 flex items-center gap-3.5 text-sm sm:text-base text-slate-200">
+                <span class="font-mono font-bold text-[#2DD4BF]">+</span>
+                <span>Panel administrable cuando el proyecto lo requiere</span>
+              </li>
+              <li class="py-4 flex items-center gap-3.5 text-sm sm:text-base text-slate-200">
+                <span class="font-mono font-bold text-[#2DD4BF]">+</span>
+                <span>Capacitación y soporte según el alcance acordado</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 03 / Nuestra Forma de Pensar -->
+        <div class="reveal-unfold pt-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
+              03 / NUESTRA FORMA DE PENSAR
+            </span>
+            <h2 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+              Tu negocio<br>es el punto<br>de partida.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-xl sm:text-2xl font-semibold text-white leading-snug">
+              La tecnología tiene sentido cuando resuelve algo real.
+            </p>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+              Tu web debe explicar lo que haces y ayudar a tu visitante a dar el siguiente paso.
+              Entendemos tu negocio y conectamos diseño, contenido y desarrollo para conseguirlo.
+            </p>
+
+            <div class="pt-4 space-y-4">
+              <div class="glass-panel rounded-2xl p-6">
+                <strong class="block text-base sm:text-lg font-bold text-white">
+                  Diseño con intención
+                </strong>
+                <span class="mt-1.5 block text-sm text-slate-400 leading-relaxed">
+                  Cada elemento ayuda a entender, confiar o actuar.
+                </span>
+              </div>
+
+              <div class="glass-panel rounded-2xl p-6">
+                <strong class="block text-base sm:text-lg font-bold text-white">
+                  IA con utilidad
+                </strong>
+                <span class="mt-1.5 block text-sm text-slate-400 leading-relaxed">
+                  Asistentes para consultas, clasificación de contactos y automatización de tareas.
+                  Definimos contigo dónde aporta valor.
+                </span>
+              </div>
+
+              <div class="glass-panel rounded-2xl p-6">
+                <strong class="block text-base sm:text-lg font-bold text-white">
+                  Una base para crecer
+                </strong>
+                <span class="mt-1.5 block text-sm text-slate-400 leading-relaxed">
+                  Empieza con tu web y suma una tienda, un portal o integraciones cuando tu negocio lo necesite.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PREGUNTAS FRECUENTES -->
-    <section class="section faq">
-      <span class="eyebrow">05 / PREGUNTAS FRECUENTES</span>
+    <!-- =====================================================
+         04 / PROCESO DE CONSTRUCCIÓN INTERACTIVO (AUTHKIT CLI + LIVE BLUEPRINT)
+         ===================================================== -->
+    <section id="proceso" class="relative py-24 px-5 sm:px-8 bg-[#050B0E] border-b border-[#2DD4BF]/15">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal-unfold flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
+              04 / DE LA IDEA AL LANZAMIENTO
+            </span>
+            <h2 class="mt-4 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+              Un proceso claro.<br>Sin vueltas.
+            </h2>
+          </div>
+          <p class="text-sm text-slate-400 max-w-sm">
+            Haz clic en cada fase para visualizar cómo construimos tu web pieza por pieza.
+          </p>
+        </div>
 
-      <div class="split">
-        <h2>Tu web,<br>sin dudas.</h2>
+        <div class="reveal-unfold mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Interactive Steps List (Left) -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+            <button
+              type="button"
+              data-process-step="0"
+              class="process-step-btn text-left p-6 rounded-2xl border border-[#2DD4BF] bg-[#0F1D22] transition-all cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#2DD4BF] text-[#050B0E]">
+                  01
+                </span>
+                <span class="font-mono text-[11px] text-[#2DD4BF]">Estrategia</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-white">Entendemos</h3>
+              <p class="mt-1.5 text-sm text-slate-400">
+                Definimos objetivos, necesidades y el alcance de tu proyecto.
+              </p>
+            </button>
 
-        <div>
-          <details>
-            <summary>¿Con qué tipo de negocios trabajan?</summary>
-            <p>
-              Trabajamos con emprendedores, pymes, mypes, pequeñas
-              empresas, profesionales independientes y startups.
-              Adaptamos el diseño y las funcionalidades a cada sector.
+            <button
+              type="button"
+              data-process-step="1"
+              class="process-step-btn text-left p-6 rounded-2xl border border-white/10 bg-[#0A1418]/70 hover:border-[#2DD4BF]/40 transition-all cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-slate-300">
+                  02
+                </span>
+                <span class="font-mono text-[11px] text-slate-400">Diseño &amp; Prototipo</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-white">Diseñamos</h3>
+              <p class="mt-1.5 text-sm text-slate-400">
+                Ordenamos la experiencia y construimos una dirección visual.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-process-step="2"
+              class="process-step-btn text-left p-6 rounded-2xl border border-white/10 bg-[#0A1418]/70 hover:border-[#2DD4BF]/40 transition-all cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-slate-300">
+                  03
+                </span>
+                <span class="font-mono text-[11px] text-slate-400">Desarrollo &amp; IA</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-white">Desarrollamos</h3>
+              <p class="mt-1.5 text-sm text-slate-400">
+                Convertimos el diseño en una solución funcional e integrada.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-process-step="3"
+              class="process-step-btn text-left p-6 rounded-2xl border border-white/10 bg-[#0A1418]/70 hover:border-[#2DD4BF]/40 transition-all cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-slate-300">
+                  04
+                </span>
+                <span class="font-mono text-[11px] text-slate-400">Lanzamiento</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-white">Lanzamos</h3>
+              <p class="mt-1.5 text-sm text-slate-400">
+                Revisamos, publicamos y definimos los siguientes pasos.
+              </p>
+            </button>
+          </div>
+
+          <!-- AuthKit CLI & Live Piece-by-Piece Web Assembly Stage (Right) -->
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+            <!-- Terminal Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-2 font-mono text-xs text-slate-400">cuatroweb-build-engine</span>
+              </div>
+              <span id="process-badge" class="font-mono text-[11px] px-3 py-1 rounded-full bg-[#2DD4BF]/15 text-[#2DD4BF] border border-[#2DD4BF]/30">
+                FASE 01 · ESTRATEGIA
+              </span>
+            </div>
+
+            <!-- Interactive Visual Wireframe -> Glass UI -> AI -> Production Canvas -->
+            <div class="my-6 rounded-2xl bg-[#050B0E] border border-[#2DD4BF]/20 p-5 sm:p-6 min-h-[260px] flex flex-col justify-between">
+              <!-- Top Nav Piece -->
+              <div id="build-piece-nav" class="flex items-center justify-between p-3 rounded-xl border border-dashed border-slate-700 transition-all duration-500">
+                <div class="flex items-center gap-2">
+                  <span class="h-3 w-3 rounded bg-[#2DD4BF]/40"></span>
+                  <span class="h-2 w-20 rounded bg-slate-700"></span>
+                </div>
+                <div class="flex gap-2">
+                  <span class="h-2 w-10 rounded bg-slate-800"></span>
+                  <span class="h-2 w-10 rounded bg-slate-800"></span>
+                  <span id="build-cta-chip" class="px-2.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400 transition-all duration-500">
+                    CTA
+                  </span>
+                </div>
+              </div>
+
+              <!-- Middle Hero & Blocks Piece -->
+              <div class="my-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div id="build-piece-hero" class="sm:col-span-7 p-4 rounded-xl border border-dashed border-slate-700 transition-all duration-500">
+                  <span id="build-kicker" class="text-[10px] font-mono text-slate-500 block">
+                    // ARQUITECTURA DE CONTENIDO
+                  </span>
+                  <p id="build-headline" class="mt-1.5 text-base sm:text-lg font-bold text-slate-300 transition-colors">
+                    Estructura orientada a objetivos
+                  </p>
+                  <p id="build-subtext" class="mt-1 text-xs text-slate-500">
+                    Definición de propuesta de valor, audiencia y embudo de contacto.
+                  </p>
+                </div>
+
+                <div id="build-piece-ai" class="sm:col-span-5 p-4 rounded-xl border border-dashed border-slate-700 bg-white/[0.01] transition-all duration-500">
+                  <span class="text-[10px] font-mono text-slate-400 block">MÓDULO INTELIGENTE</span>
+                  <p id="build-ai-title" class="mt-1 text-xs font-bold text-slate-300">
+                    Wireframe &amp; Mapa de Sitio
+                  </p>
+                  <div class="mt-2.5 flex items-center gap-1.5">
+                    <span id="build-progress-bar" class="h-1.5 rounded-full bg-[#2DD4BF] transition-all duration-500" style="width: 25%"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Cards Piece -->
+              <div class="grid grid-cols-3 gap-2.5">
+                <div id="build-card-1" class="p-3 rounded-lg border border-dashed border-slate-800 text-[11px] font-mono text-slate-500 transition-all duration-500">
+                  01. Objetivos
+                </div>
+                <div id="build-card-2" class="p-3 rounded-lg border border-dashed border-slate-800 text-[11px] font-mono text-slate-500 transition-all duration-500">
+                  02. UI/UX
+                </div>
+                <div id="build-card-3" class="p-3 rounded-lg border border-dashed border-slate-800 text-[11px] font-mono text-slate-500 transition-all duration-500">
+                  03. Deploy
+                </div>
+              </div>
+            </div>
+
+            <!-- CLI Output Footer -->
+            <div class="rounded-xl bg-black/60 border border-white/10 p-4 font-mono text-xs">
+              <div class="flex items-center gap-2 text-[#2DD4BF]">
+                <span>$</span>
+                <span id="cli-command">npx cuatroweb init --estrategia</span>
+              </div>
+              <p id="cli-output" class="mt-1.5 text-slate-400">
+                ✓ Alcance definido, arquitectura de información y mapa de conversión listos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack Strip -->
+        <div class="reveal-unfold mt-16 pt-12 border-t border-[#2DD4BF]/15 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#2DD4BF]">
+              HERRAMIENTAS AL SERVICIO DE TU NEGOCIO
+            </span>
+            <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Tecnología que se adapta a ti.
+            </h3>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-white">CMS</span>
+            <span class="px-4 py-2 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-white">E-commerce</span>
+            <span class="px-4 py-2 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-white">Web apps</span>
+            <span class="px-4 py-2 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-white">APIs</span>
+            <span class="px-4 py-2 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-[#5EEAD4]">Inteligencia artificial</span>
+            <span class="px-4 py-2 rounded-xl glass-panel text-xs sm:text-sm font-semibold text-white">Analytics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         05 / PREGUNTAS FRECUENTES
+         ===================================================== -->
+    <section id="faq" class="py-24 px-5 sm:px-8 bg-[#0A1418] border-b border-[#2DD4BF]/15">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="reveal-unfold lg:col-span-5">
+          <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
+            05 / PREGUNTAS FRECUENTES
+          </span>
+          <h2 class="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+            Tu web,<br>sin dudas.
+          </h2>
+        </div>
+
+        <div class="reveal-unfold lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
+          <details class="py-5 group" open>
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+              <span>¿Con qué tipo de negocios trabajan?</span>
+              <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Trabajamos con emprendedores, pymes, mypes, pequeñas empresas, profesionales independientes y startups. Adaptamos el diseño y las funcionalidades a cada sector.
             </p>
           </details>
 
-          <details>
-            <summary>¿Qué incluye el servicio?</summary>
-            <p>
-              Diseño personalizado, desarrollo responsive, optimización
-              SEO básica, hosting, dominio y lanzamiento. Definimos
-              en la propuesta las funcionalidades, las condiciones
-              del hosting y dominio, y cualquier integración adicional.
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+              <span>¿Qué incluye el servicio?</span>
+              <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Diseño personalizado, desarrollo responsive, optimización SEO básica, hosting, dominio y lanzamiento. Definimos en la propuesta las funcionalidades, las condiciones del hosting y dominio, y cualquier integración adicional.
             </p>
           </details>
 
-          <details>
-            <summary>¿Cuánto tiempo tarda en estar lista mi web?</summary>
-            <p>
-              Normalmente entre 2 y 4 semanas desde que confirmamos
-              los detalles hasta el lanzamiento. El plazo depende
-              del alcance y del contenido disponible. Te mantenemos
-              informado en cada fase con actualizaciones constantes.
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+              <span>¿Cuánto tiempo tarda en estar lista mi web?</span>
+              <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Normalmente entre 2 y 4 semanas desde que confirmamos los detalles hasta el lanzamiento. El plazo depende del alcance y del contenido disponible. Te mantenemos informado en cada fase con actualizaciones constantes.
             </p>
           </details>
 
-          <details>
-            <summary>¿Puedo gestionar el contenido yo mismo?</summary>
-            <p>
-              Sí. Desarrollamos con CMS intuitivos o te damos acceso
-              a un panel simple para actualizar textos, imágenes
-              y contenido sin tocar código. Te enseñamos a utilizarlo.
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+              <span>¿Puedo gestionar el contenido yo mismo?</span>
+              <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Sí. Desarrollamos con CMS intuitivos o te damos acceso a un panel simple para actualizar textos, imágenes y contenido sin tocar código. Te enseñamos a utilizarlo.
             </p>
           </details>
 
-          <details>
-            <summary>¿Dan mantenimiento después del lanzamiento?</summary>
-            <p>
-              Sí. Quedamos disponibles para resolver dudas, hacer
-              ajustes menores y darte soporte técnico según el alcance
-              acordado. También ofrecemos planes de mantenimiento
-              mensual.
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+              <span>¿Dan mantenimiento después del lanzamiento?</span>
+              <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Sí. Quedamos disponibles para resolver dudas, hacer ajustes menores y darte soporte técnico según el alcance acordado. También ofrecemos planes de mantenimiento mensual.
             </p>
           </details>
 
-          <details>
-            <summary>¿Pueden mejorar mi web actual?</summary>
-            <p>
-              Sí. Revisamos tu sitio para identificar mejoras
-              en diseño, experiencia de usuario, estructura, SEO
-              y funcionalidades. Después definimos una propuesta
-              acorde a tus objetivos.
+          <details class="py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
+              <span>¿Pueden mejorar mi web actual?</span>
+              <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Sí. Revisamos tu sitio para identificar mejoras en diseño, experiencia de usuario, estructura, SEO y funcionalidades. Después definimos una propuesta acorde a tus objetivos.
             </p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- CONTACTO -->
-    <section id="contacto" class="contact section">
-      <div>
-        <span class="eyebrow">06 / TU SIGUIENTE PASO</span>
+    <!-- =====================================================
+         06 / CONTACTO
+         ===================================================== -->
+    <section id="contacto" class="relative py-24 px-5 sm:px-8 bg-[#050B0E] overflow-hidden">
+      <div class="liquid-orb orb-2" aria-hidden="true"></div>
 
-        <h2>
-          ¿Listo para<br>
-          empezar tu<br>
-          proyecto<span>?</span>
-        </h2>
+      <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="reveal-unfold lg:col-span-5">
+          <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
+            06 / TU SIGUIENTE PASO
+          </span>
 
-        <p>
-          Cuéntanos sobre tu negocio y la web que necesitas.
-          Definamos una solución, un presupuesto y un plan de trabajo.
-        </p>
-      </div>
+          <h2 class="mt-4 text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.06]">
+            ¿Listo para<br>
+            empezar tu<br>
+            proyecto<span class="text-[#2DD4BF]">?</span>
+          </h2>
 
-      <form id="brief">
-        <div class="brief-intro">
-          <h3>Empecemos por tu idea.</h3>
-          <p>Tu negocio · Tus objetivos · Tu próxima web</p>
+          <p class="mt-5 text-base text-slate-300 leading-relaxed">
+            Cuéntanos sobre tu negocio y la web que necesitas.
+            Definamos una solución, un presupuesto y un plan de trabajo.
+          </p>
+
+          <div class="mt-8 glass-panel rounded-2xl p-6 space-y-3 text-sm">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#2DD4BF]">
+              Respuesta directa · Equipo CuatroWeb
+            </p>
+            <p class="text-slate-300">
+              Completa el brief interactivo para generar tu resumen listo para compartir con nuestro equipo.
+            </p>
+          </div>
         </div>
 
-        <label>
-          Tu nombre
-          <input
-            name="nombre"
-            required
-            autocomplete="name"
-            placeholder="¿Cómo te llamas?"
-          >
-        </label>
+        <div class="reveal-unfold lg:col-span-7 glass-panel rounded-3xl p-7 sm:p-10 shadow-2xl">
+          <form id="brief" class="space-y-6">
+            <div>
+              <h3 class="text-2xl font-bold text-white">Empecemos por tu idea.</h3>
+              <p class="text-xs font-mono text-[#5EEAD4] mt-1">
+                Tu negocio · Tus objetivos · Tu próxima web
+              </p>
+            </div>
 
-        <label>
-          Tu correo
-          <input
-            type="email"
-            name="correo"
-            required
-            autocomplete="email"
-            placeholder="tu@empresa.com"
-          >
-        </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-300 block mb-2">Tu nombre</span>
+                <input
+                  name="nombre"
+                  required
+                  autocomplete="name"
+                  placeholder="¿Cómo te llamas?"
+                  class="w-full px-4 py-3.5 rounded-xl bg-[#050B0E]/80 border border-white/15 focus:border-[#2DD4BF] focus:outline-none text-white placeholder:text-slate-500 text-sm transition-colors"
+                >
+              </label>
 
-        <label>
-          ¿Qué necesitas?
-          <select name="servicio">
-            <option>Web corporativa o profesional</option>
-            <option>Tienda online</option>
-            <option>Landing page</option>
-            <option>CMS o portal administrable</option>
-            <option>Sistema o aplicación a medida</option>
-            <option>Agentes IA y automatización</option>
-            <option>Marketing digital y SEO</option>
-            <option>Un proyecto integral</option>
-          </select>
-        </label>
+              <label class="block">
+                <span class="text-xs font-semibold text-slate-300 block mb-2">Tu correo</span>
+                <input
+                  type="email"
+                  name="correo"
+                  required
+                  autocomplete="email"
+                  placeholder="tu@empresa.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-[#050B0E]/80 border border-white/15 focus:border-[#2DD4BF] focus:outline-none text-white placeholder:text-slate-500 text-sm transition-colors"
+                >
+              </label>
+            </div>
 
-        <label>
-          Cuéntanos tu idea
-          <textarea
-            name="idea"
-            required
-            rows="3"
-            placeholder="Tu objetivo, tu negocio y qué te gustaría mejorar"
-          ></textarea>
-        </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-300 block mb-2">¿Qué necesitas?</span>
+              <select
+                name="servicio"
+                class="w-full px-4 py-3.5 rounded-xl bg-[#050B0E]/80 border border-white/15 focus:border-[#2DD4BF] focus:outline-none text-white text-sm transition-colors"
+              >
+                <option class="bg-[#0A1418]">Web corporativa o profesional</option>
+                <option class="bg-[#0A1418]">Tienda online</option>
+                <option class="bg-[#0A1418]">Landing page</option>
+                <option class="bg-[#0A1418]">CMS o portal administrable</option>
+                <option class="bg-[#0A1418]">Sistema o aplicación a medida</option>
+                <option class="bg-[#0A1418]">Agentes IA y automatización</option>
+                <option class="bg-[#0A1418]">Marketing digital y SEO</option>
+                <option class="bg-[#0A1418]">Un proyecto integral</option>
+              </select>
+            </label>
 
-        <button class="button" type="submit">
-          Preparar mi solicitud
-        </button>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-300 block mb-2">Cuéntanos tu idea</span>
+              <textarea
+                name="idea"
+                required
+                rows="3"
+                placeholder="Tu objetivo, tu negocio y qué te gustaría mejorar"
+                class="w-full px-4 py-3.5 rounded-xl bg-[#050B0E]/80 border border-white/15 focus:border-[#2DD4BF] focus:outline-none text-white placeholder:text-slate-500 text-sm transition-colors"
+              ></textarea>
+            </label>
 
-        <p class="form-note">
-          Descarga tu resumen de proyecto para compartirlo con el equipo
-          de cuatroweb. Este formulario no envía datos.
-        </p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#5EEAD4] hover:brightness-110 text-[#050B0E] text-sm font-extrabold shadow-xl shadow-[#2DD4BF]/20 transition-all cursor-pointer"
+              >
+                <span>Preparar mi solicitud</span>
+                <span aria-hidden="true">↓</span>
+              </button>
 
-        <p id="success" role="status"></p>
-      </form>
+              <p class="text-xs text-slate-400 max-w-xs">
+                Descarga tu resumen de proyecto para compartirlo con el equipo de cuatroweb. Este formulario no envía datos.
+              </p>
+            </div>
+
+            <p id="success" role="status" class="text-sm font-semibold text-[#5EEAD4]"></p>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <a class="brand" href="#">
-      <img
-        src="assets/cuatroweb-transparent.svg"
-        alt="cuatroweb"
-      >
-    </a>
+  <!-- FOOTER -->
+  <footer class="bg-[#050B0E] border-t border-[#2DD4BF]/15 py-12 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <a href="#" class="flex items-center gap-3" aria-label="cuatroweb inicio">
+        <img
+          src="assets/cuatroweb-transparent.svg"
+          alt="cuatroweb"
+          class="h-9 w-auto max-w-[185px] object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <span class="hidden items-center gap-2 font-extrabold text-lg tracking-tight text-white">
+          <span class="h-7 w-7 rounded-lg bg-[#2DD4BF]/15 border border-[#2DD4BF]/50 flex items-center justify-center text-[#2DD4BF] font-mono text-sm">4</span>
+          <span>cuatro<span class="text-[#2DD4BF]">web</span></span>
+        </span>
+      </a>
 
-    <p>Tecnología que escala. Diseño que convierte.</p>
+      <p class="text-xs sm:text-sm text-slate-400">
+        Tecnología que escala. Diseño que convierte.
+      </p>
 
-    <a href="#servicios">Explorar servicios</a>
-
-    <span>© <span id="year"></span> cuatroweb</span>
+      <div class="flex items-center gap-6 text-xs text-slate-400">
+        <a href="#servicios" class="hover:text-[#2DD4BF] transition-colors">
+          Explorar servicios
+        </a>
+        <span>© <span id="year"></span> cuatroweb</span>
+      </div>
+    </div>
   </footer>
 
   <script>
     /* =====================================================
-       AÑO
+       1. AÑO ACTUAL
        ===================================================== */
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
     /* =====================================================
-       FORMULARIO: DESCARGA DEL RESUMEN
+       2. FORMULARIO: DESCARGA DEL RESUMEN DE PROYECTO
        ===================================================== */
+    document.getElementById("brief").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const content = [
+        "SOLICITUD DE PROYECTO — CUATROWEB",
+        "",
+        ...Array.from(data, ([key, value]) => key.toUpperCase() + ": " + value)
+      ].join("\n");
 
-    document
-      .getElementById("brief")
-      .addEventListener("submit", function (event) {
-        event.preventDefault();
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "proyecto-cuatroweb.txt";
+      link.click();
 
-        const data = new FormData(this);
-
-        const content = [
-          "SOLICITUD DE PROYECTO — CUATROWEB",
-          "",
-          ...Array.from(
-            data,
-            ([key, value]) => key.toUpperCase() + ": " + value
-          )
-        ].join("\n");
-
-        const blob = new Blob(
-          [content],
-          { type: "text/plain;charset=utf-8" }
-        );
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download = "proyecto-cuatroweb.txt";
-        link.click();
-
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-        document.getElementById("success").textContent =
-          "Tu resumen está listo. Descárgalo y compártelo con cuatroweb.";
-      });
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      document.getElementById("success").textContent =
+        "✓ Tu resumen está listo. Descárgalo y compártelo con cuatroweb.";
+    });
 
     /* =====================================================
-       FILTROS OPCIONALES DE PROYECTOS
+       3. SPOTLIGHT CURSOR GLOW (RESEND & VIVID)
        ===================================================== */
-
-    document.querySelectorAll("[data-filter]").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll("[data-filter]").forEach(item => {
-          const active = item === button;
-
-          item.classList.toggle("active", active);
-          item.setAttribute("aria-pressed", String(active));
-        });
-
-        document.querySelectorAll("[data-category]").forEach(card => {
-          card.hidden =
-            button.dataset.filter !== "all" &&
-            card.dataset.category !== button.dataset.filter;
-        });
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
       });
     });
 
     /* =====================================================
-       REVELADO AL DESPLAZARSE
+       4. DALA & VIVID SCROLL UNFOLD + ANIMATED COUNTERS
        ===================================================== */
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const motionReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.1 }
+      );
 
-    if (!motionReduced && "IntersectionObserver" in window) {
-      document.documentElement.classList.add("motion-ready");
-
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        });
-      }, {
-        threshold: .08
+      document.querySelectorAll(".reveal-unfold").forEach((el) => {
+        revealObserver.observe(el);
       });
-
-      document.querySelectorAll(
-        "main > section:not(.hero) > h2, " +
-        ".section-top, " +
-        ".feature-grid article, " +
-        ".real-project-grid article, " +
-        ".split, " +
-        ".steps, " +
-        ".tech-list"
-      ).forEach(element => {
-        element.classList.add("reveal");
-        revealObserver.observe(element);
+    } else {
+      document.querySelectorAll(".reveal-unfold").forEach((el) => {
+        el.classList.add("is-revealed");
       });
-
-      const hero = document.querySelector(".hero");
-
-      if (window.matchMedia("(pointer:fine)").matches) {
-        hero.addEventListener("pointermove", event => {
-          const box = hero.getBoundingClientRect();
-
-          hero.style.setProperty(
-            "--hero-x",
-            ((event.clientX - box.left) / box.width - .5) * 18 + "px"
-          );
-
-          hero.style.setProperty(
-            "--hero-y",
-            ((event.clientY - box.top) / box.height - .5) * 14 + "px"
-          );
-        });
-
-        hero.addEventListener("pointerleave", () => {
-          hero.style.setProperty("--hero-x", "0px");
-          hero.style.setProperty("--hero-y", "0px");
-        });
-      }
     }
 
-    /* =====================================================
-       CRISTAL: INCLINACIÓN Y PAUSA DE EFECTOS
-       ===================================================== */
+    // Animated Metric Counters
+    document.querySelectorAll(".metric-counter").forEach((counterEl) => {
+      const target = parseInt(counterEl.getAttribute("data-target") || "0", 10);
+      const suffix = counterEl.getAttribute("data-suffix") || "";
+      let animated = false;
 
-    (() => {
-      const hero = document.querySelector(".hero");
-      const scene = document.querySelector(".glass-scene");
+      const runCounter = () => {
+        if (animated) return;
+        animated = true;
+        const duration = 1400;
+        const startTime = performance.now();
 
-      if (!hero || !scene) return;
-
-      const reducedMotion = matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      );
-
-      if (matchMedia("(pointer:fine)").matches) {
-        hero.addEventListener("pointermove", event => {
-          if (reducedMotion.matches) return;
-
-          const rect = hero.getBoundingClientRect();
-
-          const relativeX =
-            (event.clientX - rect.left) / rect.width;
-
-          const relativeY =
-            (event.clientY - rect.top) / rect.height;
-
-          scene.style.setProperty(
-            "--tilt-y",
-            (relativeX - .5) * 7 + "deg"
-          );
-
-          scene.style.setProperty(
-            "--tilt-x",
-            -(relativeY - .5) * 5 + "deg"
-          );
-
-          scene.style.setProperty(
-            "--reflection-x",
-            relativeX * 100 + "%"
-          );
-        });
-
-        hero.addEventListener("pointerleave", () => {
-          scene.style.setProperty("--tilt-x", "0deg");
-          scene.style.setProperty("--tilt-y", "0deg");
-        });
-      }
-
-      let visible = true;
-
-      const pauseEffects = () => {
-        const paused = !visible || document.hidden;
-
-        scene.classList.toggle("scene-paused", paused);
-        hero.classList.toggle("effects-paused", paused);
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          const val = Math.round(eased * target);
+          counterEl.textContent = `${val}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            counterEl.textContent = `${target}${suffix}`;
+          }
+        };
+        requestAnimationFrame(step);
       };
 
-      if ("IntersectionObserver" in window) {
-        const heroObserver = new IntersectionObserver(entries => {
-          visible = entries[0].isIntersecting;
-          pauseEffects();
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const obs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            runCounter();
+            obs.disconnect();
+          }
+        }, { threshold: 0.3 });
+        obs.observe(counterEl);
+      } else {
+        counterEl.textContent = `${target}${suffix}`;
+      }
+    });
+
+    /* =====================================================
+       5. CUBO DE RUBIK 3D INTERACTIVO (27 SUB-CUBOS EN CSS 3D)
+       ===================================================== */
+    (() => {
+      const layerTop = document.getElementById("rubik-layer-top");
+      const layerMid = document.getElementById("rubik-layer-mid");
+      const layerBot = document.getElementById("rubik-layer-bot");
+      const spinEl = document.getElementById("rubik-spin");
+      const tiltEl = document.getElementById("rubik-tilt");
+      const zoneEl = document.getElementById("rubik-interactive-zone");
+      const statusEl = document.getElementById("cube-status-text");
+      const boostBtn = document.getElementById("cube-boost-btn");
+      const pills = Array.from(document.querySelectorAll("[data-cube-pill]"));
+
+      if (!layerTop || !layerMid || !layerBot || !spinEl) return;
+
+      const circuitSvg = `
+        <svg viewBox="0 0 60 60" fill="none" class="w-full h-full opacity-55">
+          <path d="M8 16H24L32 24H52" stroke="#2DD4BF" stroke-width="1.2"/>
+          <path d="M12 44H28L36 36H48" stroke="#5EEAD4" stroke-width="1"/>
+          <circle cx="24" cy="16" r="2" fill="#2DD4BF"/>
+          <circle cx="36" cy="36" r="2" fill="#5EEAD4"/>
+        </svg>
+      `;
+
+      // Build 27 sub-cubes (x, y, z in [-1, 0, 1])
+      const coords = [-1, 0, 1];
+      coords.forEach((y) => {
+        const targetLayer = y === -1 ? layerTop : y === 0 ? layerMid : layerBot;
+
+        coords.forEach((x) => {
+          coords.forEach((z) => {
+            const cubie = document.createElement("div");
+            cubie.className = "cubie";
+            cubie.style.transform = `translate3d(calc(${x} * var(--cubie-step)), calc(${y} * var(--cubie-step)), calc(${z} * var(--cubie-step)))`;
+
+            const isCrystal = (Math.abs(x) + Math.abs(y) + Math.abs(z)) % 2 === 1;
+            const faces = [
+              { name: "front", outer: z === 1 },
+              { name: "back", outer: z === -1 },
+              { name: "right", outer: x === 1 },
+              { name: "left", outer: x === -1 },
+              { name: "top", outer: y === -1 },
+              { name: "bottom", outer: y === 1 },
+            ];
+
+            faces.forEach((f) => {
+              const faceDiv = document.createElement("div");
+              if (!f.outer) {
+                faceDiv.className = `cubie-face face-${f.name} face-inner`;
+              } else if (isCrystal) {
+                faceDiv.className = `cubie-face face-${f.name} face-crystal`;
+              } else {
+                faceDiv.className = `cubie-face face-${f.name} face-obsidian`;
+                if ((x + y + z) % 2 === 0) {
+                  faceDiv.innerHTML = circuitSvg;
+                }
+              }
+              cubie.appendChild(faceDiv);
+            });
+
+            targetLayer.appendChild(cubie);
+          });
+        });
+      });
+
+      // Interactive pointer tilt
+      if (zoneEl && tiltEl && window.matchMedia("(pointer: fine)").matches) {
+        zoneEl.addEventListener("pointermove", (e) => {
+          const rect = zoneEl.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltEl.style.setProperty("--cube-tilt-y", `${-36 + nx * 26}deg`);
+          tiltEl.style.setProperty("--cube-tilt-x", `${-24 - ny * 22}deg`);
         });
 
-        heroObserver.observe(hero);
+        zoneEl.addEventListener("pointerleave", () => {
+          tiltEl.style.setProperty("--cube-tilt-y", "-36deg");
+          tiltEl.style.setProperty("--cube-tilt-x", "-24deg");
+        });
       }
 
-      document.addEventListener(
-        "visibilitychange",
-        pauseEffects
-      );
+      // Choreography loop: layers shift, rotate, and snap smoothly
+      const phases = [
+        {
+          label: "● Módulo UI/UX alineado",
+          top: "translateY(-14px) rotateY(90deg)",
+          mid: "translateY(0px) rotateY(0deg)",
+          bot: "translateY(14px) rotateY(0deg)",
+          pillIndex: 0,
+        },
+        {
+          label: "● Código limpio compilando",
+          top: "translateY(-8px) rotateY(90deg)",
+          mid: "translateY(0px) rotateY(-90deg)",
+          bot: "translateY(8px) rotateY(0deg)",
+          pillIndex: 1,
+        },
+        {
+          label: "● SEO & Velocidad optimizados",
+          top: "translateY(-4px) rotateY(0deg)",
+          mid: "translateY(0px) rotateY(-90deg)",
+          bot: "translateY(4px) rotateY(90deg)",
+          pillIndex: 2,
+        },
+        {
+          label: "● Arquitectura web lista para convertir",
+          top: "translateY(0px) rotateY(0deg)",
+          mid: "translateY(0px) rotateY(0deg)",
+          bot: "translateY(0px) rotateY(0deg)",
+          pillIndex: 3,
+        },
+      ];
+
+      let phaseIdx = 3;
+      let baseYaw = 0;
+      let spinSpeed = 0.28;
+
+      const applyPhase = (idx) => {
+        const p = phases[idx];
+        layerTop.style.transform = p.top;
+        layerMid.style.transform = p.mid;
+        layerBot.style.transform = p.bot;
+        if (statusEl) statusEl.textContent = p.label;
+
+        pills.forEach((pill, i) => {
+          pill.classList.toggle("pill-active", i === p.pillIndex || idx === 3);
+        });
+      };
+
+      applyPhase(3);
+
+      const triggerAssemblySequence = () => {
+        phaseIdx = (phaseIdx + 1) % phases.length;
+        applyPhase(phaseIdx);
+        spinSpeed = 1.65;
+        setTimeout(() => {
+          spinSpeed = 0.28;
+        }, 750);
+      };
+
+      if (!prefersReducedMotion) {
+        setInterval(() => {
+          phaseIdx = (phaseIdx + 1) % phases.length;
+          applyPhase(phaseIdx);
+        }, 2600);
+
+        const animateSpin = () => {
+          baseYaw = (baseYaw + spinSpeed) % 360;
+          spinEl.style.transform = `rotateY(${baseYaw}deg)`;
+          requestAnimationFrame(animateSpin);
+        };
+        requestAnimationFrame(animateSpin);
+      }
+
+      if (zoneEl) {
+        zoneEl.addEventListener("click", triggerAssemblySequence);
+      }
+      if (boostBtn) {
+        boostBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerAssemblySequence();
+        });
+      }
+    })();
+
+    /* =====================================================
+       6. PROCESO DE CONSTRUCCIÓN INTERACTIVO (CLI & WIREFRAME -> PROD)
+       ===================================================== */
+    (() => {
+      const stepBtns = Array.from(document.querySelectorAll("[data-process-step]"));
+      const badgeEl = document.getElementById("process-badge");
+      const navPiece = document.getElementById("build-piece-nav");
+      const heroPiece = document.getElementById("build-piece-hero");
+      const aiPiece = document.getElementById("build-piece-ai");
+      const ctaChip = document.getElementById("build-cta-chip");
+      const kickerEl = document.getElementById("build-kicker");
+      const headlineEl = document.getElementById("build-headline");
+      const subtextEl = document.getElementById("build-subtext");
+      const aiTitleEl = document.getElementById("build-ai-title");
+      const progressBar = document.getElementById("build-progress-bar");
+      const card1 = document.getElementById("build-card-1");
+      const card2 = document.getElementById("build-card-2");
+      const card3 = document.getElementById("build-card-3");
+      const cliCmd = document.getElementById("cli-command");
+      const cliOut = document.getElementById("cli-output");
+
+      if (stepBtns.length === 0) return;
+
+      const stageStates = [
+        {
+          badge: "FASE 01 · ESTRATEGIA",
+          cmd: "npx cuatroweb init --estrategia",
+          out: "✓ Alcance definido, arquitectura de información y mapa de conversión listos.",
+          kicker: "// 01. ARQUITECTURA DE CONTENIDO",
+          headline: "Estructura orientada a objetivos",
+          subtext: "Definición de propuesta de valor, audiencia y embudo de contacto.",
+          aiTitle: "Blueprint & Mapa de Sitio",
+          progress: "25%",
+          solidBorder: false,
+          aiActive: false,
+          liveGlow: false,
+        },
+        {
+          badge: "FASE 02 · DISEÑO & PROTOTIPO",
+          cmd: "cuatroweb design --ui-system --responsive",
+          out: "✓ Sistema visual en cristal oscuro, tipografía y prototipo interactivo aprobados.",
+          kicker: "// 02. SISTEMA VISUAL UI/UX",
+          headline: "Diseño a medida que genera confianza",
+          subtext: "Jerarquía visual clara, micro-interacciones y adaptación móvil total.",
+          aiTitle: "Prototipo UI/UX Interactivo",
+          progress: "55%",
+          solidBorder: true,
+          aiActive: false,
+          liveGlow: false,
+        },
+        {
+          badge: "FASE 03 · DESARROLLO & IA",
+          cmd: "cuatroweb build --performance --ai-agent",
+          out: "✓ Código limpio, SEO técnico, integraciones y asistente IA conectados.",
+          kicker: "// 03. CÓDIGO LIMPIO + AGENTE IA",
+          headline: "Velocidad extrema e inteligencia aplicada",
+          subtext: "Automatización de consultas, formularios inteligentes y carga instantánea.",
+          aiTitle: "Agente IA & APIs Activos",
+          progress: "85%",
+          solidBorder: true,
+          aiActive: true,
+          liveGlow: false,
+        },
+        {
+          badge: "FASE 04 · LANZAMIENTO EN PRODUCCIÓN",
+          cmd: "cuatroweb deploy --prod --ssl --lighthouse-99",
+          out: "🚀 Sitio publicado en producción con dominio, SSL y soporte continuo.",
+          kicker: "// 04. ONLINE · 99/100 LIGHTHOUSE",
+          headline: "Tu web lista para convertir visitas en clientes",
+          subtext: "Hosting optimizado, analítica activa y acompañamiento post-lanzamiento.",
+          aiTitle: "200 OK · En Producción",
+          progress: "100%",
+          solidBorder: true,
+          aiActive: true,
+          liveGlow: true,
+        },
+      ];
+
+      let activeStep = 0;
+      let autoRotate = !prefersReducedMotion;
+
+      const renderStep = (index) => {
+        activeStep = index;
+        const st = stageStates[index];
+
+        stepBtns.forEach((btn, idx) => {
+          const isCurrent = idx === index;
+          btn.classList.toggle("border-[#2DD4BF]", isCurrent);
+          btn.classList.toggle("bg-[#0F1D22]", isCurrent);
+          btn.classList.toggle("border-white/10", !isCurrent);
+          btn.classList.toggle("bg-[#0A1418]/70", !isCurrent);
+
+          const numBadge = btn.querySelector("span");
+          if (numBadge) {
+            numBadge.classList.toggle("bg-[#2DD4BF]", isCurrent);
+            numBadge.classList.toggle("text-[#050B0E]", isCurrent);
+            numBadge.classList.toggle("bg-white/10", !isCurrent);
+            numBadge.classList.toggle("text-slate-300", !isCurrent);
+          }
+        });
+
+        if (badgeEl) badgeEl.textContent = st.badge;
+        if (cliCmd) cliCmd.textContent = st.cmd;
+        if (cliOut) cliOut.textContent = st.out;
+        if (kickerEl) kickerEl.textContent = st.kicker;
+        if (headlineEl) {
+          headlineEl.textContent = st.headline;
+          headlineEl.className = st.liveGlow
+            ? "mt-1.5 text-base sm:text-lg font-extrabold text-[#5EEAD4] transition-colors"
+            : "mt-1.5 text-base sm:text-lg font-bold text-white transition-colors";
+        }
+        if (subtextEl) subtextEl.textContent = st.subtext;
+        if (aiTitleEl) aiTitleEl.textContent = st.aiTitle;
+        if (progressBar) progressBar.style.width = st.progress;
+
+        // Visual assembly styling
+        [navPiece, heroPiece].forEach((el) => {
+          if (!el) return;
+          el.classList.toggle("border-dashed", !st.solidBorder);
+          el.classList.toggle("border-solid", st.solidBorder);
+          el.classList.toggle("border-[#2DD4BF]/40", st.solidBorder);
+          el.classList.toggle("bg-[#0F1D22]/60", st.solidBorder);
+        });
+
+        if (ctaChip) {
+          ctaChip.className = st.solidBorder
+            ? "px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2DD4BF] text-[#050B0E] transition-all"
+            : "px-2.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400 transition-all";
+        }
+
+        if (aiPiece) {
+          aiPiece.classList.toggle("border-dashed", !st.aiActive);
+          aiPiece.classList.toggle("border-solid", st.aiActive);
+          aiPiece.classList.toggle("border-[#2DD4BF]/60", st.aiActive);
+          aiPiece.classList.toggle("bg-[#2DD4BF]/10", st.aiActive);
+        }
+
+        [card1, card2, card3].forEach((c, cIdx) => {
+          if (!c) return;
+          const lit = index >= cIdx;
+          c.classList.toggle("border-dashed", !lit);
+          c.classList.toggle("border-solid", lit);
+          c.classList.toggle("border-[#2DD4BF]/45", lit);
+          c.classList.toggle("text-[#5EEAD4]", lit);
+          c.classList.toggle("bg-[#0F1D22]/50", lit);
+        });
+      };
+
+      renderStep(0);
+
+      stepBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          autoRotate = false;
+          renderStep(idx);
+        });
+      });
+
+      if (autoRotate) {
+        setInterval(() => {
+          if (!autoRotate) return;
+          activeStep = (activeStep + 1) % stageStates.length;
+          renderStep(activeStep);
+        }, 3600);
+      }
     })();
   </script>
 </body>
