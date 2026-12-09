@@ -1,1 +1,3195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <title>cuatroweb — Diseño web e inteligencia artificial</title>
+
+  <meta
+    name="description"
+    content="Diseño web con IA, aplicaciones a medida, agentes inteligentes y marketing digital. Tecnología que escala. Diseño que convierte."
+  >
+
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230B0B0D'/%3E%3Ctext x='10' y='30' fill='%237DE6DC' font-size='30' font-family='sans-serif'%3E4%3C/text%3E%3C/svg%3E"
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* =====================================================
+       IDENTIDAD
+       ===================================================== */
+
+    :root {
+      --black: #001b1b;
+      --white: #effbf8;
+      --gray: #a5bfbd;
+      --lime: #7de6dc;
+      --pink: #f4d5f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--black);
+      color: var(--white);
+      font-family: Manrope, Arial, sans-serif;
+      font-size: 16px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 5px;
+    }
+
+    p {
+      font-weight: 400;
+    }
+
+    h2 {
+      margin: 30px 0 55px;
+      font-size: clamp(40px, 4.5vw, 68px);
+      font-weight: 600;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1.7;
+    }
+
+    .section {
+      padding: 95px 6%;
+      scroll-margin-top: 20px;
+    }
+
+    .section-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .section-top p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .light {
+      background: #edf8f5;
+      color: #002925;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 30px;
+    }
+
+    .split h2 {
+      margin-top: 0;
+    }
+
+    .split p {
+      color: var(--gray);
+      line-height: 1.75;
+    }
+
+    .split .lead {
+      margin-top: 0;
+      color: var(--white);
+      font-size: 28px;
+      line-height: 1.4;
+    }
+
+    /* =====================================================
+       HEADER Y LOGO
+       ===================================================== */
+
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 105px;
+      padding: 0 6%;
+      background: #003e3c;
+      border-bottom: 1px solid #a9efe41c;
+    }
+
+    header .brand,
+    footer .brand {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      width: 210px;
+      height: 46px;
+      overflow: visible;
+    }
+
+    header .brand img,
+    footer .brand img {
+      position: static;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      margin: 0;
+      object-fit: contain;
+      object-position: left center;
+      transform: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 34px;
+      color: #c3c3c8;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #a6fff2;
+    }
+
+    /* =====================================================
+       BOTONES
+       ===================================================== */
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 25px;
+      border: 0;
+      border-radius: 9px;
+      background: linear-gradient(
+        105deg,
+        #c8fff6 0%,
+        #e7fcf6 65%,
+        #f4d5f8 100%
+      );
+      color: #002925;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .button:hover {
+      background: linear-gradient(105deg, #dcfff9, #f9e6fc);
+      box-shadow: 0 6px 30px #7de6dc20;
+      transform: translateY(-3px);
+    }
+
+    .small {
+      padding: 13px 24px;
+      font-size: 14px;
+    }
+
+    .secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid #ffffff60;
+    }
+
+    .secondary:hover {
+      background: #ffffff15;
+    }
+
+    /* =====================================================
+       HERO
+       ===================================================== */
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 700px;
+      padding: 75px 6% 120px;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          ellipse at 85% 65%,
+          #007a7880,
+          transparent 48%
+        ),
+        linear-gradient(
+          120deg,
+          #001b1b 20%,
+          #002d2b 100%
+        );
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse at 77% 70%,
+          #17483a38,
+          transparent 48%
+        ),
+        radial-gradient(
+          ellipse at 60% 35%,
+          #112e261f,
+          transparent 60%
+        );
+    }
+
+    .hero > .eyebrow,
+    .hero > h1,
+    .hero > .hero-bottom {
+      position: relative;
+      z-index: 2;
+      max-width: 59%;
+      pointer-events: none;
+    }
+
+    .hero > .eyebrow {
+      display: inline-block;
+      max-width: none;
+      padding: 8px 14px;
+      border: 1px solid #76d9cd40;
+      border-radius: 30px;
+      background: #003e3c80;
+      color: #c4eee7;
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    .hero > .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 10px;
+      border: 1px solid #a4c8b0;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      margin: 30px 0 25px;
+      font-size: clamp(48px, 5vw, 75px);
+      font-weight: 600;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+
+    .hero-line {
+      display: block !important;
+      color: var(--white) !important;
+    }
+
+    .hero-line:first-child {
+      color: #858b89 !important;
+    }
+
+    .hero-line.accent-line,
+    .hero-line:last-child {
+      color: #effbf8 !important;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .hero-bottom p {
+      max-width: 440px;
+      margin: 0 0 22px;
+      color: #a7b0ab;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+      pointer-events: auto;
+    }
+
+    .hero .button {
+      padding: 16px 24px;
+      font-size: 14px;
+    }
+
+    .hero .button.secondary {
+      padding-left: 10px;
+      background: transparent;
+      color: #effbf8;
+      border: 1px solid #b4e7df55;
+    }
+
+    .hero .button.secondary:hover {
+      background: #9de9dc12;
+      color: white;
+      box-shadow: none;
+    }
+
+    .hero-footnote {
+      position: absolute;
+      right: 6%;
+      bottom: 25px;
+      left: 6%;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 22px;
+      color: #a5bfbd;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+
+    .hero-footnote a {
+      color: #d5d9cc;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    .vertical {
+      display: none;
+    }
+
+    /* =====================================================
+       HERO: PIEZAS DE CRISTAL
+       ===================================================== */
+
+    .glass-scene {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      perspective: 1400px;
+    }
+
+    .slab-scene {
+      top: 70px;
+      right: -8%;
+      bottom: auto;
+      left: auto;
+      width: 67%;
+      height: 590px;
+      overflow: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    .slab-scene::after {
+      content: "";
+      position: absolute;
+      bottom: 65px;
+      left: 35%;
+      z-index: -1;
+      width: 45%;
+      height: 100px;
+      border-radius: 50%;
+      background: #52bfa526;
+      filter: blur(50px);
+    }
+
+    .signal-trails {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: .8;
+      filter: drop-shadow(0 0 5px #66cf9a0a);
+    }
+
+    .slab-assembly {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform:
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg));
+      transition: transform 1.2s ease;
+    }
+
+    .solid-slab {
+      position: absolute;
+      width: 185px;
+      height: 185px;
+      transform-style: preserve-3d;
+      --sx: 0px;
+      --sz: 0px;
+      animation: slab-drift 12s ease-in-out infinite;
+    }
+
+    .slab-code {
+      top: 57%;
+      left: 33%;
+      opacity: .65;
+      --sz: -50px;
+      animation-delay: -4s;
+    }
+
+    .slab-main {
+      top: 47%;
+      left: 48%;
+      z-index: 3;
+      --sz: 45px;
+      animation-delay: -1s;
+    }
+
+    .slab-network {
+      top: 59%;
+      left: 66%;
+      opacity: .48;
+      --sz: -20px;
+      animation-delay: -8s;
+    }
+
+    .slab-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid #a2e4ce50;
+      border-radius: 22px;
+      background: linear-gradient(
+        145deg,
+        #6da3936b,
+        #265345b3 30%,
+        #102c25ed 80%
+      );
+      background-position:
+        var(--reflection-x, 50%)
+        var(--reflection-y, 50%);
+      color: #b9f7e8;
+      box-shadow:
+        inset 0 2px 2px #d0fff840,
+        inset 0 -1px 2px #1b5445,
+        0 25px 45px #0008;
+      backdrop-filter: blur(5px);
+      transform: translateZ(12px);
+      transition: box-shadow 1.2s ease;
+    }
+
+    .slab-face::after {
+      content: "";
+      position: absolute;
+      inset: -100%;
+      background: linear-gradient(
+        110deg,
+        transparent 42%,
+        #b2f4dd25 49%,
+        transparent 56%
+      );
+      transform: translateX(-35%);
+      animation: slab-light 10s ease-in-out infinite;
+    }
+
+    .slab-face svg {
+      width: 58%;
+      height: 58%;
+      color: #77bba3;
+      opacity: .8;
+      filter: drop-shadow(0 2px 0 #061910);
+    }
+
+    .slab-main .slab-face {
+      border-color: #9ce2c470;
+      background: linear-gradient(
+        145deg,
+        #9ad8c59c,
+        #356e5abf 30%,
+        #123d2fe8 70%
+      );
+      box-shadow:
+        inset 0 2px 2px #d0fff840,
+        inset 0 -1px 2px #1b5445,
+        0 25px 45px #0008,
+        0 0 40px #5dcba10b;
+    }
+
+    .slab-main .slab-face svg {
+      color: #9cccb5;
+    }
+
+    .slab-edge {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1a3d30, #061410);
+      box-shadow:
+        0 15px 0 #071a13,
+        0 16px 1px #72ae8920,
+        0 40px 40px #0007;
+      transform: translateZ(-4px);
+    }
+
+    .scene-paused .solid-slab,
+    .scene-paused .slab-face::after {
+      animation-play-state: paused;
+    }
+
+    @keyframes slab-drift {
+      0%,
+      100% {
+        transform:
+          translate3d(0, 0, var(--sz))
+          rotateX(45deg)
+          rotateY(-12deg)
+          rotateZ(-28deg);
+      }
+
+      50% {
+        transform:
+          translate3d(0, -12px, var(--sz))
+          rotateX(49deg)
+          rotateY(-9deg)
+          rotateZ(-25deg);
+      }
+    }
+
+    @keyframes slab-light {
+      0%,
+      15%,
+      100% {
+        transform: translateX(-35%);
+        opacity: 0;
+      }
+
+      35%,
+      65% {
+        opacity: 1;
+      }
+
+      80% {
+        transform: translateX(35%);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================
+       HERO: LUCES, PARTÍCULAS Y SEÑALES
+       ===================================================== */
+
+    .hero-atmosphere {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    .ambient-light {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      will-change: transform;
+    }
+
+    .light-a {
+      top: 5%;
+      left: 50%;
+      width: 60%;
+      height: 110%;
+      background: radial-gradient(
+        ellipse,
+        #00bfc354,
+        transparent 65%
+      );
+      animation: ambient-drift 22s ease-in-out infinite alternate;
+    }
+
+    .light-b {
+      top: 24%;
+      left: 55%;
+      width: 50%;
+      height: 60%;
+      opacity: .5;
+      background: radial-gradient(
+        ellipse,
+        #1d8b7b30,
+        transparent 65%
+      );
+      animation:
+        ambient-drift-secondary 28s ease-in-out infinite alternate;
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("assets/hero-grain.svg");
+      background-repeat: repeat;
+      opacity: .055;
+      mix-blend-mode: soft-light;
+    }
+
+    .signal-pulse {
+      stroke-dasharray: 22 978;
+      stroke-dashoffset: 1000;
+      stroke-linecap: round;
+      opacity: 0;
+      animation: signal-flow 14s linear infinite;
+    }
+
+    .signal-pulse.pulse-3 {
+      animation-delay: -4.5s;
+      animation-duration: 17s;
+    }
+
+    .signal-pulse.pulse-6 {
+      animation-delay: -9s;
+      animation-duration: 19s;
+    }
+
+    .data-constellation {
+      position: absolute;
+      inset: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .data-point {
+      position: absolute;
+      top: var(--point-y);
+      left: var(--point-x);
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #bedbd0;
+      box-shadow: 0 0 7px #b4ffca30;
+      opacity: .3;
+      will-change: opacity;
+      animation:
+        node-breathe
+        var(--point-duration)
+        ease-in-out
+        var(--point-delay)
+        infinite;
+    }
+
+    .data-point:nth-child(3n) {
+      background: #7de6dc;
+      box-shadow: 0 0 10px #7de6dc40;
+    }
+
+    .star-point {
+      width: 3px;
+      height: 3px;
+      background: #d1eddd;
+    }
+
+    .star-point::before,
+    .star-point::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: linear-gradient(
+        transparent,
+        #a6dabf,
+        transparent
+      );
+      transform: translate(-50%, -50%);
+    }
+
+    .star-point::before {
+      width: 1px;
+      height: 11px;
+    }
+
+    .star-point::after {
+      width: 11px;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #a6dabf,
+        transparent
+      );
+    }
+
+    .data-lightbeam {
+      position: absolute;
+      top: -650px;
+      left: 65%;
+      display: block;
+      width: 170px;
+      height: 1000px;
+      background: linear-gradient(
+        to right,
+        transparent 20%,
+        #7de6dc03 40%,
+        #7de6dc13 49%,
+        #d2fff50a 52%,
+        transparent 72%
+      );
+      opacity: .5;
+      filter: blur(9px);
+      transform: rotate(48deg);
+      transform-origin: center;
+      pointer-events: none;
+      animation: beam-shift 24s ease-in-out infinite alternate;
+    }
+
+    .data-lightbeam::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 49%;
+      width: 1px;
+      background: linear-gradient(
+        transparent,
+        #d9f7b530,
+        transparent
+      );
+    }
+
+    .effects-paused .ambient-light,
+    .effects-paused .signal-pulse,
+    .effects-paused .solid-slab,
+    .effects-paused .slab-face::after,
+    .effects-paused .data-point,
+    .effects-paused .data-lightbeam {
+      animation-play-state: paused;
+    }
+
+    @keyframes ambient-drift {
+      0% {
+        transform: translate3d(-7%, -3%, 0) scale(.94);
+        opacity: .55;
+      }
+
+      50% {
+        opacity: .85;
+      }
+
+      100% {
+        transform: translate3d(8%, 8%, 0) scale(1.08);
+        opacity: .65;
+      }
+    }
+
+    @keyframes ambient-drift-secondary {
+      from {
+        transform: translate3d(5%, 7%, 0) scale(1);
+      }
+
+      to {
+        transform: translate3d(-12%, -8%, 0) scale(1.12);
+      }
+    }
+
+    @keyframes signal-flow {
+      0% {
+        stroke-dashoffset: 1000;
+        opacity: 0;
+      }
+
+      12% {
+        opacity: 0;
+      }
+
+      23%,
+      70% {
+        opacity: .6;
+      }
+
+      88%,
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+    }
+
+    @keyframes node-breathe {
+      0%,
+      100% {
+        opacity: .15;
+        transform: translate3d(0, 0, 0);
+      }
+
+      45% {
+        opacity: .58;
+      }
+
+      65% {
+        opacity: .28;
+        transform: translate3d(2px, -6px, 0);
+      }
+    }
+
+    @keyframes beam-shift {
+      0% {
+        transform: translateX(-35px) rotate(48deg);
+        opacity: .35;
+      }
+
+      50% {
+        opacity: .65;
+      }
+
+      100% {
+        transform: translateX(65px) rotate(43deg);
+        opacity: .42;
+      }
+    }
+
+    /* =====================================================
+       CLIENTES
+       ===================================================== */
+
+    .clients {
+      padding: 25px 6% 55px;
+      background: #001b1b;
+      text-align: left;
+    }
+
+    .clients > .eyebrow,
+    .clients > .client-note {
+      display: none;
+    }
+
+    .clients h2 {
+      margin: 0 0 18px;
+      color: var(--gray);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+
+    .clients h2 br {
+      display: none;
+    }
+
+    .client-logos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .real-clients {
+      gap: 45px;
+      max-width: 1100px;
+      margin: 0;
+    }
+
+    .real-clients a {
+      padding: 12px 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .real-clients a > span {
+      display: block;
+      margin-top: 8px;
+      color: #909098;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .08em;
+    }
+
+    .real-clients a:hover {
+      color: var(--lime);
+    }
+
+    /* =====================================================
+       SERVICIOS
+       ===================================================== */
+
+    .web-services {
+      padding-top: 100px;
+      padding-bottom: 80px;
+      background: #111310;
+    }
+
+    .section-intro {
+      max-width: 700px;
+      margin-top: -20px;
+      margin-bottom: 45px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #ffffff20;
+      border-left: 1px solid #ffffff20;
+    }
+
+    .feature-grid article {
+      padding: 38px;
+      border-right: 1px solid #ffffff20;
+      border-bottom: 1px solid #ffffff20;
+      border-radius: 0;
+      background: transparent;
+      transition: background .4s;
+    }
+
+    .feature-grid article:hover {
+      background: #1b2016;
+    }
+
+    .feature-icon {
+      display: inline-block;
+      padding: 0;
+      color: #93939b;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .feature-grid h3 {
+      margin-top: 28px;
+      font-size: 24px;
+    }
+
+    .feature-grid p {
+      color: var(--gray);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .feature-label {
+      display: block;
+      margin-top: 25px;
+      padding-top: 18px;
+      color: var(--lime);
+      font-size: 12px;
+      letter-spacing: .06em;
+      line-height: 1.7;
+    }
+
+    /* =====================================================
+       MARQUESINA
+       ===================================================== */
+
+    .marquee {
+      padding: 35px 0 55px;
+      overflow: hidden;
+      background: #002724;
+      pointer-events: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: none !important;
+    }
+
+    .marquee-track span {
+      padding-right: 20px;
+      color: #baf9eb;
+      font-size: clamp(65px, 10vw, 155px);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1;
+      white-space: nowrap;
+      opacity: .045;
+    }
+
+    /* =====================================================
+       PROYECTOS
+       ===================================================== */
+
+    .real-project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px 36px;
+    }
+
+    .real-project-grid > .project:last-child {
+      grid-column: auto;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .project[hidden] {
+      display: none;
+    }
+
+    .portfolio-cover {
+      position: relative;
+      display: block;
+      height: 420px;
+      min-height: 0;
+      padding: 45px;
+      overflow: hidden;
+      border: 1px solid #d6fff018;
+      border-radius: 3px;
+      background: #e4e1da;
+      perspective: 1000px;
+      transition: transform .2s;
+    }
+
+    .portfolio-cover:hover {
+      transform: none;
+    }
+
+    .portfolio-cover.horizons {
+      background: #d5dee2;
+    }
+
+    .portfolio-cover.diana {
+      height: 420px;
+      background: #d8d2e1;
+    }
+
+    .portfolio-cover.restaurant {
+      background: #d9cec1;
+    }
+
+    .portfolio-cover.divino-project {
+      display: block;
+      padding: 45px;
+      background: #dce8ee;
+    }
+
+    .theatre {
+      color: #fff5e6;
+    }
+
+    .horizons {
+      color: #e9f2f5;
+    }
+
+    .diana {
+      color: #40294d;
+    }
+
+    .project-browser {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 12px;
+      border-radius: 7px 7px 0 0;
+      background: #202024;
+      color: #b8b8bd;
+      box-shadow: 0 15px 40px #0002;
+      transform: rotateX(3deg);
+    }
+
+    .project-browser > span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #626269;
+    }
+
+    .project-browser small {
+      margin-left: 12px;
+      font-size: 11px;
+      letter-spacing: .03em;
+    }
+
+    .project-shot {
+      height: 320px;
+      overflow: hidden;
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 25px 45px #0002;
+    }
+
+    .project-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: translateY(0);
+      transition: transform 1s cubic-bezier(.2, .65, .3, 1);
+    }
+
+    .portfolio-cover:hover .project-shot img,
+    .portfolio-cover:focus .project-shot img {
+      transform: translateY(-18%);
+    }
+
+    .project-visit {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      padding: 12px 18px;
+      border-radius: 30px;
+      background: var(--black);
+      color: white;
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .3s, transform .3s;
+    }
+
+    .portfolio-cover:hover .project-visit,
+    .portfolio-cover:focus-visible .project-visit {
+      opacity: 1;
+      transform: none;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .project-meta h3 {
+      margin: 20px 0 7px;
+      font-size: 25px;
+    }
+
+    .project-meta p {
+      color: #505057;
+      font-size: 14px;
+    }
+
+    .demo-badge {
+      padding: 7px 10px;
+      border: 1px solid #001b1b30;
+      border-radius: 20px;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+
+    .project-description,
+    .portfolio-note {
+      color: #505057;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .project-description {
+      max-width: 500px;
+    }
+
+    .portfolio-note {
+      margin-top: 35px;
+    }
+
+    .project-new {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      padding: 11px 15px;
+      border-radius: 25px;
+      background: var(--lime);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .restaurant .project-new {
+      right: auto;
+      left: 18px;
+    }
+
+    .restaurant .project-visit {
+      bottom: 65px;
+    }
+
+    .divino-project .project-shot {
+      height: 320px;
+    }
+
+    /* =====================================================
+       ALCANCE DEL SERVICIO
+       ===================================================== */
+
+    .included {
+      padding-top: 35px;
+    }
+
+    .included .split {
+      margin-top: 35px;
+    }
+
+    .included .included-lead {
+      margin-top: 0;
+      color: #505057;
+      font-size: 22px;
+      line-height: 1.5;
+    }
+
+    .included-list {
+      margin: 28px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .included-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid #001b1b20;
+      font-size: 16px;
+    }
+
+    .included-list li::before {
+      content: "+";
+      margin-right: 15px;
+      color: #365000;
+      font-weight: 800;
+    }
+
+    .text-link {
+      display: inline-block;
+      padding-bottom: 6px;
+      border-bottom: 1px solid;
+      font-weight: 800;
+    }
+
+    .text-link:hover {
+      color: #365000;
+    }
+
+    /* =====================================================
+       ENFOQUE Y PROCESO
+       ===================================================== */
+
+    .approach {
+      padding-top: 120px;
+      padding-bottom: 120px;
+      background: #001b1b;
+    }
+
+    .principle {
+      padding: 24px 0;
+      border-top: 1px solid #ffffff25;
+    }
+
+    .principle strong,
+    .principle span {
+      display: block;
+    }
+
+    .principle span {
+      margin-top: 10px;
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .steps article {
+      padding: 32px;
+      border-top: 1px solid #001b1b30;
+      border-left: 1px solid #001b1b20;
+    }
+
+    .steps article:last-child {
+      border-right: 1px solid #001b1b20;
+    }
+
+    .steps b {
+      display: inline-block;
+      padding: 0;
+      color: #003c36;
+      background: #c4e9df;
+      border-radius: 0;
+      font-size: 14px;
+    }
+
+    .steps h3 {
+      margin-top: 30px;
+    }
+
+    .steps p {
+      color: #44635f;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* =====================================================
+       TECNOLOGÍA
+       ===================================================== */
+
+    .technology {
+      padding-top: 50px;
+      padding-bottom: 70px;
+    }
+
+    .technology .section-top {
+      align-items: center;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-weight: 600;
+    }
+
+    .tech-list span {
+      margin-right: 30px;
+      padding: 15px 0;
+      border-bottom: 1px solid #001b1b30;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* =====================================================
+       FAQ
+       ===================================================== */
+
+    details {
+      padding: 24px 0;
+      border-bottom: 1px solid #ffffff30;
+    }
+
+    summary {
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    details p {
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* =====================================================
+       CONTACTO
+       ===================================================== */
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      padding-top: 110px;
+      padding-bottom: 110px;
+      border-radius: 0;
+      background:
+        radial-gradient(
+          ellipse at 10% 100%,
+          #00655d80,
+          transparent 60%
+        ),
+        #003b37;
+      color: #effbf8;
+    }
+
+    .contact h2 {
+      font-size: clamp(44px, 4.5vw, 70px);
+    }
+
+    .contact h2 span {
+      color: #a0e4d6;
+    }
+
+    .contact p,
+    .contact .form-note {
+      color: #bdd3ce;
+      line-height: 1.75;
+    }
+
+    form {
+      display: grid;
+      gap: 22px;
+    }
+
+    label {
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      outline: none;
+      font: inherit;
+    }
+
+    .contact input,
+    .contact select,
+    .contact textarea {
+      padding: 14px 0;
+      border: 0;
+      border-bottom: 1px solid #b1e6db55;
+      border-radius: 0;
+      background: transparent;
+      color: #effbf8;
+    }
+
+    .contact input::placeholder,
+    .contact textarea::placeholder {
+      color: #a8c4be;
+    }
+
+    .contact select option {
+      background: #003b37;
+      color: #effbf8;
+    }
+
+    .contact input:focus,
+    .contact textarea:focus,
+    .contact select:focus {
+      border-color: #b9f6e8;
+      outline: 1px solid #b9f6e8;
+      outline-offset: 5px;
+    }
+
+    form .button {
+      justify-self: start;
+    }
+
+    .contact .button,
+    .contact .button:hover {
+      background: linear-gradient(105deg, #c8fff6, #f4d5f8);
+      color: #002925;
+    }
+
+    .brief-intro h3 {
+      margin: 0;
+    }
+
+    .brief-intro p {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .form-note {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    #success {
+      margin: 0;
+    }
+
+    .contact #success {
+      color: #e5fff5;
+    }
+
+    /* =====================================================
+       FOOTER
+       ===================================================== */
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding: 55px 6%;
+      background: #001715;
+    }
+
+    footer .brand {
+      width: 200px;
+    }
+
+    footer p,
+    footer span,
+    footer > a:not(.brand) {
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    /* =====================================================
+       APARICIÓN DE CONTENIDO
+       ===================================================== */
+
+    .motion-ready .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity .9s ease,
+        transform .9s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .motion-ready .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+
+    @media (min-width: 1600px) {
+      .hero {
+        min-height: 700px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero h1 {
+        font-size: 57px;
+      }
+
+      .hero-bottom {
+        max-width: 450px;
+      }
+
+      .feature-grid article {
+        padding: 28px;
+      }
+
+      .portfolio-cover {
+        height: 350px;
+        padding: 28px;
+      }
+
+      .project-shot,
+      .divino-project .project-shot {
+        height: 275px;
+      }
+
+      .portfolio-cover.divino-project {
+        padding: 28px;
+      }
+
+      .slab-scene {
+        right: -12%;
+        width: 70%;
+      }
+
+      .solid-slab {
+        width: 155px;
+        height: 155px;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      nav {
+        gap: 20px;
+      }
+
+      .split,
+      .contact {
+        gap: 40px;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .real-clients a {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero > .eyebrow,
+      .hero > h1,
+      .hero > .hero-bottom {
+        max-width: 64%;
+      }
+
+      .hero-bottom {
+        max-width: 500px;
+      }
+
+      .real-project-grid {
+        gap: 30px;
+      }
+
+      .portfolio-cover {
+        padding: 20px;
+      }
+
+      .feature-grid article {
+        padding: 25px;
+      }
+
+      .real-clients {
+        gap: 15px;
+      }
+
+      .slab-scene {
+        right: -18%;
+        width: 75%;
+        opacity: .8;
+      }
+
+      .solid-slab {
+        width: 140px;
+        height: 140px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      html {
+        scroll-padding-top: 80px;
+      }
+
+      header {
+        height: 85px;
+        padding: 0 5%;
+      }
+
+      header .brand {
+        width: 170px;
+        height: 38px;
+      }
+
+      header .brand img {
+        position: static;
+        width: 100%;
+        height: 100%;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .small {
+        padding: 12px 18px;
+      }
+
+      .hero {
+        min-height: 900px;
+        padding: 35px 5% 100px;
+      }
+
+      .hero > .eyebrow,
+      .hero > h1,
+      .hero > .hero-bottom {
+        max-width: 100%;
+      }
+
+      .hero > .eyebrow {
+        padding: 7px 10px;
+        font-size: 8px;
+      }
+
+      .hero h1 {
+        margin: 28px 0 22px;
+        font-size: clamp(35px, 8.4vw, 52px);
+        letter-spacing: -.04em;
+        line-height: 1.12;
+      }
+
+      .hero-bottom p {
+        max-width: 330px;
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        gap: 10px;
+      }
+
+      .hero .button {
+        padding: 14px 20px;
+        font-size: 13px;
+      }
+
+      .hero-footnote {
+        right: 5%;
+        bottom: 20px;
+        left: 5%;
+        gap: 20px;
+        font-size: 8px;
+        line-height: 1.6;
+      }
+
+      .hero-footnote a {
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .slab-scene {
+        top: auto;
+        right: auto;
+        bottom: 65px;
+        left: -20%;
+        width: 140%;
+        height: 380px;
+        opacity: 1;
+        transform: none;
+      }
+
+      .solid-slab {
+        width: 120px;
+        height: 120px;
+      }
+
+      .slab-code {
+        top: 48%;
+        left: 27%;
+      }
+
+      .slab-main {
+        top: 37%;
+        left: 44%;
+      }
+
+      .slab-network {
+        top: 51%;
+        left: 62%;
+      }
+
+      .slab-face,
+      .slab-edge {
+        border-radius: 15px;
+      }
+
+      .slab-scene::after {
+        bottom: 50px;
+        height: 70px;
+      }
+
+      .light-a {
+        top: 5%;
+        left: 50%;
+        width: 60%;
+        height: 110%;
+        opacity: .55;
+        animation-duration: 32s;
+      }
+
+      .light-b {
+        display: none;
+      }
+
+      .signal-pulse {
+        stroke-width: 1;
+        animation-duration: 22s !important;
+      }
+
+      .signal-pulse.pulse-3,
+      .signal-pulse.pulse-6 {
+        display: none;
+      }
+
+      .hero-grain {
+        opacity: .035;
+      }
+
+      .data-lightbeam {
+        display: none;
+      }
+
+      .data-point:nth-child(n + 9) {
+        display: none;
+      }
+
+      .data-constellation {
+        top: 45%;
+        height: 45%;
+        transform: translateX(-15%);
+      }
+
+      .data-point {
+        box-shadow: none;
+        animation-duration: 10s;
+      }
+
+      .star-point::before {
+        height: 7px;
+      }
+
+      .star-point::after {
+        width: 7px;
+      }
+
+      .section {
+        padding: 65px 5%;
+      }
+
+      .section-top p {
+        display: none;
+      }
+
+      h2 {
+        margin-bottom: 35px;
+        letter-spacing: -.035em;
+      }
+
+      .split {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .split h2 {
+        margin-bottom: 10px;
+      }
+
+      .clients {
+        padding: 25px 5% 45px;
+      }
+
+      .clients h2 {
+        font-size: 15px;
+      }
+
+      .real-clients {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .real-clients a {
+        font-size: 17px;
+      }
+
+      .real-clients a > span {
+        font-size: 10px;
+        letter-spacing: 0;
+        line-height: 1.5;
+      }
+
+      .web-services {
+        padding-top: 65px;
+        padding-bottom: 30px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid h3 {
+        font-size: 23px;
+      }
+
+      .marquee {
+        padding: 25px 0 35px;
+      }
+
+      .real-project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-cover,
+      .portfolio-cover.diana {
+        height: 340px;
+        padding: 24px;
+      }
+
+      .portfolio-cover.divino-project {
+        padding: 24px;
+      }
+
+      .project-shot,
+      .divino-project .project-shot {
+        height: 265px;
+      }
+
+      .project-visit {
+        opacity: 1;
+        transform: none;
+      }
+
+      .included {
+        padding-top: 20px;
+      }
+
+      .steps article {
+        padding: 22px 15px;
+      }
+
+      .approach {
+        padding: 65px 5%;
+      }
+
+      .tech-list span {
+        margin-right: 15px;
+        padding: 15px 0;
+        font-size: 14px;
+      }
+
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 65px 5%;
+      }
+
+      .contact h2 {
+        font-size: 52px;
+      }
+
+      footer {
+        display: grid;
+        gap: 16px;
+        padding: 35px 5%;
+      }
+
+      footer .brand {
+        width: 185px;
+        height: 42px;
+      }
+
+      footer p {
+        margin: 0;
+      }
+    }
+
+    /* =====================================================
+       ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+       ===================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+
+      .motion-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .portfolio-cover:hover .project-shot img,
+      .portfolio-cover:focus .project-shot img {
+        transform: none;
+      }
+
+      .solid-slab {
+        animation: none;
+        transform:
+          translate3d(0, 0, var(--sz))
+          rotateX(45deg)
+          rotateY(-12deg)
+          rotateZ(-28deg);
+      }
+
+      .slab-face::after {
+        animation: none;
+        opacity: .2;
+      }
+
+      .slab-assembly {
+        transition: none;
+      }
+
+      .ambient-light,
+      .signal-pulse,
+      .data-point,
+      .data-lightbeam {
+        animation: none !important;
+        will-change: auto;
+      }
+
+      .light-a {
+        opacity: .65;
+      }
+
+      .signal-pulse {
+        opacity: 0;
+      }
+
+      .data-point {
+        opacity: .28;
+      }
+
+      .data-lightbeam {
+        opacity: .35;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Archivos necesarios en la carpeta assets:
+
+    cuatroweb-transparent.svg
+    hero-grain.svg
+    puroteatro.png
+    horizons.png
+    diana.png
+    restaurante-peruano.png
+    divino-nino-project.png
+  -->
+
+  <header>
+    <a href="#" class="brand" aria-label="cuatroweb inicio">
+      <img
+        src="assets/cuatroweb-transparent.svg"
+        alt="cuatroweb"
+      >
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#proceso">Proceso</a>
+    </nav>
+
+    <a class="button small" href="#contacto">Hablemos</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="ambient-light light-a"></div>
+        <div class="ambient-light light-b"></div>
+        <div class="data-lightbeam"></div>
+
+        <div class="data-constellation">
+          <span
+            class="data-point"
+            style="--point-x:48%;--point-y:17%;--point-delay:0s;--point-duration:6s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:56%;--point-y:12%;--point-delay:-.73s;--point-duration:7s"
+          ></span>
+          <span
+            class="data-point star-point"
+            style="--point-x:64%;--point-y:20%;--point-delay:-1.46s;--point-duration:8s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:73%;--point-y:15%;--point-delay:-2.19s;--point-duration:9s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:83%;--point-y:23%;--point-delay:-2.92s;--point-duration:10s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:92%;--point-y:13%;--point-delay:-3.65s;--point-duration:6s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:52%;--point-y:32%;--point-delay:-4.38s;--point-duration:7s"
+          ></span>
+          <span
+            class="data-point star-point"
+            style="--point-x:69%;--point-y:34%;--point-delay:-5.11s;--point-duration:8s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:78%;--point-y:29%;--point-delay:-5.84s;--point-duration:9s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:94%;--point-y:39%;--point-delay:-6.57s;--point-duration:10s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:61%;--point-y:47%;--point-delay:-7.3s;--point-duration:6s"
+          ></span>
+          <span
+            class="data-point star-point"
+            style="--point-x:86%;--point-y:43%;--point-delay:-8.03s;--point-duration:7s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:43%;--point-y:69%;--point-delay:-8.76s;--point-duration:8s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:55%;--point-y:76%;--point-delay:-9.49s;--point-duration:9s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:67%;--point-y:82%;--point-delay:-10.22s;--point-duration:10s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:82%;--point-y:77%;--point-delay:-10.95s;--point-duration:6s"
+          ></span>
+          <span
+            class="data-point star-point"
+            style="--point-x:93%;--point-y:71%;--point-delay:-11.68s;--point-duration:7s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:75%;--point-y:60%;--point-delay:-12.41s;--point-duration:8s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:57%;--point-y:57%;--point-delay:-13.14s;--point-duration:9s"
+          ></span>
+          <span
+            class="data-point"
+            style="--point-x:97%;--point-y:56%;--point-delay:-13.87s;--point-duration:10s"
+          ></span>
+        </div>
+
+        <div class="hero-grain"></div>
+      </div>
+
+      <div class="eyebrow">
+        DISEÑO WEB PROFESIONAL · DESARROLLO CON IA
+      </div>
+
+      <h1>
+        <span class="hero-line">Tu web profesional.</span>
+        <span class="hero-line accent-line">Convierte visitas</span>
+        <span class="hero-line accent-line">en clientes.</span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p>
+          Diseñamos webs de alto rendimiento para negocios que quieren
+          escalar y liderar. Diseño a medida, experiencia clara y tecnología
+          al servicio de tus objetivos.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#contacto">Empezar mi proyecto</a>
+          <a class="button secondary" href="#proyectos">Ver proyectos</a>
+        </div>
+      </div>
+
+      <div
+        class="slab-scene glass-scene"
+        role="img"
+        aria-label="Iconos de inteligencia artificial y desarrollo sobre piezas de vidrio iluminadas en tres dimensiones"
+      >
+        <svg
+          class="signal-trails"
+          viewBox="0 0 900 650"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient
+              id="trail"
+              x1="180"
+              y1="620"
+              x2="900"
+              y2="70"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#4ddbb7" stop-opacity="0"></stop>
+              <stop
+                offset=".6"
+                stop-color="#5ec7ac"
+                stop-opacity=".35"
+              ></stop>
+              <stop
+                offset="1"
+                stop-color="#5ec7ac"
+                stop-opacity=".03"
+              ></stop>
+            </linearGradient>
+          </defs>
+
+          <g stroke="url(#trail)" stroke-width="1">
+            <path d="M50 650C380 640 510 460 570 310S760 100 950 100"></path>
+            <path d="M50 650C380 630 500 450 575 320S770 125 950 140"></path>
+            <path d="M50 650C380 620 490 440 580 330S780 150 950 180"></path>
+            <path d="M50 650C380 610 480 430 585 340S790 175 950 220"></path>
+            <path d="M50 650C380 600 470 420 590 350S800 200 950 260"></path>
+            <path d="M50 650C380 590 460 410 595 360S810 225 950 300"></path>
+            <path d="M50 650C380 580 450 400 600 370S820 250 950 340"></path>
+            <path d="M50 650C380 570 440 390 605 380S830 275 950 380"></path>
+          </g>
+
+          <g
+            class="signal-pulses"
+            stroke="#9ce4cd"
+            stroke-width="1.4"
+            fill="none"
+          >
+            <path
+              class="signal-pulse pulse-1"
+              pathLength="1000"
+              d="M50 650C380 630 500 450 575 320S770 125 950 140"
+            ></path>
+            <path
+              class="signal-pulse pulse-3"
+              pathLength="1000"
+              d="M50 650C380 610 480 430 585 340S790 175 950 220"
+            ></path>
+            <path
+              class="signal-pulse pulse-6"
+              pathLength="1000"
+              d="M50 650C380 580 450 400 600 370S820 250 950 340"
+            ></path>
+          </g>
+        </svg>
+
+        <div class="slab-assembly" aria-hidden="true">
+          <div class="solid-slab slab-code">
+            <div class="slab-edge"></div>
+            <div class="slab-face">
+              <svg viewBox="0 0 100 100" fill="none">
+                <path
+                  d="M38 30L18 50L38 70M62 30L82 50L62 70M57 20L43 80"
+                  stroke="currentColor"
+                  stroke-width="6"
+                  stroke-linecap="square"
+                ></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="solid-slab slab-main">
+            <div class="slab-edge"></div>
+            <div class="slab-face">
+              <svg viewBox="0 0 100 100" fill="none">
+                <rect
+                  x="27"
+                  y="27"
+                  width="46"
+                  height="46"
+                  rx="5"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></rect>
+                <path
+                  d="M39 14V26M60 14V26M39 74V86M60 74V86M14 39H26M14 60H26M74 39H86M74 60H86"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></path>
+                <text
+                  x="50"
+                  y="59"
+                  text-anchor="middle"
+                  font-size="26"
+                  font-family="Arial,sans-serif"
+                  fill="currentColor"
+                >IA</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="solid-slab slab-network">
+            <div class="slab-edge"></div>
+            <div class="slab-face">
+              <svg viewBox="0 0 100 100" fill="none">
+                <path
+                  d="M29 25L51 50L75 32M51 50L31 77M51 50L78 74"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></path>
+                <circle cx="29" cy="25" r="9" fill="currentColor"></circle>
+                <circle cx="75" cy="32" r="9" fill="currentColor"></circle>
+                <circle cx="51" cy="50" r="11" fill="currentColor"></circle>
+                <circle cx="31" cy="77" r="9" fill="currentColor"></circle>
+                <circle cx="78" cy="74" r="9" fill="currentColor"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footnote">
+        <span>DISEÑO HUMANO. POSIBILIDADES INTELIGENTES.</span>
+        <a href="#servicios">Explora cuatroweb</a>
+      </div>
+
+      <div class="vertical">WEBS / TIENDAS ONLINE / CMS / APPS</div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="clientes" class="clients section">
+      <span class="eyebrow">CONEXIONES QUE CONSTRUYEN</span>
+
+      <h2>Clientes que confían<br>en nosotros.</h2>
+
+      <p class="client-note">
+        Proyectos para distintos sectores, con una solución pensada
+        para cada negocio.
+      </p>
+
+      <div class="client-logos real-clients">
+        <a
+          href="https://puroteatro.pe/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          puro teatro
+          <span>PERÚ · CULTURA</span>
+        </a>
+
+        <a
+          href="https://horizonsperu.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          HORIZONS
+          <span>PERÚ · INGENIERÍA</span>
+        </a>
+
+        <a
+          href="https://www.dianaestelar.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Diana Estelar
+          <span>ARGENTINA · MARCA PERSONAL</span>
+        </a>
+
+        <a
+          href="https://joseantonio.com.pe/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          José Antonio
+          <span>PERÚ · GASTRONOMÍA</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section web-services">
+      <div class="section-top">
+        <span class="eyebrow">01 / DISEÑO WEB Y MUCHO MÁS</span>
+        <p>Todo lo que tu presencia<br>digital necesita.</p>
+      </div>
+
+      <h2>Una web a tu medida.<br>Una base para crecer.</h2>
+
+      <p class="section-intro">
+        Trabajamos con emprendedores, pymes, mypes, pequeñas empresas,
+        profesionales independientes y startups. Adaptamos el enfoque
+        a cada cliente y sector.
+      </p>
+
+      <div class="feature-grid">
+        <article>
+          <span class="feature-icon">01</span>
+          <h3>Webs de alto rendimiento</h3>
+          <p>
+            Webs corporativas y landings con estructura clara,
+            desarrollo responsive y atención al rendimiento.
+          </p>
+          <span class="feature-label">WEB CORPORATIVA · LANDINGS</span>
+        </article>
+
+        <article>
+          <span class="feature-icon">02</span>
+          <h3>Diseño UI/UX a medida</h3>
+          <p>
+            Diseño personalizado para comunicar tu propuesta,
+            facilitar la navegación y guiar al visitante hacia
+            el contacto o la compra.
+          </p>
+          <span class="feature-label">DISEÑO PERSONALIZADO</span>
+        </article>
+
+        <article>
+          <span class="feature-icon">03</span>
+          <h3>Tiendas online y CMS</h3>
+          <p>
+            E-commerce y contenido administrable para actualizar
+            productos, textos e imágenes desde un panel sencillo.
+          </p>
+          <span class="feature-label">E-COMMERCE · AUTOGESTIÓN</span>
+        </article>
+
+        <article>
+          <span class="feature-icon">04</span>
+          <h3>SEO y redes sociales</h3>
+          <p>
+            SEO básico e intermedio, estructura de contenido y gestión
+            de redes para dar continuidad a tu presencia digital.
+          </p>
+          <span class="feature-label">POSICIONAMIENTO · CONTENIDO</span>
+        </article>
+
+        <article>
+          <span class="feature-icon">05</span>
+          <h3>Web apps, sistemas e IA</h3>
+          <p>
+            Portales, sistemas para negocios, integraciones,
+            automatizaciones y agentes IA según las necesidades
+            de tu proyecto.
+          </p>
+          <span class="feature-label">SISTEMAS · INTEGRACIONES · IA</span>
+        </article>
+
+        <article>
+          <span class="feature-icon">06</span>
+          <h3>Lanzamiento y soporte</h3>
+          <p>
+            Hosting, dominio, puesta en marcha y soporte técnico.
+            También ofrecemos planes de mantenimiento mensual.
+          </p>
+          <span class="feature-label">
+            ACOMPAÑAMIENTO DESPUÉS DEL LANZAMIENTO
+          </span>
+        </article>
+      </div>
+    </section>
+
+    <!-- MARQUESINA -->
+    <div
+      class="marquee"
+      aria-label="Diseño web, desarrollo, rendimiento, innovación y resultados"
+    >
+      <div class="marquee-track">
+        <span>
+          DISEÑO WEB · DESARROLLO · RENDIMIENTO · INNOVACIÓN · RESULTADOS ·
+        </span>
+        <span aria-hidden="true">
+          DISEÑO WEB · DESARROLLO · RENDIMIENTO · INNOVACIÓN · RESULTADOS ·
+        </span>
+      </div>
+    </div>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="light section">
+      <div class="section-top">
+        <span class="eyebrow">02 / PROYECTOS SELECCIONADOS</span>
+        <p>Distintos negocios.<br>La misma atención al detalle.</p>
+      </div>
+
+      <h2>De la idea<br>a una web real.</h2>
+
+      <div class="real-project-grid">
+        <article class="project">
+          <a
+            class="portfolio-cover theatre"
+            href="https://puroteatro.pe/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-browser">
+              <span></span><span></span><span></span>
+              <small>puroteatro.pe</small>
+            </div>
+
+            <div class="project-shot">
+              <img
+                src="assets/puroteatro.png"
+                alt="Captura real de Puro Teatro"
+                loading="lazy"
+              >
+            </div>
+
+            <span class="project-visit">Visitar sitio web</span>
+          </a>
+
+          <div class="project-meta">
+            <div>
+              <h3>Puro Teatro</h3>
+              <p>Portal cultural · Cartelera de teatro</p>
+            </div>
+            <span class="demo-badge">PERÚ</span>
+          </div>
+
+          <p class="project-description">
+            Un portal para descubrir obras, funciones y novedades
+            del teatro en Lima.
+          </p>
+        </article>
+
+        <article class="project">
+          <a
+            class="portfolio-cover horizons"
+            href="https://horizonsperu.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-browser">
+              <span></span><span></span><span></span>
+              <small>horizonsperu.com</small>
+            </div>
+
+            <div class="project-shot">
+              <img
+                src="assets/horizons.png"
+                alt="Captura real de Horizons South America"
+                loading="lazy"
+              >
+            </div>
+
+            <span class="project-visit">Visitar sitio web</span>
+          </a>
+
+          <div class="project-meta">
+            <div>
+              <h3>Horizons South America</h3>
+              <p>Sitio corporativo · Ingeniería</p>
+            </div>
+            <span class="demo-badge">PERÚ</span>
+          </div>
+
+          <p class="project-description">
+            Presentación de servicios de LiDAR y topografía aérea
+            para un sector especializado.
+          </p>
+        </article>
+
+        <article class="project">
+          <a
+            class="portfolio-cover diana"
+            href="https://www.dianaestelar.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-browser">
+              <span></span><span></span><span></span>
+              <small>dianaestelar.com</small>
+            </div>
+
+            <div class="project-shot">
+              <img
+                src="assets/diana.png"
+                alt="Captura real de Diana Estelar"
+                loading="lazy"
+              >
+            </div>
+
+            <span class="project-visit">Visitar sitio web</span>
+          </a>
+
+          <div class="project-meta">
+            <div>
+              <h3>Diana Estelar</h3>
+              <p>Web profesional · Marca personal</p>
+            </div>
+            <span class="demo-badge">ARGENTINA</span>
+          </div>
+
+          <p class="project-description">
+            Una presencia digital dedicada a sus servicios de sanación
+            y tarot evolutivo.
+          </p>
+        </article>
+
+        <article class="project">
+          <a
+            class="portfolio-cover restaurant"
+            href="https://joseantonio.com.pe/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visitar Restaurante José Antonio"
+          >
+            <div class="project-browser">
+              <span></span><span></span><span></span>
+              <small>joseantonio.com.pe</small>
+            </div>
+
+            <div class="project-shot">
+              <img
+                src="assets/restaurante-peruano.png"
+                alt="Web de restaurante de cocina peruana con platos, bebidas y sedes"
+                loading="lazy"
+              >
+            </div>
+
+            <span class="project-new">NUEVO PROYECTO</span>
+            <span class="project-visit">Visitar sitio web</span>
+          </a>
+
+          <div class="project-meta">
+            <div>
+              <h3>Restaurante José Antonio</h3>
+              <p>Diseño web · Gastronomía</p>
+            </div>
+            <span class="demo-badge">NUEVO</span>
+          </div>
+
+          <p class="project-description">
+            Una experiencia visual que presenta la cocina peruana,
+            los platos de la carta, las bebidas y las sedes del restaurante.
+          </p>
+        </article>
+
+        <article class="project">
+          <a
+            class="portfolio-cover divino-project"
+            href="https://divinoninoperu.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visitar Asociación Civil Divino Niño Jesús"
+          >
+            <div class="project-browser">
+              <span></span><span></span><span></span>
+              <small>divinoninoperu.org</small>
+            </div>
+
+            <div class="project-shot">
+              <img
+                src="assets/divino-nino-project.png"
+                alt="Captura real del sitio Asociación Civil Divino Niño Jesús: salud, apoyo social, actividades y proyectos"
+                loading="lazy"
+              >
+            </div>
+
+            <span class="project-visit">Visitar sitio web</span>
+          </a>
+
+          <div class="project-meta">
+            <div>
+              <h3>Asociación Civil Divino Niño Jesús</h3>
+              <p>Web institucional · Organización sin fines de lucro</p>
+            </div>
+            <span class="demo-badge">PERÚ</span>
+          </div>
+
+          <p class="project-description">
+            Una presencia digital para dar a conocer su labor comunitaria
+            y sus programas de atención médica, social y espiritual en Lima.
+          </p>
+        </article>
+      </div>
+
+      <p class="portfolio-note">
+        Conoce nuestros proyectos y visita los sitios con enlace disponible.
+      </p>
+    </section>
+
+    <!-- QUÉ INCLUYE -->
+    <section class="light section included">
+      <span class="eyebrow">TU WEB, LISTA PARA SALIR AL MUNDO</span>
+
+      <div class="split">
+        <h2>El diseño es<br>solo el comienzo.</h2>
+
+        <div>
+          <p class="included-lead">
+            Una experiencia completa, desde la primera idea
+            hasta el lanzamiento.
+          </p>
+
+          <ul class="included-list">
+            <li>Diseño personalizado para tu marca</li>
+            <li>Adaptación a móvil, tablet y escritorio</li>
+            <li>Optimización SEO básica</li>
+            <li>Hosting, dominio y puesta en marcha</li>
+            <li>Panel administrable cuando el proyecto lo requiere</li>
+            <li>Capacitación y soporte según el alcance acordado</li>
+          </ul>
+
+          <a class="text-link" href="#contacto">
+            Definamos qué necesita tu web
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENFOQUE -->
+    <section class="section approach" id="enfoque">
+      <span class="eyebrow">03 / NUESTRA FORMA DE PENSAR</span>
+
+      <div class="split">
+        <h2>Tu negocio<br>es el punto<br>de partida.</h2>
+
+        <div>
+          <p class="lead">
+            La tecnología tiene sentido cuando resuelve algo real.
+          </p>
+
+          <p>
+            Tu web debe explicar lo que haces y ayudar a tu visitante
+            a dar el siguiente paso. Entendemos tu negocio y conectamos
+            diseño, contenido y desarrollo para conseguirlo.
+          </p>
+
+          <div class="principle">
+            <strong>Diseño con intención</strong>
+            <span>
+              Cada elemento ayuda a entender, confiar o actuar.
+            </span>
+          </div>
+
+          <div class="principle">
+            <strong>IA con utilidad</strong>
+            <span>
+              Asistentes para consultas, clasificación de contactos
+              y automatización de tareas. Definimos contigo dónde
+              aporta valor.
+            </span>
+          </div>
+
+          <div class="principle">
+            <strong>Una base para crecer</strong>
+            <span>
+              Empieza con tu web y suma una tienda, un portal
+              o integraciones cuando tu negocio lo necesite.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="light section" id="proceso">
+      <span class="eyebrow">04 / DE LA IDEA AL LANZAMIENTO</span>
+
+      <h2>Un proceso claro.<br>Sin vueltas.</h2>
+
+      <div class="steps">
+        <article>
+          <b>01</b>
+          <h3>Entendemos</h3>
+          <p>
+            Definimos objetivos, necesidades y el alcance de tu proyecto.
+          </p>
+        </article>
+
+        <article>
+          <b>02</b>
+          <h3>Diseñamos</h3>
+          <p>
+            Ordenamos la experiencia y construimos una dirección visual.
+          </p>
+        </article>
+
+        <article>
+          <b>03</b>
+          <h3>Desarrollamos</h3>
+          <p>
+            Convertimos el diseño en una solución funcional e integrada.
+          </p>
+        </article>
+
+        <article>
+          <b>04</b>
+          <h3>Lanzamos</h3>
+          <p>
+            Revisamos, publicamos y definimos los siguientes pasos.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TECNOLOGÍAS -->
+    <section class="technology section light">
+      <span class="eyebrow">HERRAMIENTAS AL SERVICIO DE TU NEGOCIO</span>
+
+      <div class="section-top">
+        <h2>Tecnología que<br>se adapta a ti.</h2>
+        <p>
+          Elegimos las herramientas<br>
+          según el alcance de tu proyecto.
+        </p>
+      </div>
+
+      <div class="tech-list">
+        <span>CMS</span>
+        <span>E-commerce</span>
+        <span>Web apps</span>
+        <span>APIs</span>
+        <span>Inteligencia artificial</span>
+        <span>Analytics</span>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="section faq">
+      <span class="eyebrow">05 / PREGUNTAS FRECUENTES</span>
+
+      <div class="split">
+        <h2>Tu web,<br>sin dudas.</h2>
+
+        <div>
+          <details>
+            <summary>¿Con qué tipo de negocios trabajan?</summary>
+            <p>
+              Trabajamos con emprendedores, pymes, mypes, pequeñas
+              empresas, profesionales independientes y startups.
+              Adaptamos el diseño y las funcionalidades a cada sector.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Qué incluye el servicio?</summary>
+            <p>
+              Diseño personalizado, desarrollo responsive, optimización
+              SEO básica, hosting, dominio y lanzamiento. Definimos
+              en la propuesta las funcionalidades, las condiciones
+              del hosting y dominio, y cualquier integración adicional.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Cuánto tiempo tarda en estar lista mi web?</summary>
+            <p>
+              Normalmente entre 2 y 4 semanas desde que confirmamos
+              los detalles hasta el lanzamiento. El plazo depende
+              del alcance y del contenido disponible. Te mantenemos
+              informado en cada fase con actualizaciones constantes.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Puedo gestionar el contenido yo mismo?</summary>
+            <p>
+              Sí. Desarrollamos con CMS intuitivos o te damos acceso
+              a un panel simple para actualizar textos, imágenes
+              y contenido sin tocar código. Te enseñamos a utilizarlo.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Dan mantenimiento después del lanzamiento?</summary>
+            <p>
+              Sí. Quedamos disponibles para resolver dudas, hacer
+              ajustes menores y darte soporte técnico según el alcance
+              acordado. También ofrecemos planes de mantenimiento
+              mensual.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Pueden mejorar mi web actual?</summary>
+            <p>
+              Sí. Revisamos tu sitio para identificar mejoras
+              en diseño, experiencia de usuario, estructura, SEO
+              y funcionalidades. Después definimos una propuesta
+              acorde a tus objetivos.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact section">
+      <div>
+        <span class="eyebrow">06 / TU SIGUIENTE PASO</span>
+
+        <h2>
+          ¿Listo para<br>
+          empezar tu<br>
+          proyecto<span>?</span>
+        </h2>
+
+        <p>
+          Cuéntanos sobre tu negocio y la web que necesitas.
+          Definamos una solución, un presupuesto y un plan de trabajo.
+        </p>
+      </div>
+
+      <form id="brief">
+        <div class="brief-intro">
+          <h3>Empecemos por tu idea.</h3>
+          <p>Tu negocio · Tus objetivos · Tu próxima web</p>
+        </div>
+
+        <label>
+          Tu nombre
+          <input
+            name="nombre"
+            required
+            autocomplete="name"
+            placeholder="¿Cómo te llamas?"
+          >
+        </label>
+
+        <label>
+          Tu correo
+          <input
+            type="email"
+            name="correo"
+            required
+            autocomplete="email"
+            placeholder="tu@empresa.com"
+          >
+        </label>
+
+        <label>
+          ¿Qué necesitas?
+          <select name="servicio">
+            <option>Web corporativa o profesional</option>
+            <option>Tienda online</option>
+            <option>Landing page</option>
+            <option>CMS o portal administrable</option>
+            <option>Sistema o aplicación a medida</option>
+            <option>Agentes IA y automatización</option>
+            <option>Marketing digital y SEO</option>
+            <option>Un proyecto integral</option>
+          </select>
+        </label>
+
+        <label>
+          Cuéntanos tu idea
+          <textarea
+            name="idea"
+            required
+            rows="3"
+            placeholder="Tu objetivo, tu negocio y qué te gustaría mejorar"
+          ></textarea>
+        </label>
+
+        <button class="button" type="submit">
+          Preparar mi solicitud
+        </button>
+
+        <p class="form-note">
+          Descarga tu resumen de proyecto para compartirlo con el equipo
+          de cuatroweb. Este formulario no envía datos.
+        </p>
+
+        <p id="success" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#">
+      <img
+        src="assets/cuatroweb-transparent.svg"
+        alt="cuatroweb"
+      >
+    </a>
+
+    <p>Tecnología que escala. Diseño que convierte.</p>
+
+    <a href="#servicios">Explorar servicios</a>
+
+    <span>© <span id="year"></span> cuatroweb</span>
+  </footer>
+
+  <script>
+    /* =====================================================
+       AÑO
+       ===================================================== */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    /* =====================================================
+       FORMULARIO: DESCARGA DEL RESUMEN
+       ===================================================== */
+
+    document
+      .getElementById("brief")
+      .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const data = new FormData(this);
+
+        const content = [
+          "SOLICITUD DE PROYECTO — CUATROWEB",
+          "",
+          ...Array.from(
+            data,
+            ([key, value]) => key.toUpperCase() + ": " + value
+          )
+        ].join("\n");
+
+        const blob = new Blob(
+          [content],
+          { type: "text/plain;charset=utf-8" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "proyecto-cuatroweb.txt";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        document.getElementById("success").textContent =
+          "Tu resumen está listo. Descárgalo y compártelo con cuatroweb.";
+      });
+
+    /* =====================================================
+       FILTROS OPCIONALES DE PROYECTOS
+       ===================================================== */
+
+    document.querySelectorAll("[data-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(item => {
+          const active = item === button;
+
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+
+        document.querySelectorAll("[data-category]").forEach(card => {
+          card.hidden =
+            button.dataset.filter !== "all" &&
+            card.dataset.category !== button.dataset.filter;
+        });
+      });
+    });
+
+    /* =====================================================
+       REVELADO AL DESPLAZARSE
+       ===================================================== */
+
+    const motionReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!motionReduced && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("motion-ready");
+
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, {
+        threshold: .08
+      });
+
+      document.querySelectorAll(
+        "main > section:not(.hero) > h2, " +
+        ".section-top, " +
+        ".feature-grid article, " +
+        ".real-project-grid article, " +
+        ".split, " +
+        ".steps, " +
+        ".tech-list"
+      ).forEach(element => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+      });
+
+      const hero = document.querySelector(".hero");
+
+      if (window.matchMedia("(pointer:fine)").matches) {
+        hero.addEventListener("pointermove", event => {
+          const box = hero.getBoundingClientRect();
+
+          hero.style.setProperty(
+            "--hero-x",
+            ((event.clientX - box.left) / box.width - .5) * 18 + "px"
+          );
+
+          hero.style.setProperty(
+            "--hero-y",
+            ((event.clientY - box.top) / box.height - .5) * 14 + "px"
+          );
+        });
+
+        hero.addEventListener("pointerleave", () => {
+          hero.style.setProperty("--hero-x", "0px");
+          hero.style.setProperty("--hero-y", "0px");
+        });
+      }
+    }
+
+    /* =====================================================
+       CRISTAL: INCLINACIÓN Y PAUSA DE EFECTOS
+       ===================================================== */
+
+    (() => {
+      const hero = document.querySelector(".hero");
+      const scene = document.querySelector(".glass-scene");
+
+      if (!hero || !scene) return;
+
+      const reducedMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+      if (matchMedia("(pointer:fine)").matches) {
+        hero.addEventListener("pointermove", event => {
+          if (reducedMotion.matches) return;
+
+          const rect = hero.getBoundingClientRect();
+
+          const relativeX =
+            (event.clientX - rect.left) / rect.width;
+
+          const relativeY =
+            (event.clientY - rect.top) / rect.height;
+
+          scene.style.setProperty(
+            "--tilt-y",
+            (relativeX - .5) * 7 + "deg"
+          );
+
+          scene.style.setProperty(
+            "--tilt-x",
+            -(relativeY - .5) * 5 + "deg"
+          );
+
+          scene.style.setProperty(
+            "--reflection-x",
+            relativeX * 100 + "%"
+          );
+        });
+
+        hero.addEventListener("pointerleave", () => {
+          scene.style.setProperty("--tilt-x", "0deg");
+          scene.style.setProperty("--tilt-y", "0deg");
+        });
+      }
+
+      let visible = true;
+
+      const pauseEffects = () => {
+        const paused = !visible || document.hidden;
+
+        scene.classList.toggle("scene-paused", paused);
+        hero.classList.toggle("effects-paused", paused);
+      };
+
+      if ("IntersectionObserver" in window) {
+        const heroObserver = new IntersectionObserver(entries => {
+          visible = entries[0].isIntersecting;
+          pauseEffects();
+        });
+
+        heroObserver.observe(hero);
+      }
+
+      document.addEventListener(
+        "visibilitychange",
+        pauseEffects
+      );
+    })();
+  </script>
+</body>
+</html>
