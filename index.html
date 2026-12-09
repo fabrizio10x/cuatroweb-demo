@@ -8,12 +8,12 @@
 
   <meta
     name="description"
-    content="Diseño web con IA, aplicaciones a medida, agentes inteligentes y marketing digital. Tecnología que escala. Diseño que convierte."
+    content="Diseño web con IA, estética Awwwards, velocidad extrema y alta conversión. Tecnología que escala. Diseño que convierte."
   >
 
   <link
     rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2304090B'/%3E%3Ctext x='10' y='30' fill='%232DD4BF' font-size='30' font-weight='bold' font-family='sans-serif'%3E4%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23030608'/%3E%3Ctext x='10' y='30' fill='%232DD4BF' font-size='30' font-weight='bold' font-family='sans-serif'%3E4%3C/text%3E%3C/svg%3E"
   >
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,18 +34,11 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            obsidian: {
-              950: '#04090B',
-              900: '#081216',
-              850: '#0D1C22',
-            },
-            aqua: {
-              DEFAULT: '#2DD4BF',
-              electric: '#06B6D4',
-              emerald: '#10B981',
-              cyan: '#38BDF8',
-              mint: '#5EEAD4',
-            }
+            void: '#030608',
+            obsidian: '#070D11',
+            aqua: '#2DD4BF',
+            turquoise: '#06B6D4',
+            emerald: '#10B981',
           }
         }
       }
@@ -54,20 +47,21 @@
 
   <style>
     :root {
-      --bg-deep: #04090B;
-      --bg-surface: #081216;
+      --bg-void: #030608;
+      --bg-obsidian: #070D11;
       --aqua: #2DD4BF;
       --turquoise: #06B6D4;
       --emerald: #10B981;
-      --cyan: #38BDF8;
-      --cubie-size: 64px;
-      --cubie-step: 69px;
+      --slab-w: 220px;
+      --slab-d: 220px;
+      --slab-h: 16px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 640px) {
       :root {
-        --cubie-size: 46px;
-        --cubie-step: 50px;
+        --slab-w: 168px;
+        --slab-d: 168px;
+        --slab-h: 13px;
       }
     }
 
@@ -76,342 +70,253 @@
     }
 
     html {
-      scroll-padding-top: 90px;
+      scroll-padding-top: 104px;
     }
 
     body {
       margin: 0;
       overflow-x: clip;
-      background-color: var(--bg-deep);
-      color: #EFFBF8;
+      background-color: var(--bg-void);
+      color: #F0FDFB;
       font-family: 'Manrope', system-ui, sans-serif;
     }
 
     /* =====================================================
-       DYNAMIC CHROMATIC FLOW (HUE-ROTATE & BG-POSITION)
+       NAVBAR LASER UNDERLINE & SHIMMER CTA
        ===================================================== */
-    @keyframes fluidGradientShift {
-      0% {
-        background-position: 0% 50%;
-        filter: hue-rotate(0deg);
-      }
-      50% {
-        background-position: 100% 50%;
-        filter: hue-rotate(24deg);
-      }
-      100% {
-        background-position: 0% 50%;
-        filter: hue-rotate(0deg);
-      }
-    }
-
-    @keyframes chromaticGlow {
-      0% {
-        filter: hue-rotate(0deg) brightness(1);
-      }
-      50% {
-        filter: hue-rotate(32deg) brightness(1.12);
-      }
-      100% {
-        filter: hue-rotate(0deg) brightness(1);
-      }
-    }
-
-    .fluid-gradient-text {
-      background: linear-gradient(
-        115deg,
-        #5EEAD4 0%,
-        #2DD4BF 25%,
-        #06B6D4 50%,
-        #38BDF8 75%,
-        #10B981 100%
-      );
-      background-size: 260% 260%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: fluidGradientShift 8s ease-in-out infinite;
-    }
-
-    .fluid-gradient-bg {
-      background: linear-gradient(
-        120deg,
-        #2DD4BF 0%,
-        #06B6D4 35%,
-        #10B981 70%,
-        #38BDF8 100%
-      );
-      background-size: 240% 240%;
-      animation: fluidGradientShift 7s ease-in-out infinite;
-    }
-
-    /* =====================================================
-       AI PIXEL GRID MATRIX (HERO BACKGROUND)
-       ===================================================== */
-    .ai-pixel-matrix {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: repeat(16, minmax(0, 1fr));
-      grid-template-rows: repeat(10, minmax(0, 1fr));
-      gap: 1px;
-      pointer-events: none;
-      mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 95%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 95%);
-    }
-
-    @media (max-width: 768px) {
-      .ai-pixel-matrix {
-        grid-template-columns: repeat(9, minmax(0, 1fr));
-        grid-template-rows: repeat(12, minmax(0, 1fr));
-      }
-    }
-
-    .ai-pixel-cell {
-      border: 1px solid rgba(45, 212, 191, 0.055);
-      background-color: rgba(45, 212, 191, 0);
-      transition: background-color 0.9s ease, box-shadow 0.9s ease, border-color 0.9s ease;
-    }
-
-    .ai-pixel-cell.px-glow-1 {
-      background-color: rgba(45, 212, 191, 0.14);
-      border-color: rgba(45, 212, 191, 0.32);
-      box-shadow: inset 0 0 14px rgba(45, 212, 191, 0.22);
-    }
-
-    .ai-pixel-cell.px-glow-2 {
-      background-color: rgba(6, 182, 212, 0.18);
-      border-color: rgba(56, 189, 248, 0.36);
-      box-shadow: inset 0 0 16px rgba(6, 182, 212, 0.28);
-    }
-
-    .ai-pixel-cell.px-glow-3 {
-      background-color: rgba(16, 185, 129, 0.14);
-      border-color: rgba(94, 234, 212, 0.3);
-    }
-
-    /* =====================================================
-       LIQUID ORBS & FLOATING GEOMETRIC OBJECTS
-       ===================================================== */
-    .liquid-orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(95px);
-      pointer-events: none;
-      will-change: transform, filter;
-      animation: chromaticGlow 12s ease-in-out infinite;
-    }
-
-    @keyframes orbitSpinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes orbitSpinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    @keyframes satelliteFloat {
-      0%, 100% {
-        transform: translate3d(0, 0, 0);
-      }
-      50% {
-        transform: translate3d(0, -10px, 0);
-      }
-    }
-
-    .satellite-card {
-      animation: satelliteFloat 6s ease-in-out infinite;
-      transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
-    }
-
-    .satellite-card.sat-active {
-      border-color: rgba(45, 212, 191, 0.8);
-      box-shadow: 0 0 32px rgba(45, 212, 191, 0.3), inset 0 0 14px rgba(45, 212, 191, 0.16);
-    }
-
-    /* Mini 3D Wireframe Cubes floating in background */
-    .wireframe-cube-3d {
-      width: 64px;
-      height: 64px;
-      transform-style: preserve-3d;
-      animation: wireframeRotate 22s linear infinite;
-    }
-
-    .wf-face {
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(45, 212, 191, 0.25);
-      background: rgba(45, 212, 191, 0.02);
-    }
-
-    .wf-f1 { transform: translateZ(32px); }
-    .wf-f2 { transform: rotateY(180deg) translateZ(32px); }
-    .wf-f3 { transform: rotateY(90deg) translateZ(32px); }
-    .wf-f4 { transform: rotateY(-90deg) translateZ(32px); }
-    .wf-f5 { transform: rotateX(90deg) translateZ(32px); }
-    .wf-f6 { transform: rotateX(-90deg) translateZ(32px); }
-
-    @keyframes wireframeRotate {
-      0% { transform: rotateX(18deg) rotateY(0deg) rotateZ(12deg); }
-      100% { transform: rotateX(378deg) rotateY(360deg) rotateZ(12deg); }
-    }
-
-    /* =====================================================
-       CENTRAL 3D RUBIK'S CUBE ENERGETIC CORE (PRESERVE-3D)
-       ===================================================== */
-    .rubik-core-stage {
-      perspective: 1300px;
-      transform-style: preserve-3d;
-    }
-
-    .rubik-tilt-rig {
-      transform-style: preserve-3d;
-      transform: rotateX(var(--cube-rx, -22deg)) rotateY(var(--cube-ry, 32deg));
-      transition: transform 0.25s ease-out;
-    }
-
-    .rubik-rotator {
+    .nav-laser-link {
       position: relative;
-      width: calc(var(--cubie-step) * 3);
-      height: calc(var(--cubie-step) * 3);
-      transform-style: preserve-3d;
+      padding: 6px 2px;
     }
 
-    .rubik-layer {
+    .nav-laser-link::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #2DD4BF, #06B6D4, transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 10px #2DD4BF;
     }
 
-    .cubie {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: var(--cubie-size);
-      height: var(--cubie-size);
-      margin-top: calc(var(--cubie-size) / -2);
-      margin-left: calc(var(--cubie-size) / -2);
-      transform-style: preserve-3d;
+    .nav-laser-link:hover::after {
+      transform: scaleX(1);
     }
 
-    .cubie-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 9px;
-      backface-visibility: visible;
+    @keyframes btnShimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      60%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    .btn-shimmer {
+      position: relative;
       overflow: hidden;
     }
 
-    .face-obsidian {
-      background: linear-gradient(145deg, rgba(11, 26, 32, 0.88) 0%, rgba(4, 9, 11, 0.94) 100%);
-      border: 1px solid rgba(45, 212, 191, 0.42);
-      box-shadow: inset 0 0 14px rgba(45, 212, 191, 0.18);
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: btnShimmerSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
     }
-
-    .face-crystal {
-      background: linear-gradient(
-        135deg,
-        rgba(45, 212, 191, 0.26) 0%,
-        rgba(6, 182, 212, 0.14) 50%,
-        rgba(56, 189, 248, 0.2) 100%
-      );
-      border: 1px solid rgba(94, 234, 212, 0.65);
-      box-shadow:
-        inset 0 1px 4px rgba(255, 255, 255, 0.3),
-        inset 0 0 18px rgba(45, 212, 191, 0.28);
-    }
-
-    .face-inner {
-      background: rgba(4, 9, 11, 0.7);
-      border: 1px solid rgba(45, 212, 191, 0.12);
-    }
-
-    .face-front  { transform: translateZ(calc(var(--cubie-size) / 2)); }
-    .face-back   { transform: rotateY(180deg) translateZ(calc(var(--cubie-size) / 2)); }
-    .face-right  { transform: rotateY(90deg) translateZ(calc(var(--cubie-size) / 2)); }
-    .face-left   { transform: rotateY(-90deg) translateZ(calc(var(--cubie-size) / 2)); }
-    .face-top    { transform: rotateX(90deg) translateZ(calc(var(--cubie-size) / 2)); }
-    .face-bottom { transform: rotateX(-90deg) translateZ(calc(var(--cubie-size) / 2)); }
 
     /* =====================================================
-       ROTATING WORD ANIMATION IN HERO
+       ZENITHAL SPOTLIGHTS & CHROMATIC AMBIENT SHIFT
        ===================================================== */
-    @keyframes wordFlipIn {
+    @keyframes chromaPulse {
+      0%, 100% {
+        filter: hue-rotate(0deg) opacity(0.85);
+        transform: scale(1) translateY(0px);
+      }
+      50% {
+        filter: hue-rotate(24deg) opacity(1);
+        transform: scale(1.06) translateY(-10px);
+      }
+    }
+
+    .zenith-beam {
+      background: conic-gradient(
+        from 165deg at 50% -10%,
+        transparent 0deg,
+        rgba(45, 212, 191, 0.14) 18deg,
+        rgba(6, 182, 212, 0.08) 32deg,
+        transparent 50deg
+      );
+      filter: blur(48px);
+      animation: chromaPulse 11s ease-in-out infinite;
+    }
+
+    .fluid-text {
+      background: linear-gradient(110deg, #5EEAD4 0%, #2DD4BF 35%, #06B6D4 70%, #10B981 100%);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textChromaShift 7s ease-in-out infinite;
+    }
+
+    @keyframes textChromaShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes headlineSwap {
       0% {
         opacity: 0;
-        transform: translateY(18px) scale(0.96);
+        transform: translateY(14px);
         filter: blur(6px);
       }
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
         filter: blur(0);
       }
     }
 
-    .word-flip-enter {
-      display: inline-block;
-      animation: wordFlipIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .headline-swap-in {
+      animation: headlineSwap 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     /* =====================================================
-       OPPOSING CROSSED TYPOGRAPHIC MARQUEE RIBBONS
+       3D MODULAR SCULPTURE "CUATROWEB" (4 EXPLODING LAYERS)
        ===================================================== */
-    @keyframes marqueeLeft {
-      0% { transform: translate3d(0%, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
+    .sculpture-stage {
+      perspective: 1400px;
+      transform-style: preserve-3d;
     }
 
-    @keyframes marqueeRight {
-      0% { transform: translate3d(-50%, 0, 0); }
-      100% { transform: translate3d(0%, 0, 0); }
+    .sculpture-tilt {
+      transform-style: preserve-3d;
+      transform: rotateX(var(--sc-rx, 58deg)) rotateZ(var(--sc-rz, -36deg));
+      transition: transform 0.3s ease-out;
     }
 
-    .ribbon-track-left {
+    .sculpture-spin {
+      position: relative;
+      width: var(--slab-w);
+      height: var(--slab-d);
+      transform-style: preserve-3d;
+    }
+
+    /* Central vertical energy core beam */
+    .core-energy-axis {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 290px;
+      margin-left: -2px;
+      margin-top: -145px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #2DD4BF 25%,
+        #06B6D4 50%,
+        #10B981 75%,
+        transparent 100%
+      );
+      box-shadow: 0 0 24px #2DD4BF, 0 0 48px #06B6D4;
+      transform: rotateX(90deg);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .mod-slab {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slab-top-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      transform: translateZ(calc(var(--slab-h) / 2));
       display: flex;
-      width: max-content;
-      animation: marqueeLeft 28s linear infinite;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      backface-visibility: visible;
     }
 
-    .ribbon-track-right {
-      display: flex;
-      width: max-content;
-      animation: marqueeRight 30s linear infinite;
+    .slab-bottom-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      transform: translateZ(calc(var(--slab-h) / -2));
+      background: rgba(3, 6, 8, 0.92);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+    }
+
+    /* 3D Extruded Side Walls for each slab */
+    .slab-wall-front {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: var(--slab-h);
+      transform-origin: bottom;
+      transform: rotateX(-90deg) translateZ(calc(var(--slab-h) / 2));
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.35), rgba(6, 182, 212, 0.55), rgba(45, 212, 191, 0.35));
+    }
+
+    .slab-wall-right {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      right: 0;
+      width: var(--slab-h);
+      transform-origin: right;
+      transform: rotateY(90deg) translateZ(calc(var(--slab-h) / 2));
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.45), rgba(16, 185, 129, 0.35));
+    }
+
+    .slab-glass-aqua {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.24) 0%, rgba(6, 182, 212, 0.1) 55%, rgba(7, 13, 17, 0.82) 100%);
+      border: 1px solid rgba(94, 234, 212, 0.65);
+      box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.3), 0 18px 36px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .slab-glass-obsidian {
+      background: linear-gradient(135deg, rgba(12, 24, 30, 0.9) 0%, rgba(3, 6, 8, 0.95) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      box-shadow: inset 0 0 18px rgba(45, 212, 191, 0.18), 0 18px 36px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
     }
 
     /* =====================================================
-       GLASS & SPOTLIGHT CARDS (RESEND & VIVID)
+       GLASS CARDS & SPOTLIGHT HOVER
        ===================================================== */
-    .glass-panel {
-      background: rgba(11, 22, 27, 0.72);
+    .glass-card {
+      position: relative;
+      background: rgba(10, 18, 23, 0.68);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(45, 212, 191, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .spotlight-card {
-      position: relative;
-      background: rgba(11, 22, 27, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(45, 212, 191, 0.16);
-      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
-    }
-
-    .spotlight-card::before {
+    .glass-card::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       padding: 1px;
       background: radial-gradient(
-        420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-        rgba(45, 212, 191, 0.65),
-        rgba(6, 182, 212, 0.18) 42%,
-        transparent 72%
+        380px circle at var(--mx, -999px) var(--my, -999px),
+        rgba(45, 212, 191, 0.6),
+        rgba(6, 182, 212, 0.15) 45%,
+        transparent 75%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -421,14 +326,14 @@
       transition: opacity 0.3s ease;
     }
 
-    .spotlight-card::after {
+    .glass-card::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        460px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-        rgba(45, 212, 191, 0.12),
+        420px circle at var(--mx, -999px) var(--my, -999px),
+        rgba(45, 212, 191, 0.11),
         transparent 65%
       );
       pointer-events: none;
@@ -436,108 +341,116 @@
       transition: opacity 0.3s ease;
     }
 
-    .spotlight-card:hover::before,
-    .spotlight-card:hover::after {
+    .glass-card:hover::before,
+    .glass-card:hover::after {
       opacity: 1;
     }
 
-    .spotlight-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.8), 0 0 32px rgba(45, 212, 191, 0.1);
+    /* =====================================================
+       BENTO ANIMATIONS (NEURAL PULSE, SPEEDOMETER, BARS)
+       ===================================================== */
+    @keyframes nodePing {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.45); opacity: 1; }
+    }
+
+    .neural-node-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: nodePing 2.6s ease-in-out infinite;
+    }
+
+    @keyframes dashTravel {
+      to { stroke-dashoffset: -48; }
+    }
+
+    .neural-link-flow {
+      stroke-dasharray: 6 6;
+      animation: dashTravel 1.8s linear infinite;
+    }
+
+    .conv-bar {
+      transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover .conv-bar-highlight {
+      background: linear-gradient(to top, #10B981, #2DD4BF, #5EEAD4) !important;
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.45);
     }
 
     /* =====================================================
-       SCROLL-LINKED PUZZLE ASSEMBLY STAGE
+       SCROLL-LINKED PUZZLE & CONTACT PUZZLE
        ===================================================== */
-    .puzzle-piece-quad {
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+    .pz-fly-piece {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.45s ease;
       will-change: transform;
     }
 
-    .puzzle-piece-quad.piece-snapped {
+    .pz-fly-piece.pz-locked {
+      border-style: solid !important;
       border-color: rgba(45, 212, 191, 0.65) !important;
-      box-shadow: 0 0 30px rgba(45, 212, 191, 0.18);
+      box-shadow: 0 0 28px rgba(45, 212, 191, 0.16);
     }
 
-    @keyframes aquaShockwave {
-      0% {
-        opacity: 0.85;
-        transform: scale(0.92);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.06);
-      }
+    @keyframes lockFlashWave {
+      0% { opacity: 0.85; transform: scale(0.95); }
+      100% { opacity: 0; transform: scale(1.04); }
     }
 
-    .shockwave-active {
-      animation: aquaShockwave 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .lock-wave-run {
+      animation: lockFlashWave 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* =====================================================
-       PUZZLE BUILDER CONTACT SLOTS & TILES
-       ===================================================== */
-    @keyframes slotSnapBounce {
-      0% { transform: scale(0.94); }
-      55% { transform: scale(1.025); }
+    @keyframes slotPop {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.02); }
       100% { transform: scale(1); }
     }
 
-    .slot-snapped {
+    .contact-slot-active {
       border-style: solid !important;
-      border-color: rgba(45, 212, 191, 0.8) !important;
-      background: linear-gradient(135deg, rgba(45, 212, 191, 0.16) 0%, rgba(6, 182, 212, 0.08) 100%) !important;
-      box-shadow: 0 0 30px rgba(45, 212, 191, 0.2), inset 0 0 14px rgba(45, 212, 191, 0.12);
-      animation: slotSnapBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .puzzle-tile-btn {
-      position: relative;
-      transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .puzzle-tile-btn.tile-selected {
-      border-color: #2DD4BF;
-      background: rgba(45, 212, 191, 0.16);
-      box-shadow: 0 0 24px rgba(45, 212, 191, 0.22);
-      transform: translateY(-2px);
+      border-color: rgba(45, 212, 191, 0.75) !important;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), rgba(6, 182, 212, 0.06)) !important;
+      box-shadow: 0 0 26px rgba(45, 212, 191, 0.18);
+      animation: slotPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* =====================================================
-       UNFOLD REVEAL ON SCROLL
+       PROJECT SHOWCASE SCROLL ZOOM + 3D TILT
        ===================================================== */
-    .reveal-unfold {
+    .project-scroll-item {
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    .project-tilt-shell {
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out;
+    }
+
+    /* =====================================================
+       REVEAL ON SCROLL
+       ===================================================== */
+    .reveal-section {
       opacity: 0;
-      transform: translateY(24px) scale(0.95);
-      transition:
-        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .reveal-unfold.is-revealed {
+    .reveal-section.is-visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .mockup-viewport-inner {
-      transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-
-    .spotlight-card:hover .mockup-viewport-inner {
-      transform: translateY(-8px) scale(1.02);
+      transform: translateY(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .fluid-gradient-text,
-      .fluid-gradient-bg,
-      .liquid-orb,
-      .satellite-card,
-      .wireframe-cube-3d,
-      .ribbon-track-left,
-      .ribbon-track-right {
+      .zenith-beam,
+      .fluid-text,
+      .btn-shimmer::after,
+      .neural-node-pulse,
+      .neural-link-flow {
         animation: none !important;
       }
-      .reveal-unfold {
+      .reveal-section {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -545,1112 +458,726 @@
   </style>
 </head>
 
-<body class="bg-[#04090B] text-[#EFFBF8] antialiased selection:bg-[#2DD4BF] selection:text-[#04090B]">
+<body class="bg-[#030608] text-[#F0FDFB] antialiased selection:bg-[#2DD4BF] selection:text-[#030608]">
   <!-- =====================================================
-       STICKY GLASS HEADER
+       1. BARRA SUPERIOR FLOTANTE DE LUJO (NAVBAR CÁPSULA)
        ===================================================== -->
-  <header class="sticky top-0 z-50 bg-[#04090B]/80 backdrop-blur-xl border-b border-[#2DD4BF]/15">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3 group" aria-label="cuatroweb inicio">
+  <div class="fixed top-5 inset-x-0 z-50 px-4 pointer-events-none flex justify-center">
+    <header class="pointer-events-auto flex items-center justify-between gap-5 sm:gap-9 px-4 sm:px-6 py-2.5 rounded-full bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(45,212,191,0.12)] max-w-3xl w-full">
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0" aria-label="cuatroweb inicio">
         <img
           src="assets/cuatroweb-transparent.svg"
           alt="cuatroweb"
-          class="h-10 w-auto max-w-[195px] object-contain"
+          class="h-7 sm:h-8 w-auto max-w-[145px] object-contain"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         >
-        <span class="hidden items-center gap-2.5 font-extrabold text-xl tracking-tight text-white">
-          <span class="h-8 w-8 rounded-lg bg-[#2DD4BF]/15 border border-[#2DD4BF]/50 flex items-center justify-center text-[#2DD4BF] font-mono text-base">4</span>
+        <span class="hidden items-center gap-2 font-extrabold text-base tracking-tight text-white">
+          <span class="h-6 w-6 rounded-full bg-[#2DD4BF]/20 border border-[#2DD4BF]/60 flex items-center justify-center text-[#2DD4BF] font-mono text-xs">4</span>
           <span>cuatro<span class="text-[#2DD4BF]">web</span></span>
         </span>
       </a>
 
-      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
-        <a href="#ensamblaje" class="hover:text-[#2DD4BF] transition-colors">Arquitectura</a>
-        <a href="#servicios" class="hover:text-[#2DD4BF] transition-colors">Servicios</a>
-        <a href="#proyectos" class="hover:text-[#2DD4BF] transition-colors">Proyectos</a>
-        <a href="#clientes" class="hover:text-[#2DD4BF] transition-colors">Clientes</a>
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-wide text-slate-300">
+        <a href="#inicio" class="nav-laser-link hover:text-white transition-colors">Inicio</a>
+        <a href="#arquitectura" class="nav-laser-link hover:text-white transition-colors">Arquitectura</a>
+        <a href="#proyectos" class="nav-laser-link hover:text-white transition-colors">Proyectos</a>
+        <a href="#contacto" class="nav-laser-link hover:text-white transition-colors">Contacto</a>
       </nav>
 
       <a
         href="#contacto"
-        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl fluid-gradient-bg text-[#04090B] text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/25 transition-transform hover:-translate-y-0.5"
+        class="btn-shimmer inline-flex items-center justify-center px-5 py-2 rounded-full bg-gradient-to-r from-[#2DD4BF] to-[#06B6D4] text-[#030608] text-xs font-extrabold tracking-wide shadow-[0_0_20px_rgba(45,212,191,0.35)] hover:brightness-110 transition-all"
       >
-        <span>Armar proyecto</span>
-        <span aria-hidden="true">↗</span>
+        Iniciar
       </a>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main>
     <!-- =====================================================
-         1. HERO MONUMENTAL CENTRADO (3D RUBIK CORE + AI PIXEL MATRIX + SATELLITES)
+         2. HERO CINEMATOGRÁFICO: NÚCLEO MODULAR 3D "CUATROWEB"
          ===================================================== -->
     <section
-      id="hero-monumental"
-      class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#04090B] border-b border-[#2DD4BF]/15 px-5 sm:px-8 py-20"
+      id="inicio"
+      class="relative min-h-screen flex items-center overflow-hidden bg-[#030608] pt-28 pb-20 px-5 sm:px-10 border-b border-white/[0.06]"
     >
-      <!-- Layer 0: AI Pixel Grid Matrix (dozens of squares lighting up randomly) -->
-      <div id="ai-pixel-grid" class="ai-pixel-matrix" aria-hidden="true"></div>
+      <!-- Interactive Node Constellation Canvas -->
+      <canvas id="hero-nodes-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
-      <!-- Layer 1: Shifting Chromatic Liquid Orbs -->
+      <!-- Zenithal Spotlights & Ambient Glow -->
+      <div class="zenith-beam absolute inset-0 pointer-events-none z-0" aria-hidden="true"></div>
       <div
-        class="liquid-orb w-[540px] h-[540px] top-[-8%] left-[12%] opacity-60"
-        style="background: radial-gradient(circle, rgba(45,212,191,0.28) 0%, rgba(6,182,212,0.08) 55%, transparent 100%);"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="liquid-orb w-[500px] h-[500px] bottom-[-10%] right-[10%] opacity-60"
-        style="background: radial-gradient(circle, rgba(56,189,248,0.24) 0%, rgba(16,185,129,0.1) 55%, transparent 100%);"
+        class="pointer-events-none absolute top-1/3 right-[12%] w-[420px] h-[420px] rounded-full bg-[#2DD4BF]/12 blur-[110px] z-0"
         aria-hidden="true"
       ></div>
 
-      <!-- Concentric Orbital Rings around the Central Core -->
-      <div
-        class="pointer-events-none absolute w-[360px] h-[360px] sm:w-[560px] sm:h-[560px] rounded-full border border-[#2DD4BF]/15"
-        style="animation: orbitSpinSlow 42s linear infinite;"
-        aria-hidden="true"
-      >
-        <span class="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-[#2DD4BF] shadow-[0_0_16px_#2DD4BF]"></span>
-      </div>
-      <div
-        class="pointer-events-none absolute w-[480px] h-[480px] sm:w-[740px] sm:h-[740px] rounded-full border border-dashed border-[#06B6D4]/15"
-        style="animation: orbitSpinReverse 56s linear infinite;"
-        aria-hidden="true"
-      >
-        <span class="absolute top-1/2 -right-1.5 h-2.5 w-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_14px_#38BDF8]"></span>
-      </div>
-
-      <!-- Layer 2: Central 3D Rubik's Cube Translucent Energetic Core (Behind Center Headline) -->
-      <div
-        id="hero-cube-stage"
-        class="rubik-core-stage absolute inset-0 flex items-center justify-center pointer-events-none z-[1] opacity-75"
-        aria-hidden="true"
-      >
-        <div id="rubik-tilt" class="rubik-tilt-rig">
-          <div id="rubik-spin" class="rubik-rotator">
-            <div id="rubik-layer-top" class="rubik-layer"></div>
-            <div id="rubik-layer-mid" class="rubik-layer"></div>
-            <div id="rubik-layer-bot" class="rubik-layer"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Soft radial readability scrim right behind the central typography -->
-      <div
-        class="pointer-events-none absolute inset-0 z-[2]"
-        style="background: radial-gradient(circle at 50% 50%, rgba(4,9,11,0.74) 0%, rgba(4,9,11,0.32) 48%, rgba(4,9,11,0.75) 100%);"
-        aria-hidden="true"
-      ></div>
-
-      <!-- Layer 3: Orbiting Satellite Cards (Top-Left, Top-Right, Bottom-Left, Bottom-Right) -->
-      <div class="relative z-10 max-w-6xl w-full mx-auto">
-        <!-- Top Satellites -->
-        <div class="hidden md:flex items-center justify-between px-4 lg:px-10 mb-6">
-          <div
-            data-sat-index="0"
-            class="satellite-card glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-3 shadow-2xl"
-            style="animation-delay: 0s;"
-          >
-            <span class="h-2.5 w-2.5 rounded-full bg-[#2DD4BF] shadow-[0_0_12px_#2DD4BF]"></span>
-            <div>
-              <p class="font-mono text-[11px] font-bold text-white tracking-wider">UI/UX Awwwards</p>
-              <p class="font-mono text-[10px] text-[#5EEAD4]">Diseño sensorial</p>
-            </div>
+      <div class="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+        <!-- Compact Minimalist Typography (Left - Unobstructed) -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-[11px] font-mono text-[#5EEAD4] mb-7">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#2DD4BF] animate-pulse"></span>
+            <span>CUATROWEB · STUDIO IA</span>
           </div>
 
-          <div
-            data-sat-index="1"
-            class="satellite-card glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-3 shadow-2xl"
-            style="animation-delay: -1.5s;"
-          >
-            <span class="h-2.5 w-2.5 rounded-full bg-[#06B6D4] shadow-[0_0_12px_#06B6D4]"></span>
-            <div>
-              <p class="font-mono text-[11px] font-bold text-white tracking-wider">IA Generativa</p>
-              <p class="font-mono text-[10px] text-[#38BDF8]">Agentes &amp; Automatización</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Monumental Centered Headline & CTAs -->
-        <div class="text-center max-w-4xl mx-auto px-2">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel text-[11px] font-mono uppercase tracking-[0.18em] text-[#5EEAD4] mb-7">
-            <span class="h-2 w-2 rounded-full bg-[#2DD4BF] animate-ping"></span>
-            <span>DISEÑO WEB PROFESIONAL · DESARROLLO CON IA</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-6xl lg:text-[78px] font-extrabold tracking-[-0.045em] leading-[1.04] drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)]">
-            <span class="block text-slate-300">Tu web profesional.</span>
-            <span class="block text-white mt-1">Convierte visitas</span>
-            <span class="block mt-1">
-              <span id="hero-rotating-word" class="fluid-gradient-text word-flip-enter">
-                en clientes.
-              </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-[-0.035em] leading-[1.12] text-white min-h-[2.3em] sm:min-h-[2.25em]">
+            <span id="hero-rotating-headline" class="fluid-text headline-swap-in block">
+              Ingeniería web con IA &amp; 3D
             </span>
           </h1>
 
-          <p class="mt-7 text-base sm:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed font-medium drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
-            Diseñamos webs de alto rendimiento para negocios que quieren
-            escalar y liderar. Diseño a medida, experiencia clara y tecnología
-            al servicio de tus objetivos.
+          <p class="mt-5 text-sm sm:text-base text-slate-400 max-w-md mx-auto lg:mx-0 leading-relaxed">
+            Diseño minimalista, 3D e IA que escalan tu negocio.
           </p>
 
-          <!-- Mobile Satellites Strip -->
-          <div class="mt-6 flex md:hidden flex-wrap items-center justify-center gap-2">
-            <span class="px-3 py-1 rounded-full glass-panel font-mono text-[10px] text-[#5EEAD4]">✦ UI/UX Awwwards</span>
-            <span class="px-3 py-1 rounded-full glass-panel font-mono text-[10px] text-[#38BDF8]">✦ IA Generativa</span>
-            <span class="px-3 py-1 rounded-full glass-panel font-mono text-[10px] text-emerald-300">✦ Velocidad 100/100</span>
-            <span class="px-3 py-1 rounded-full glass-panel font-mono text-[10px] text-[#2DD4BF]">✦ Conversión 3X</span>
-          </div>
-
-          <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+          <div class="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
             <a
               href="#contacto"
-              class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl fluid-gradient-bg text-[#04090B] text-sm sm:text-base font-extrabold shadow-2xl shadow-[#2DD4BF]/30 transition-all hover:-translate-y-0.5"
+              class="btn-shimmer inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#030608] text-sm font-extrabold shadow-[0_0_28px_rgba(45,212,191,0.3)] transition-all hover:-translate-y-0.5"
             >
-              <span>Empezar mi proyecto</span>
-              <span aria-hidden="true">→</span>
+              <span>Crear mi web</span>
+              <span aria-hidden="true">↗</span>
             </a>
 
             <a
               href="#proyectos"
-              class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl glass-panel hover:border-[#2DD4BF]/60 text-white text-sm sm:text-base font-bold transition-all hover:-translate-y-0.5"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-sm font-semibold text-slate-200 transition-colors"
             >
-              <span>Ver proyectos</span>
+              Explorar vitrina
             </a>
           </div>
         </div>
 
-        <!-- Bottom Satellites -->
-        <div class="hidden md:flex items-center justify-between px-6 lg:px-14 mt-8">
+        <!-- Protagonist 3D Modular Sculpture: 4 Translucent Layers (Right - Breathing Room) -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center">
           <div
-            data-sat-index="2"
-            class="satellite-card glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-3 shadow-2xl"
-            style="animation-delay: -3s;"
+            id="sculpture-zone"
+            class="sculpture-stage relative w-full h-[360px] sm:h-[430px] flex items-center justify-center cursor-pointer"
+            title="Haz clic para alternar vista explosiva"
           >
-            <span class="h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_12px_#10B981]"></span>
-            <div>
-              <p class="font-mono text-[11px] font-bold text-white tracking-wider">Velocidad 100/100</p>
-              <p class="font-mono text-[10px] text-emerald-300">Arquitectura ultra-rápida</p>
+            <div id="sculpture-tilt" class="sculpture-tilt">
+              <div id="sculpture-spin" class="sculpture-spin">
+                <!-- Internal Aqua Energy Laser Beam -->
+                <div id="core-energy-beam" class="core-energy-axis opacity-80"></div>
+
+                <!-- Layer 4 (Top): Conversión -->
+                <div id="mod-layer-3" class="mod-slab">
+                  <div class="slab-bottom-face"></div>
+                  <div class="slab-wall-front"></div>
+                  <div class="slab-wall-right"></div>
+                  <div class="slab-top-face slab-glass-aqua">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] font-bold text-white tracking-widest">04</span>
+                      <span class="h-2 w-2 rounded-full bg-[#5EEAD4] shadow-[0_0_10px_#5EEAD4]"></span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 opacity-75">
+                      <span class="h-5 rounded bg-[#2DD4BF]/35"></span>
+                      <span class="h-7 rounded bg-[#2DD4BF]/55"></span>
+                      <span class="h-9 rounded bg-[#5EEAD4]/80"></span>
+                    </div>
+                    <span class="font-mono text-[10px] font-bold tracking-[0.16em] text-white">
+                      CONVERSIÓN
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Layer 3: Inteligencia Artificial -->
+                <div id="mod-layer-2" class="mod-slab">
+                  <div class="slab-bottom-face"></div>
+                  <div class="slab-wall-front"></div>
+                  <div class="slab-wall-right"></div>
+                  <div class="slab-top-face slab-glass-obsidian">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] font-bold text-[#2DD4BF] tracking-widest">03</span>
+                      <span class="font-mono text-[9px] text-[#06B6D4]">NEURAL</span>
+                    </div>
+                    <svg viewBox="0 0 120 40" fill="none" class="w-full h-10 opacity-80">
+                      <path d="M10 20 L45 8 L80 30 L110 15" stroke="#2DD4BF" stroke-width="1.5"/>
+                      <circle cx="10" cy="20" r="3" fill="#2DD4BF"/>
+                      <circle cx="45" cy="8" r="3" fill="#06B6D4"/>
+                      <circle cx="80" cy="30" r="3" fill="#10B981"/>
+                      <circle cx="110" cy="15" r="3" fill="#5EEAD4"/>
+                    </svg>
+                    <span class="font-mono text-[10px] font-bold tracking-[0.16em] text-[#5EEAD4]">
+                      IA &amp; AGENTES
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Layer 2: UI/UX -->
+                <div id="mod-layer-1" class="mod-slab">
+                  <div class="slab-bottom-face"></div>
+                  <div class="slab-wall-front"></div>
+                  <div class="slab-wall-right"></div>
+                  <div class="slab-top-face slab-glass-aqua">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] font-bold text-white tracking-widest">02</span>
+                      <span class="h-2 w-2 rounded-full bg-[#06B6D4]"></span>
+                    </div>
+                    <div class="space-y-1.5 opacity-80">
+                      <div class="h-2 w-3/4 rounded-full bg-white/40"></div>
+                      <div class="h-2 w-1/2 rounded-full bg-[#2DD4BF]/60"></div>
+                    </div>
+                    <span class="font-mono text-[10px] font-bold tracking-[0.16em] text-white">
+                      UI / UX
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Layer 1 (Bottom): Estructura -->
+                <div id="mod-layer-0" class="mod-slab">
+                  <div class="slab-bottom-face"></div>
+                  <div class="slab-wall-front"></div>
+                  <div class="slab-wall-right"></div>
+                  <div class="slab-top-face slab-glass-obsidian">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[10px] font-bold text-[#2DD4BF] tracking-widest">01</span>
+                      <span class="font-mono text-[9px] text-slate-400">CORE</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 opacity-60">
+                      <div class="h-6 rounded border border-[#2DD4BF]/40"></div>
+                      <div class="h-6 rounded border border-[#2DD4BF]/40"></div>
+                    </div>
+                    <span class="font-mono text-[10px] font-bold tracking-[0.16em] text-slate-200">
+                      ESTRUCTURA
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div
-            data-sat-index="3"
-            class="satellite-card glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-3 shadow-2xl"
-            style="animation-delay: -4.5s;"
-          >
-            <span class="h-2.5 w-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]"></span>
-            <div>
-              <p class="font-mono text-[11px] font-bold text-white tracking-wider">Conversión 3X</p>
-              <p class="font-mono text-[10px] text-[#5EEAD4]">Embudo orientado a ventas</p>
-            </div>
-          </div>
+          <p id="sculpture-caption" class="mt-2 font-mono text-[11px] tracking-[0.16em] text-slate-400">
+            ● VISTA EXPLOSIVA ACTIVA · 4 CAPAS
+          </p>
         </div>
-      </div>
-
-      <!-- Bottom Footnote Bar -->
-      <div class="relative z-10 max-w-7xl w-full mx-auto mt-14 pt-6 border-t border-[#2DD4BF]/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono tracking-[0.15em] text-slate-400">
-        <span>DISEÑO HUMANO. POSIBILIDADES INTELIGENTES.</span>
-        <a href="#ensamblaje" class="text-[#5EEAD4] hover:text-white transition-colors">
-          Explora cómo ensamblamos tu web ↓
-        </a>
       </div>
     </section>
 
     <!-- =====================================================
-         OPPOSING CROSSED TYPOGRAPHIC MARQUEE RIBBONS
+         3.1 ARQUITECTURA & SERVICIOS (BENTO GRID INTERACTIVO)
          ===================================================== -->
-    <div class="relative py-8 bg-[#04090B] overflow-hidden border-b border-[#2DD4BF]/15 select-none">
-      <!-- Ribbon 1 (Tilted -2deg, moving left) -->
-      <div class="-rotate-2 bg-[#081216] border-y border-[#2DD4BF]/30 py-3.5 shadow-xl">
-        <div class="ribbon-track-left items-center">
-          <span class="font-mono text-sm sm:text-base font-bold tracking-[0.22em] text-[#2DD4BF] px-6 whitespace-nowrap">
-            DISEÑO WEB CON IA · ARQUITECTURA DE CONVERSIÓN · UI/UX AWWWARDS · VELOCIDAD 100/100 · AGENTES INTELIGENTES ·
+    <section id="arquitectura" class="reveal-section py-28 sm:py-36 px-5 sm:px-10 bg-[#070D11] border-b border-white/[0.06]">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-xl mb-16">
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-[#2DD4BF]">
+            01 · ARQUITECTURA
           </span>
-          <span aria-hidden="true" class="font-mono text-sm sm:text-base font-bold tracking-[0.22em] text-[#2DD4BF] px-6 whitespace-nowrap">
-            DISEÑO WEB CON IA · ARQUITECTURA DE CONVERSIÓN · UI/UX AWWWARDS · VELOCIDAD 100/100 · AGENTES INTELIGENTES ·
-          </span>
+          <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Arquitectura modular de alto impacto
+          </h2>
+          <p class="mt-3 text-sm text-slate-400">
+            Cuatro pilares diseñados para convertir visitas en clientes.
+          </p>
         </div>
-      </div>
 
-      <!-- Ribbon 2 (Tilted +2deg, moving right) -->
-      <div class="rotate-2 -mt-2 bg-[#0D1C22]/90 border-y border-[#38BDF8]/30 py-3.5 shadow-xl">
-        <div class="ribbon-track-right items-center">
-          <span class="font-mono text-sm sm:text-base font-bold tracking-[0.22em] text-white/90 px-6 whitespace-nowrap">
-            WEBS CORPORATIVAS · E-COMMERCE · LANDING PAGES · SISTEMAS A MEDIDA · SEO Y RENDIMIENTO · CUATROWEB ·
-          </span>
-          <span aria-hidden="true" class="font-mono text-sm sm:text-base font-bold tracking-[0.22em] text-white/90 px-6 whitespace-nowrap">
-            WEBS CORPORATIVAS · E-COMMERCE · LANDING PAGES · SISTEMAS A MEDIDA · SEO Y RENDIMIENTO · CUATROWEB ·
-          </span>
+        <!-- Asymmetric 4-Block Interactive Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- BLOQUE 1 (7 cols): Diseño & UI (Live Morphing Mini Interface) -->
+          <article class="glass-card md:col-span-7 rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[310px]">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white">Diseño &amp; UI</h3>
+                <p class="mt-1 text-sm text-slate-400">
+                  Interfaces vivas adaptadas a tu marca.
+                </p>
+              </div>
+              <div class="flex items-center gap-2" id="ui-morph-dots">
+                <button type="button" data-theme-idx="0" aria-label="Tema Verde Agua" class="h-3 w-3 rounded-full bg-[#2DD4BF] ring-2 ring-white/60 cursor-pointer"></button>
+                <button type="button" data-theme-idx="1" aria-label="Tema Turquesa" class="h-3 w-3 rounded-full bg-[#06B6D4] opacity-50 cursor-pointer"></button>
+                <button type="button" data-theme-idx="2" aria-label="Tema Esmeralda" class="h-3 w-3 rounded-full bg-[#10B981] opacity-50 cursor-pointer"></button>
+              </div>
+            </div>
+
+            <!-- Live Morphing Mini Interface -->
+            <div id="ui-morph-canvas" class="mt-8 rounded-2xl bg-[#030608] border border-[#2DD4BF]/30 p-5 transition-all duration-700">
+              <div class="flex items-center justify-between mb-4">
+                <span id="ui-morph-pill" class="px-3 py-1 rounded-full bg-[#2DD4BF]/20 text-[#2DD4BF] font-mono text-[10px] font-bold transition-all duration-700">
+                  SISTEMA VISUAL · AQUA
+                </span>
+                <span id="ui-morph-cta" class="px-3.5 py-1 rounded-full bg-[#2DD4BF] text-[#030608] font-mono text-[10px] font-extrabold transition-all duration-700">
+                  Acción ↗
+                </span>
+              </div>
+              <div id="ui-morph-layout" class="grid grid-cols-3 gap-3 transition-all duration-700">
+                <div class="col-span-2 h-14 rounded-xl bg-white/[0.04] border border-white/10 p-3 flex flex-col justify-center gap-1.5">
+                  <span id="ui-morph-bar1" class="h-2 w-2/3 rounded-full bg-[#2DD4BF] transition-all duration-700"></span>
+                  <span class="h-1.5 w-1/2 rounded-full bg-slate-600"></span>
+                </div>
+                <div id="ui-morph-card" class="h-14 rounded-xl bg-[#2DD4BF]/15 border border-[#2DD4BF]/40 flex items-center justify-center font-mono text-xs font-bold text-[#5EEAD4] transition-all duration-700">
+                  UI 3D
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BLOQUE 2 (5 cols): Inteligencia Artificial (Pulsing Neural Network) -->
+          <article class="glass-card md:col-span-5 rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[310px]">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Agentes de Inteligencia Artificial</h3>
+              <p class="mt-1 text-sm text-slate-400">
+                Automatización inteligente conectada 24/7.
+              </p>
+            </div>
+
+            <!-- Live Pulsing Neural Network SVG -->
+            <div class="mt-6 rounded-2xl bg-[#030608] border border-white/10 p-4 flex items-center justify-center">
+              <svg viewBox="0 0 260 120" fill="none" class="w-full h-32" aria-hidden="true">
+                <!-- Flowing neural links -->
+                <path d="M35 28 L125 22 L220 35" stroke="#2DD4BF" stroke-width="1.4" class="neural-link-flow"/>
+                <path d="M35 92 L125 98 L220 85" stroke="#06B6D4" stroke-width="1.4" class="neural-link-flow"/>
+                <path d="M35 28 L125 98" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.2" class="neural-link-flow"/>
+                <path d="M35 92 L125 22" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2" class="neural-link-flow"/>
+                <path d="M125 22 L220 85" stroke="#2DD4BF" stroke-opacity="0.5" stroke-width="1.2"/>
+                <path d="M125 98 L220 35" stroke="#06B6D4" stroke-opacity="0.5" stroke-width="1.2"/>
+
+                <!-- Pulsing Nodes -->
+                <circle cx="35" cy="28" r="6" fill="#2DD4BF" class="neural-node-pulse"/>
+                <circle cx="35" cy="92" r="6" fill="#06B6D4" class="neural-node-pulse" style="animation-delay: -0.6s;"/>
+                <circle cx="125" cy="22" r="7" fill="#5EEAD4" class="neural-node-pulse" style="animation-delay: -1.1s;"/>
+                <circle cx="125" cy="98" r="7" fill="#10B981" class="neural-node-pulse" style="animation-delay: -1.7s;"/>
+                <circle cx="220" cy="35" r="6" fill="#2DD4BF" class="neural-node-pulse" style="animation-delay: -0.4s;"/>
+                <circle cx="220" cy="85" r="6" fill="#06B6D4" class="neural-node-pulse" style="animation-delay: -1.4s;"/>
+              </svg>
+            </div>
+          </article>
+
+          <!-- BLOQUE 3 (5 cols): Velocidad & SEO (Animated Circular Speedometer 100/100) -->
+          <article id="speedometer-card" class="glass-card md:col-span-5 rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[300px]">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Velocidad &amp; SEO</h3>
+              <p class="mt-1 text-sm text-slate-400">
+                Rendimiento técnico optimizado al máximo.
+              </p>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center">
+              <div class="relative h-36 w-36 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    stroke="rgba(255,255,255,0.08)"
+                    stroke-width="8"
+                    fill="none"
+                  />
+                  <circle
+                    id="speedometer-arc"
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    stroke="url(#speedGrad)"
+                    stroke-width="8"
+                    stroke-linecap="round"
+                    stroke-dasharray="314.16"
+                    stroke-dashoffset="314.16"
+                    fill="none"
+                  />
+                  <defs>
+                    <linearGradient id="speedGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2DD4BF"/>
+                      <stop offset="100%" stop-color="#10B981"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="speedometer-number" class="font-mono text-2xl font-extrabold text-white tabular-nums">
+                    0/100
+                  </span>
+                  <span class="font-mono text-[10px] tracking-widest text-[#2DD4BF] mt-0.5">
+                    LIGHTHOUSE
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BLOQUE 4 (7 cols): Conversión (Growth Bars + Spotlight Glow) -->
+          <article class="glass-card md:col-span-7 rounded-3xl p-7 sm:p-9 flex flex-col justify-between min-h-[300px]">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white">Embudo de Alta Conversión</h3>
+                <p class="mt-1 text-sm text-slate-400">
+                  Métricas diseñadas para multiplicar tus ventas.
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/40 font-mono text-xs font-bold text-emerald-300">
+                +310% LEADS
+              </span>
+            </div>
+
+            <div class="mt-8 rounded-2xl bg-[#030608] border border-white/10 px-6 pt-8 pb-4 h-36 flex items-end justify-between gap-3">
+              <div class="conv-bar flex-1 rounded-t-lg bg-white/10" style="height: 32%;"></div>
+              <div class="conv-bar flex-1 rounded-t-lg bg-white/15" style="height: 46%;"></div>
+              <div class="conv-bar flex-1 rounded-t-lg bg-[#06B6D4]/35" style="height: 60%;"></div>
+              <div class="conv-bar conv-bar-highlight flex-1 rounded-t-lg bg-[#2DD4BF]/55" style="height: 78%;"></div>
+              <div class="conv-bar conv-bar-highlight flex-1 rounded-t-lg bg-gradient-to-t from-[#06B6D4] to-[#2DD4BF]" style="height: 98%;"></div>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- =====================================================
-         2. ENSAMBLAJE WEB TIPO ROMPECABEZAS (SCROLL-LINKED PUZZLE)
+         3.2 ENSAMBLAJE TIPO ROMPECABEZAS (SCROLL-LINKED PUZZLE)
          ===================================================== -->
-    <section
-      id="ensamblaje"
-      class="relative py-24 sm:py-32 px-5 sm:px-8 bg-[#081216] border-b border-[#2DD4BF]/15 overflow-hidden"
-    >
-      <!-- Parallax Floating 3D Wireframe Cube -->
-      <div
-        class="parallax-float hidden lg:block absolute top-24 right-14 pointer-events-none opacity-60"
-        data-parallax-speed="-0.12"
-        aria-hidden="true"
-      >
-        <div class="wireframe-cube-3d">
-          <div class="wf-face wf-f1"></div>
-          <div class="wf-face wf-f2"></div>
-          <div class="wf-face wf-f3"></div>
-          <div class="wf-face wf-f4"></div>
-          <div class="wf-face wf-f5"></div>
-          <div class="wf-face wf-f6"></div>
-        </div>
-      </div>
-
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+    <section id="ensamblaje" class="reveal-section py-28 sm:py-36 px-5 sm:px-10 bg-[#030608] border-b border-white/[0.06] overflow-hidden">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
           <div>
-            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
-              ARQUITECTURA MODULAR EN TIEMPO REAL
+            <span class="font-mono text-xs uppercase tracking-[0.18em] text-[#2DD4BF]">
+              02 · ENSAMBLAJE
             </span>
-            <h2 class="mt-3 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-              Ensamblaje Web tipo <span class="fluid-gradient-text">Rompecabezas.</span>
+            <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Ensamblaje web pieza por pieza
             </h2>
-            <p class="mt-3 text-sm sm:text-base text-slate-400 max-w-xl">
-              Desliza hacia abajo y observa cómo cada módulo de tu web —navegación, propuesta de valor, inteligencia artificial y métricas— encaja con precisión quirúrgica.
+            <p class="mt-2 text-sm text-slate-400">
+              Observa cómo cada módulo encaja al desplazarte.
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <span
-              id="puzzle-assembly-status"
-              class="font-mono text-xs px-3.5 py-2 rounded-xl glass-panel text-[#5EEAD4]"
-            >
-              Progreso de encaje: 0%
-            </span>
-            <button
-              type="button"
-              id="replay-puzzle-btn"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2DD4BF]/15 hover:bg-[#2DD4BF] text-[#2DD4BF] hover:text-[#04090B] border border-[#2DD4BF]/40 text-xs sm:text-sm font-bold transition-all cursor-pointer"
-            >
-              <span>Volver a ensamblar piezas</span>
-              <span aria-hidden="true">↻</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            id="replay-scroll-puzzle"
+            class="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.04] hover:bg-[#2DD4BF] text-[#2DD4BF] hover:text-[#030608] border border-[#2DD4BF]/40 font-mono text-xs font-bold transition-all cursor-pointer"
+          >
+            <span>Repetir ensamblaje</span>
+            <span aria-hidden="true">↻</span>
+          </button>
         </div>
 
-        <!-- 4-Piece Scroll-Linked Web Wireframe Stage -->
+        <!-- 4-Piece Flying Web Assembly Stage -->
         <div
-          id="scroll-puzzle-stage"
-          class="relative rounded-3xl bg-[#04090B] border border-[#2DD4BF]/25 p-5 sm:p-10 shadow-2xl overflow-hidden"
+          id="scroll-puzzle-box"
+          class="relative rounded-3xl bg-[#070D11] border border-white/10 p-6 sm:p-10 shadow-2xl overflow-hidden"
         >
-          <!-- Aqua Flash Overlay on Snap -->
           <div
-            id="puzzle-lock-flash"
+            id="puzzle-aqua-flash"
             class="pointer-events-none absolute inset-0 rounded-3xl border-2 border-[#2DD4BF] bg-[#2DD4BF]/10 opacity-0 z-20"
             aria-hidden="true"
           ></div>
 
-          <div class="relative z-10 max-w-4xl mx-auto space-y-4">
-            <!-- PIECE 1 (TOP): Header & Navigation Piece -->
+          <div class="relative z-10 max-w-3xl mx-auto space-y-4">
+            <!-- Top Piece (Flies from Top) -->
             <div
-              id="pz-piece-top"
-              class="puzzle-piece-quad rounded-2xl bg-[#0B171D] border border-dashed border-[#2DD4BF]/40 p-4 flex items-center justify-between gap-4"
+              id="fly-top"
+              class="pz-fly-piece rounded-2xl bg-[#0B141A] border border-dashed border-[#2DD4BF]/40 px-5 py-3.5 flex items-center justify-between"
             >
-              <div class="flex items-center gap-3">
-                <span class="px-2.5 py-1 rounded-md bg-[#2DD4BF]/15 font-mono text-[10px] font-bold text-[#2DD4BF]">
-                  PIEZA 01 · HEADER &amp; MARCA
-                </span>
-                <span class="hidden sm:inline text-xs font-semibold text-white">
-                  Identidad visual + Navegación clara
-                </span>
+              <span class="font-mono text-[11px] font-bold text-[#2DD4BF]">01 · NAVEGACIÓN</span>
+              <span class="px-3 py-1 rounded-full bg-[#2DD4BF] text-[#030608] font-mono text-[10px] font-extrabold">
+                CTA
+              </span>
+            </div>
+
+            <!-- Middle Row: Left Piece + Right Piece -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div
+                id="fly-left"
+                class="pz-fly-piece sm:col-span-7 rounded-2xl bg-[#0B141A] border border-dashed border-[#06B6D4]/40 p-6"
+              >
+                <span class="font-mono text-[11px] font-bold text-[#06B6D4]">02 · PROPUESTA DE VALOR</span>
+                <p class="mt-3 text-lg font-bold text-white">Titular de alto impacto</p>
+                <p class="mt-1 text-xs text-slate-400">Claridad inmediata en 3 segundos.</p>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-10 rounded bg-white/15"></span>
-                <span class="h-2 w-10 rounded bg-white/15"></span>
-                <span class="px-3 py-1 rounded-lg fluid-gradient-bg text-[#04090B] font-mono text-[10px] font-extrabold">
-                  CTA DIRECTO
-                </span>
+
+              <div
+                id="fly-right"
+                class="pz-fly-piece sm:col-span-5 rounded-2xl bg-[#0B141A] border border-dashed border-[#10B981]/40 p-6"
+              >
+                <span class="font-mono text-[11px] font-bold text-emerald-400">03 · MOTOR IA</span>
+                <p class="mt-3 text-lg font-bold text-white">Asistente 24/7</p>
+                <p class="mt-1 text-xs text-slate-400">Captura y filtra clientes.</p>
               </div>
             </div>
 
-            <!-- MIDDLE ROW: PIECE 2 (LEFT) + PIECE 3 (RIGHT) -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-              <!-- PIECE 2 (LEFT): Hero & Conversion Copy -->
-              <div
-                id="pz-piece-left"
-                class="puzzle-piece-quad md:col-span-7 rounded-2xl bg-[#0B171D] border border-dashed border-[#06B6D4]/40 p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <span class="px-2.5 py-1 rounded-md bg-[#06B6D4]/15 font-mono text-[10px] font-bold text-[#38BDF8]">
-                    PIEZA 02 · PROPUESTA DE VALOR
-                  </span>
-                  <h3 class="mt-4 text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                    Mensaje persuasivo que convierte visitas en oportunidades
-                  </h3>
-                  <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                    Estructura diseñada para guiar la mirada del cliente hacia la acción en menos de 5 segundos.
-                  </p>
-                </div>
-
-                <div class="mt-5 flex items-center gap-2.5">
-                  <span class="px-3.5 py-1.5 rounded-lg bg-[#2DD4BF] text-[#04090B] text-xs font-extrabold">
-                    Botón Principal
-                  </span>
-                  <span class="px-3.5 py-1.5 rounded-lg border border-white/15 text-slate-300 text-xs">
-                    Prueba Social
-                  </span>
-                </div>
-              </div>
-
-              <!-- PIECE 3 (RIGHT): AI & Smart Automation Module -->
-              <div
-                id="pz-piece-right"
-                class="puzzle-piece-quad md:col-span-5 rounded-2xl bg-[#0B171D] border border-dashed border-[#10B981]/40 p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <span class="px-2.5 py-1 rounded-md bg-[#10B981]/15 font-mono text-[10px] font-bold text-emerald-300">
-                    PIEZA 03 · NÚCLEO IA &amp; SISTEMA
-                  </span>
-                  <p class="mt-4 font-mono text-sm font-bold text-white">
-                    Agente IA + Filtro WhatsApp
-                  </p>
-                  <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-                    Califica prospectos automáticamente y conecta con tu equipo 24/7.
-                  </p>
-                </div>
-
-                <div class="mt-5 p-3 rounded-xl bg-black/50 border border-[#2DD4BF]/25 font-mono text-[11px] text-[#5EEAD4]">
-                  ✓ API &amp; Automatización conectadas
-                </div>
-              </div>
-            </div>
-
-            <!-- PIECE 4 (BOTTOM): SEO, Speed & Analytics Bar -->
+            <!-- Bottom Piece (Flies from Bottom) -->
             <div
-              id="pz-piece-bottom"
-              class="puzzle-piece-quad rounded-2xl bg-[#0B171D] border border-dashed border-[#38BDF8]/40 p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center"
+              id="fly-bottom"
+              class="pz-fly-piece rounded-2xl bg-[#0B141A] border border-dashed border-[#2DD4BF]/40 px-5 py-4 flex items-center justify-between font-mono text-xs"
             >
+              <span class="text-slate-300">04 · VELOCIDAD &amp; SEO</span>
+              <span class="text-[#2DD4BF] font-bold">100 / 100 ONLINE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3.3 PROYECTOS (VITRINA CON ZOOM DINÁMICO AL SCROLL Y TILT 3D)
+         ===================================================== -->
+    <section id="proyectos" class="reveal-section py-28 sm:py-36 px-5 sm:px-10 bg-[#070D11] border-b border-white/[0.06] overflow-hidden">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-xl mb-16">
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-[#2DD4BF]">
+            03 · PROYECTOS
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Vitrina de proyectos seleccionados
+          </h2>
+          <p class="mt-3 text-sm text-slate-400">
+            Experiencias digitales reales construidas a medida.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <!-- PROYECTO 1: PURO TEATRO -->
+          <article class="project-scroll-item" data-scroll-dir="-1">
+            <div class="project-tilt-shell glass-card rounded-3xl p-6 flex flex-col justify-between h-full">
               <div>
-                <span class="px-2.5 py-1 rounded-md bg-[#38BDF8]/15 font-mono text-[10px] font-bold text-[#38BDF8]">
-                  PIEZA 04 · RENDIMIENTO &amp; SEO
-                </span>
-                <p class="mt-2 text-xs text-slate-300 font-semibold">
-                  Base técnica lista para escalar en Google
+                <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#030608]">
+                  <div class="px-4 py-2.5 bg-[#0B141A] border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2 w-2 rounded-full bg-rose-500/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-amber-400/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-emerald-400/80"></span>
+                    </div>
+                    <span class="font-mono text-[11px] text-slate-400">puroteatro.pe</span>
+                    <span class="font-mono text-[10px] text-[#2DD4BF]">PERÚ</span>
+                  </div>
+
+                  <!-- Auto-rotating Visual Preview Reel (Zero iframes) -->
+                  <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#1C0F15] via-[#0E0A0D] to-[#030608] p-6">
+                    <div class="reel-slide transition-opacity duration-700 opacity-100 space-y-3" data-reel="0">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-amber-300">CARTELERA CULTURAL</span>
+                      <p class="text-lg font-bold text-white">Obras y funciones en Lima</p>
+                      <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <div class="p-3 rounded-xl bg-white/[0.04] border border-amber-300/20 text-xs text-amber-100">Estrenos semanales</div>
+                        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-300">Salas y horarios</div>
+                      </div>
+                    </div>
+                    <div class="reel-slide absolute inset-0 p-6 transition-opacity duration-700 opacity-0 space-y-3" data-reel="1">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-[#2DD4BF]">EXPERIENCIA DIGITAL</span>
+                      <p class="text-lg font-bold text-white">Búsqueda rápida por género</p>
+                      <div class="flex gap-2 pt-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold">Drama</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs">Comedia</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs">Musical</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 class="mt-6 text-xl font-bold text-white">Puro Teatro</h3>
+                <p class="mt-1 text-sm text-slate-400">
+                  Portal cultural y cartelera en Lima.
                 </p>
               </div>
-              <div class="sm:col-span-2 grid grid-cols-3 gap-2 text-center font-mono">
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">
-                  <span class="block text-sm font-bold text-[#2DD4BF]">100/100</span>
-                  <span class="text-[10px] text-slate-400">Performance</span>
-                </div>
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">
-                  <span class="block text-sm font-bold text-[#38BDF8]">SEO</span>
-                  <span class="text-[10px] text-slate-400">Indexación</span>
-                </div>
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10">
-                  <span class="block text-sm font-bold text-emerald-300">SSL</span>
-                  <span class="text-[10px] text-slate-400">Seguridad</span>
-                </div>
+
+              <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                <a
+                  href="https://puroteatro.pe/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#030608] text-xs font-extrabold transition-all"
+                >
+                  <span>Ver demo en vivo</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="font-mono text-[11px] text-slate-500">CMS · SEO</span>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         CLIENTES
-         ===================================================== -->
-    <section id="clientes" class="py-16 px-5 sm:px-8 bg-[#04090B] border-b border-[#2DD4BF]/15">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
-          <div>
-            <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#2DD4BF]">
-              CONEXIONES QUE CONSTRUYEN
-            </span>
-            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Clientes que confían en nosotros.
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-400 max-w-md">
-            Proyectos para distintos sectores, con una solución pensada para cada negocio.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <a
-            href="https://puroteatro.pe/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="spotlight-card rounded-2xl p-6 group"
-          >
-            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#2DD4BF] transition-colors block">
-              puro teatro
-            </span>
-            <span class="mt-1.5 block text-[11px] font-mono tracking-wider text-slate-400">
-              PERÚ · CULTURA
-            </span>
-          </a>
-
-          <a
-            href="https://horizonsperu.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="spotlight-card rounded-2xl p-6 group"
-          >
-            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#2DD4BF] transition-colors block">
-              HORIZONS
-            </span>
-            <span class="mt-1.5 block text-[11px] font-mono tracking-wider text-slate-400">
-              PERÚ · INGENIERÍA
-            </span>
-          </a>
-
-          <a
-            href="https://www.dianaestelar.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="spotlight-card rounded-2xl p-6 group"
-          >
-            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#2DD4BF] transition-colors block">
-              Diana Estelar
-            </span>
-            <span class="mt-1.5 block text-[11px] font-mono tracking-wider text-slate-400">
-              ARGENTINA · MARCA PERSONAL
-            </span>
-          </a>
-
-          <a
-            href="https://joseantonio.com.pe/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="spotlight-card rounded-2xl p-6 group"
-          >
-            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#2DD4BF] transition-colors block">
-              José Antonio
-            </span>
-            <span class="mt-1.5 block text-[11px] font-mono tracking-wider text-slate-400">
-              PERÚ · GASTRONOMÍA
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         01 / SERVICIOS (SPOTLIGHT CARDS)
-         ===================================================== -->
-    <section id="servicios" class="relative py-24 px-5 sm:px-8 bg-[#081216] border-b border-[#2DD4BF]/15 overflow-hidden">
-      <!-- Parallax Floating Geometric Ring -->
-      <div
-        class="parallax-float hidden lg:block absolute -left-24 bottom-12 w-72 h-72 rounded-full border border-[#06B6D4]/20 pointer-events-none"
-        data-parallax-speed="0.1"
-        aria-hidden="true"
-      ></div>
-
-      <div class="max-w-7xl mx-auto">
-        <div class="reveal-unfold flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
-              01 / DISEÑO WEB Y MUCHO MÁS
-            </span>
-            <h2 class="mt-4 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-              Una web a tu medida.<br>Una base para crecer.
-            </h2>
-          </div>
-          <p class="text-sm sm:text-base text-slate-400 max-w-md leading-relaxed">
-            Trabajamos con emprendedores, pymes, mypes, pequeñas empresas,
-            profesionales independientes y startups. Adaptamos el enfoque a cada cliente y sector.
-          </p>
-        </div>
-
-        <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
-                  01
-                </span>
-                <span class="h-2 w-2 rounded-full bg-[#2DD4BF]"></span>
-              </div>
-              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Webs de alto rendimiento
-              </h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Webs corporativas y landings con estructura clara, desarrollo responsive y atención al rendimiento.
-              </p>
-            </div>
-            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
-              WEB CORPORATIVA · LANDINGS
-            </span>
-          </article>
-
-          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
-                  02
-                </span>
-                <span class="h-2 w-2 rounded-full bg-[#06B6D4]"></span>
-              </div>
-              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Diseño UI/UX a medida
-              </h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Diseño personalizado para comunicar tu propuesta, facilitar la navegación y guiar al visitante hacia el contacto o la compra.
-              </p>
-            </div>
-            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
-              DISEÑO PERSONALIZADO
-            </span>
-          </article>
-
-          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
-                  03
-                </span>
-                <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
-              </div>
-              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Tiendas online y CMS
-              </h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                E-commerce y contenido administrable para actualizar productos, textos e imágenes desde un panel sencillo.
-              </p>
-            </div>
-            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
-              E-COMMERCE · AUTOGESTIÓN
-            </span>
-          </article>
-
-          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
-                  04
-                </span>
-                <span class="h-2 w-2 rounded-full bg-[#38BDF8]"></span>
-              </div>
-              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
-                SEO y redes sociales
-              </h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                SEO básico e intermedio, estructura de contenido y gestión de redes para dar continuidad a tu presencia digital.
-              </p>
-            </div>
-            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
-              POSICIONAMIENTO · CONTENIDO
-            </span>
-          </article>
-
-          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
-                  05
-                </span>
-                <span class="h-2 w-2 rounded-full bg-[#2DD4BF]"></span>
-              </div>
-              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Web apps, sistemas e IA
-              </h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Portales, sistemas para negocios, integraciones, automatizaciones y agentes IA según las necesidades de tu proyecto.
-              </p>
-            </div>
-            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
-              SISTEMAS · INTEGRACIONES · IA
-            </span>
-          </article>
-
-          <article class="reveal-unfold spotlight-card rounded-2xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold text-[#2DD4BF] px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 border border-[#2DD4BF]/25">
-                  06
-                </span>
-                <span class="h-2 w-2 rounded-full bg-[#5EEAD4]"></span>
-              </div>
-              <h3 class="mt-6 text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Lanzamiento y soporte
-              </h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Hosting, dominio, puesta en marcha y soporte técnico. También ofrecemos planes de mantenimiento mensual.
-              </p>
-            </div>
-            <span class="mt-7 pt-4 border-t border-white/10 block font-mono text-[11px] tracking-wider text-[#5EEAD4]">
-              ACOMPAÑAMIENTO DESPUÉS DEL LANZAMIENTO
-            </span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         3. PROYECTOS SELECCIONADOS (INTERACTIVE MOCKUPS - ZERO IFRAMES)
-         ===================================================== -->
-    <section id="proyectos" class="relative py-24 px-5 sm:px-8 bg-[#04090B] border-b border-[#2DD4BF]/15 overflow-hidden">
-      <div class="max-w-7xl mx-auto">
-        <div class="reveal-unfold flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
-              02 / PROYECTOS SELECCIONADOS
-            </span>
-            <h2 class="mt-4 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-              De la idea<br>a una web real.
-            </h2>
-          </div>
-          <p class="text-sm sm:text-base text-slate-400 max-w-md leading-relaxed">
-            Distintos negocios. La misma atención al detalle. Explora cada proyecto directamente en su sitio web en vivo.
-          </p>
-        </div>
-
-        <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <!-- PROYECTO 1: PURO TEATRO -->
-          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
-                <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-                  </div>
-                  <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
-                    puroteatro.pe
-                  </div>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2DD4BF]/15 text-[#2DD4BF]">
-                    PERÚ
-                  </span>
-                </div>
-
-                <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-[#1A0D12] via-[#120A0E] to-[#080B0E] p-6">
-                  <div class="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-amber-500/20 blur-2xl"></div>
-                  <div class="mockup-viewport-inner relative z-10 space-y-4">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-amber-300/90">
-                        CARTELERA CULTURAL · LIMA
-                      </span>
-                      <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30">
-                        Portal Cultural
-                      </span>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-white/[0.04] border border-amber-200/15 backdrop-blur-sm">
-                      <p class="text-lg sm:text-xl font-bold text-amber-50 tracking-tight">
-                        Descubre las mejores obras en escena
-                      </p>
-                      <p class="mt-1 text-xs text-amber-100/70">
-                        Estrenos, funciones semanales, salas independientes y novedades del teatro en Lima.
-                      </p>
-                      <div class="mt-3 flex gap-2">
-                        <span class="px-2.5 py-1 rounded bg-amber-400 text-slate-950 text-[10px] font-bold">
-                          Ver cartelera
-                        </span>
-                        <span class="px-2.5 py-1 rounded bg-white/10 text-amber-100 text-[10px]">
-                          Salas de Lima
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5">
-                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                        <div class="h-1.5 w-10 rounded bg-amber-400/70 mb-2"></div>
-                        <p class="text-[11px] font-semibold text-white">Drama &amp; Clásicos</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Jue – Dom</p>
-                      </div>
-                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                        <div class="h-1.5 w-10 rounded bg-[#2DD4BF]/70 mb-2"></div>
-                        <p class="text-[11px] font-semibold text-white">Comedia</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">En cartelera</p>
-                      </div>
-                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                        <div class="h-1.5 w-10 rounded bg-rose-400/70 mb-2"></div>
-                        <p class="text-[11px] font-semibold text-white">Estrenos</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Entradas</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-6 flex flex-wrap gap-2">
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
-                  Portal Cultural
-                </span>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                  CMS Cartelera
-                </span>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                  SEO Editorial
-                </span>
-              </div>
-
-              <div class="mt-4 flex items-baseline justify-between gap-4">
-                <h3 class="text-2xl font-bold text-white tracking-tight">Puro Teatro</h3>
-                <span class="text-xs font-mono text-slate-400">Cartelera de teatro</span>
-              </div>
-
-              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-                Un portal para descubrir obras, funciones y novedades del teatro en Lima.
-              </p>
-            </div>
-
-            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
-              <a
-                href="https://puroteatro.pe/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl fluid-gradient-bg text-[#04090B] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/25 transition-transform hover:-translate-y-0.5"
-              >
-                <span>Ver demo en vivo</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <span class="text-xs font-mono text-slate-500">puroteatro.pe</span>
             </div>
           </article>
 
           <!-- PROYECTO 2: HORIZONS SOUTH AMERICA -->
-          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
-                <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-                  </div>
-                  <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
-                    horizonsperu.com
-                  </div>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2DD4BF]/15 text-[#2DD4BF]">
-                    PERÚ
-                  </span>
-                </div>
-
-                <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-[#061822] via-[#0A222E] to-[#050E14] p-6">
-                  <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 400 260" fill="none" aria-hidden="true">
-                    <path d="M-20 210 C 80 150, 160 230, 260 160 S 360 110, 430 140" stroke="#2DD4BF" stroke-width="1.2"/>
-                    <path d="M-20 185 C 90 125, 170 205, 270 135 S 370 85, 430 115" stroke="#2DD4BF" stroke-width="1"/>
-                    <path d="M-20 160 C 100 100, 180 180, 280 110 S 380 60, 430 90" stroke="#38BDF8" stroke-width="1"/>
-                    <path d="M-20 135 C 110 75, 190 155, 290 85 S 390 35, 430 65" stroke="#38BDF8" stroke-width="0.8"/>
-                  </svg>
-
-                  <div class="mockup-viewport-inner relative z-10 space-y-4">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-sky-300">
-                        INGENIERÍA GEOESPACIAL · LiDAR
-                      </span>
-                      <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-sky-400/15 text-sky-200 border border-sky-400/30">
-                        Sitio Corporativo
-                      </span>
+          <article class="project-scroll-item" data-scroll-dir="1">
+            <div class="project-tilt-shell glass-card rounded-3xl p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#030608]">
+                  <div class="px-4 py-2.5 bg-[#0B141A] border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2 w-2 rounded-full bg-rose-500/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-amber-400/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-emerald-400/80"></span>
                     </div>
+                    <span class="font-mono text-[11px] text-slate-400">horizonsperu.com</span>
+                    <span class="font-mono text-[10px] text-[#2DD4BF]">PERÚ</span>
+                  </div>
 
-                    <div class="p-4 rounded-xl bg-[#07161F]/85 border border-sky-300/20 backdrop-blur-sm">
-                      <p class="text-lg sm:text-xl font-bold text-white tracking-tight">
-                        Topografía Aérea &amp; Modelado Digital 3D
-                      </p>
-                      <p class="mt-1 text-xs text-sky-100/75">
-                        Soluciones LiDAR de alta densidad para minería, energía e infraestructura vial.
-                      </p>
+                  <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#071A24] via-[#091820] to-[#030608] p-6">
+                    <div class="reel-slide transition-opacity duration-700 opacity-100 space-y-3" data-reel="0">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-sky-300">INGENIERÍA LiDAR</span>
+                      <p class="text-lg font-bold text-white">Topografía aérea de alta precisión</p>
+                      <div class="grid grid-cols-2 gap-2.5 pt-2 font-mono">
+                        <div class="p-3 rounded-xl bg-black/40 border border-sky-400/25 text-xs text-[#2DD4BF]">Nube 3D</div>
+                        <div class="p-3 rounded-xl bg-black/40 border border-white/10 text-xs text-slate-300">Ortofotos</div>
+                      </div>
                     </div>
-
-                    <div class="grid grid-cols-3 gap-2.5 font-mono">
-                      <div class="p-3 rounded-lg bg-black/45 border border-sky-400/20">
-                        <p class="text-xs font-bold text-[#2DD4BF]">LiDAR</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Nube de puntos</p>
-                      </div>
-                      <div class="p-3 rounded-lg bg-black/45 border border-sky-400/20">
-                        <p class="text-xs font-bold text-sky-300">ORTOFOTOS</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Alta resolución</p>
-                      </div>
-                      <div class="p-3 rounded-lg bg-black/45 border border-sky-400/20">
-                        <p class="text-xs font-bold text-white">GIS / BIM</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Cartografía</p>
+                    <div class="reel-slide absolute inset-0 p-6 transition-opacity duration-700 opacity-0 space-y-3" data-reel="1">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-[#2DD4BF]">SECTORES B2B</span>
+                      <p class="text-lg font-bold text-white">Minería, energía e infraestructura</p>
+                      <div class="flex gap-2 pt-2 font-mono">
+                        <span class="px-3 py-1.5 rounded-lg bg-sky-400/20 text-sky-200 border border-sky-400/30 text-xs">GIS</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs">BIM</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs">Cartografía</span>
                       </div>
                     </div>
                   </div>
                 </div>
+
+                <h3 class="mt-6 text-xl font-bold text-white">Horizons South America</h3>
+                <p class="mt-1 text-sm text-slate-400">
+                  Ingeniería LiDAR y topografía aérea.
+                </p>
               </div>
 
-              <div class="mt-6 flex flex-wrap gap-2">
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
-                  Sitio Corporativo B2B
-                </span>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                  Ingeniería &amp; LiDAR
-                </span>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                  UI/UX Técnico
-                </span>
+              <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                <a
+                  href="https://horizonsperu.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#030608] text-xs font-extrabold transition-all"
+                >
+                  <span>Ver demo en vivo</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="font-mono text-[11px] text-slate-500">CORPORATIVO</span>
               </div>
-
-              <div class="mt-4 flex items-baseline justify-between gap-4">
-                <h3 class="text-2xl font-bold text-white tracking-tight">Horizons South America</h3>
-                <span class="text-xs font-mono text-slate-400">Ingeniería</span>
-              </div>
-
-              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-                Presentación de servicios de LiDAR y topografía aérea para un sector especializado.
-              </p>
-            </div>
-
-            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
-              <a
-                href="https://horizonsperu.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl fluid-gradient-bg text-[#04090B] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/25 transition-transform hover:-translate-y-0.5"
-              >
-                <span>Ver demo en vivo</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <span class="text-xs font-mono text-slate-500">horizonsperu.com</span>
             </div>
           </article>
 
           <!-- PROYECTO 3: DIANA ESTELAR -->
-          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
-                <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-                  </div>
-                  <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
-                    dianaestelar.com
-                  </div>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-400/20 text-purple-200">
-                    ARGENTINA
-                  </span>
-                </div>
-
-                <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-[#170F24] via-[#110C1B] to-[#080B10] p-6">
-                  <div class="absolute right-6 top-6 h-36 w-36 rounded-full border border-purple-300/20 pointer-events-none"></div>
-                  <div class="absolute right-11 top-11 h-26 w-26 rounded-full border border-[#2DD4BF]/20 pointer-events-none"></div>
-
-                  <div class="mockup-viewport-inner relative z-10 space-y-4">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-purple-300">
-                        MARCA PERSONAL · BIENESTAR
-                      </span>
-                      <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30">
-                        Sesiones Online
-                      </span>
+          <article class="project-scroll-item" data-scroll-dir="-1">
+            <div class="project-tilt-shell glass-card rounded-3xl p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#030608]">
+                  <div class="px-4 py-2.5 bg-[#0B141A] border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2 w-2 rounded-full bg-rose-500/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-amber-400/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-emerald-400/80"></span>
                     </div>
+                    <span class="font-mono text-[11px] text-slate-400">dianaestelar.com</span>
+                    <span class="font-mono text-[10px] text-purple-300">ARGENTINA</span>
+                  </div>
 
-                    <div class="p-4 rounded-xl bg-white/[0.04] border border-purple-300/20 backdrop-blur-sm">
-                      <p class="text-lg sm:text-xl font-bold text-purple-50 tracking-tight">
-                        Sanación Holística &amp; Tarot Evolutivo
-                      </p>
-                      <p class="mt-1 text-xs text-purple-200/75">
-                        Acompañamiento personalizado, lecturas evolutivas y agenda directa de consultas.
-                      </p>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                      <div class="p-3 rounded-lg bg-white/[0.03] border border-purple-300/15">
-                        <p class="text-xs font-bold text-purple-200">✦ Tarot Evolutivo</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Sesiones individuales</p>
+                  <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#191026] via-[#0F0B17] to-[#030608] p-6">
+                    <div class="reel-slide transition-opacity duration-700 opacity-100 space-y-3" data-reel="0">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-purple-300">MARCA PERSONAL</span>
+                      <p class="text-lg font-bold text-white">Sanación y tarot evolutivo</p>
+                      <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <div class="p-3 rounded-xl bg-white/[0.04] border border-purple-300/20 text-xs text-purple-100">Sesiones online</div>
+                        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-300">Guía personal</div>
                       </div>
-                      <div class="p-3 rounded-lg bg-white/[0.03] border border-[#2DD4BF]/20">
-                        <p class="text-xs font-bold text-[#5EEAD4]">✦ Armonización</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Reserva directa</p>
+                    </div>
+                    <div class="reel-slide absolute inset-0 p-6 transition-opacity duration-700 opacity-0 space-y-3" data-reel="1">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-[#5EEAD4]">RESERVA DIRECTA</span>
+                      <p class="text-lg font-bold text-white">Agenda simple para consultantes</p>
+                      <div class="flex gap-2 pt-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-purple-400/25 text-purple-100 text-xs">Lecturas</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs">Armonización</span>
                       </div>
                     </div>
                   </div>
                 </div>
+
+                <h3 class="mt-6 text-xl font-bold text-white">Diana Estelar</h3>
+                <p class="mt-1 text-sm text-slate-400">
+                  Marca personal y sesiones holísticas.
+                </p>
               </div>
 
-              <div class="mt-6 flex flex-wrap gap-2">
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
-                  Marca Personal
-                </span>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                  Diseño Sensorial
-                </span>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                  Conversión
-                </span>
+              <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                <a
+                  href="https://www.dianaestelar.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#030608] text-xs font-extrabold transition-all"
+                >
+                  <span>Ver demo en vivo</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="font-mono text-[11px] text-slate-500">UI SENSORIAL</span>
               </div>
-
-              <div class="mt-4 flex items-baseline justify-between gap-4">
-                <h3 class="text-2xl font-bold text-white tracking-tight">Diana Estelar</h3>
-                <span class="text-xs font-mono text-slate-400">Marca personal</span>
-              </div>
-
-              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-                Una presencia digital dedicada a sus servicios de sanación y tarot evolutivo.
-              </p>
-            </div>
-
-            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
-              <a
-                href="https://www.dianaestelar.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl fluid-gradient-bg text-[#04090B] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/25 transition-transform hover:-translate-y-0.5"
-              >
-                <span>Ver demo en vivo</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <span class="text-xs font-mono text-slate-500">dianaestelar.com</span>
             </div>
           </article>
 
           <!-- PROYECTO 4: RESTAURANTE JOSÉ ANTONIO -->
-          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
-                <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-                  </div>
-                  <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
-                    joseantonio.com.pe
-                  </div>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2DD4BF] text-[#04090B] font-bold">
-                    NUEVO
-                  </span>
-                </div>
-
-                <div class="relative h-64 sm:h-72 overflow-hidden bg-gradient-to-br from-[#1D150E] via-[#14100C] to-[#080B0E] p-6">
-                  <div class="absolute -left-10 -bottom-10 h-48 w-48 rounded-full bg-orange-500/15 blur-2xl"></div>
-                  <div class="mockup-viewport-inner relative z-10 space-y-4">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-orange-300">
-                        GASTRONOMÍA CRIOLLA · LIMA
-                      </span>
-                      <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#2DD4BF]/20 text-[#5EEAD4] border border-[#2DD4BF]/30">
-                        Carta &amp; Sedes
-                      </span>
+          <article class="project-scroll-item" data-scroll-dir="1">
+            <div class="project-tilt-shell glass-card rounded-3xl p-6 flex flex-col justify-between h-full">
+              <div>
+                <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#030608]">
+                  <div class="px-4 py-2.5 bg-[#0B141A] border-b border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2 w-2 rounded-full bg-rose-500/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-amber-400/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-emerald-400/80"></span>
                     </div>
+                    <span class="font-mono text-[11px] text-slate-400">joseantonio.com.pe</span>
+                    <span class="font-mono text-[10px] text-[#2DD4BF]">NUEVO</span>
+                  </div>
 
-                    <div class="p-4 rounded-xl bg-white/[0.04] border border-orange-200/15 backdrop-blur-sm">
-                      <p class="text-lg sm:text-xl font-bold text-orange-50 tracking-tight">
-                        Tradición y Sabor de la Cocina Peruana
-                      </p>
-                      <p class="mt-1 text-xs text-orange-100/75">
-                        Platos criollos emblemáticos, coctelería de autor y ubicación de sedes.
-                      </p>
+                  <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#1F160E] via-[#120E0A] to-[#030608] p-6">
+                    <div class="reel-slide transition-opacity duration-700 opacity-100 space-y-3" data-reel="0">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-orange-300">GASTRONOMÍA PERUANA</span>
+                      <p class="text-lg font-bold text-white">Tradición criolla y coctelería</p>
+                      <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <div class="p-3 rounded-xl bg-white/[0.04] border border-orange-300/20 text-xs text-orange-100">La Carta</div>
+                        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-300">Sedes Lima</div>
+                      </div>
                     </div>
-
-                    <div class="grid grid-cols-3 gap-2.5">
-                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                        <p class="text-[11px] font-bold text-orange-200">La Carta</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Entradas &amp; Fondos</p>
-                      </div>
-                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                        <p class="text-[11px] font-bold text-amber-200">Bebidas</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Pisco &amp; Maridaje</p>
-                      </div>
-                      <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                        <p class="text-[11px] font-bold text-[#5EEAD4]">Sedes</p>
-                        <p class="text-[10px] text-slate-400 mt-0.5">San Isidro · Barranco</p>
+                    <div class="reel-slide absolute inset-0 p-6 transition-opacity duration-700 opacity-0 space-y-3" data-reel="1">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-[#5EEAD4]">EXPERIENCIA VISUAL</span>
+                      <p class="text-lg font-bold text-white">Platos emblemáticos y reservas</p>
+                      <div class="flex gap-2 pt-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-orange-400/25 text-orange-100 text-xs">Criollo</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs">Pisco</span>
                       </div>
                     </div>
                   </div>
                 </div>
+
+                <h3 class="mt-6 text-xl font-bold text-white">Restaurante José Antonio</h3>
+                <p class="mt-1 text-sm text-slate-400">
+                  Gastronomía peruana, carta y sedes.
+                </p>
               </div>
 
-              <div class="mt-6 flex flex-wrap gap-2">
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
-                  Gastronomía
-                </span>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                  Carta Digital
-                </span>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                  Multi-Sede
-                </span>
+              <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                <a
+                  href="https://joseantonio.com.pe/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#030608] text-xs font-extrabold transition-all"
+                >
+                  <span>Ver demo en vivo</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="font-mono text-[11px] text-slate-500">GASTRONOMÍA</span>
               </div>
-
-              <div class="mt-4 flex items-baseline justify-between gap-4">
-                <h3 class="text-2xl font-bold text-white tracking-tight">Restaurante José Antonio</h3>
-                <span class="text-xs font-mono text-[#2DD4BF]">NUEVO PROYECTO</span>
-              </div>
-
-              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-                Una experiencia visual que presenta la cocina peruana, los platos de la carta, las bebidas y las sedes del restaurante.
-              </p>
-            </div>
-
-            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
-              <a
-                href="https://joseantonio.com.pe/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl fluid-gradient-bg text-[#04090B] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/25 transition-transform hover:-translate-y-0.5"
-              >
-                <span>Ver demo en vivo</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <span class="text-xs font-mono text-slate-500">joseantonio.com.pe</span>
             </div>
           </article>
 
           <!-- PROYECTO 5: ASOCIACIÓN CIVIL DIVINO NIÑO JESÚS -->
-          <article class="reveal-unfold spotlight-card rounded-3xl p-5 sm:p-7 lg:col-span-2 flex flex-col justify-between">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-7">
-                <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#070E12] shadow-2xl">
-                  <div class="px-4 py-3 bg-[#0C171D] border-b border-white/10 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
-                      <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
-                      <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-                      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-                    </div>
-                    <div class="px-3 py-1 rounded-md bg-black/40 border border-white/5 text-[11px] font-mono text-slate-300 truncate">
-                      divinoninoperu.org
-                    </div>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2DD4BF]/15 text-[#2DD4BF]">
-                      PERÚ
-                    </span>
+          <article class="project-scroll-item lg:col-span-2" data-scroll-dir="0">
+            <div class="project-tilt-shell glass-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-white/10 bg-[#030608]">
+                <div class="px-4 py-2.5 bg-[#0B141A] border-b border-white/10 flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2 w-2 rounded-full bg-rose-500/80"></span>
+                    <span class="h-2 w-2 rounded-full bg-amber-400/80"></span>
+                    <span class="h-2 w-2 rounded-full bg-emerald-400/80"></span>
                   </div>
+                  <span class="font-mono text-[11px] text-slate-400">divinoninoperu.org</span>
+                  <span class="font-mono text-[10px] text-[#2DD4BF]">PERÚ</span>
+                </div>
 
-                  <div class="relative h-60 sm:h-64 overflow-hidden bg-gradient-to-br from-[#0A1D24] via-[#0B171D] to-[#060C10] p-6">
-                    <div class="mockup-viewport-inner relative z-10 space-y-4">
-                      <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-[#5EEAD4]">
-                          IMPACTO SOCIAL · SALUD Y COMUNIDAD
-                        </span>
-                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">
-                          Organización sin fines de lucro
-                        </span>
-                      </div>
-
-                      <div class="p-4 rounded-xl bg-white/[0.04] border border-[#2DD4BF]/20">
-                        <p class="text-lg sm:text-xl font-bold text-white tracking-tight">
-                          Programas de Atención Médica, Social y Espiritual
-                        </p>
-                        <p class="mt-1 text-xs text-slate-300">
-                          Transparencia institucional, campañas solidarias y canales de ayuda comunitaria en Lima.
-                        </p>
-                      </div>
-
-                      <div class="grid grid-cols-3 gap-2.5">
-                        <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                          <p class="text-[11px] font-bold text-[#2DD4BF]">Salud</p>
-                          <p class="text-[10px] text-slate-400 mt-0.5">Campañas médicas</p>
-                        </div>
-                        <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                          <p class="text-[11px] font-bold text-sky-300">Apoyo Social</p>
-                          <p class="text-[10px] text-slate-400 mt-0.5">Proyectos activos</p>
-                        </div>
-                        <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
-                          <p class="text-[11px] font-bold text-emerald-300">Comunidad</p>
-                          <p class="text-[10px] text-slate-400 mt-0.5">Actividades en Lima</p>
-                        </div>
-                      </div>
+                <div class="relative h-52 overflow-hidden bg-gradient-to-br from-[#0A1E24] via-[#09151A] to-[#030608] p-6">
+                  <div class="reel-slide transition-opacity duration-700 opacity-100 space-y-3" data-reel="0">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-[#5EEAD4]">IMPACTO SOCIAL · LIMA</span>
+                    <p class="text-lg font-bold text-white">Programas de salud y apoyo comunitario</p>
+                    <div class="grid grid-cols-3 gap-2.5 pt-2 text-xs">
+                      <div class="p-2.5 rounded-xl bg-white/[0.04] border border-[#2DD4BF]/25 text-[#5EEAD4]">Salud</div>
+                      <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300">Apoyo Social</div>
+                      <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300">Proyectos</div>
+                    </div>
+                  </div>
+                  <div class="reel-slide absolute inset-0 p-6 transition-opacity duration-700 opacity-0 space-y-3" data-reel="1">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-300">WEB INSTITUCIONAL</span>
+                    <p class="text-lg font-bold text-white">Transparencia y labor solidaria</p>
+                    <div class="flex gap-2 pt-2 text-xs">
+                      <span class="px-3 py-1.5 rounded-lg bg-emerald-400/20 text-emerald-200">Actividades</span>
+                      <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white">Donaciones</span>
                     </div>
                   </div>
                 </div>
@@ -1658,38 +1185,24 @@
 
               <div class="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#2DD4BF]/10 text-[#5EEAD4] border border-[#2DD4BF]/20">
-                      Web Institucional
-                    </span>
-                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
-                      Impacto Social
-                    </span>
-                  </div>
-
-                  <h3 class="mt-4 text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                    Asociación Civil Divino Niño Jesús
-                  </h3>
-                  <p class="mt-1 text-xs font-mono text-[#2DD4BF]">
-                    Organización sin fines de lucro · Perú
-                  </p>
-
-                  <p class="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
-                    Una presencia digital para dar a conocer su labor comunitaria y sus programas de atención médica, social y espiritual en Lima.
+                  <span class="font-mono text-[11px] text-[#2DD4BF]">INSTITUCIONAL · SIN FINES DE LUCRO</span>
+                  <h3 class="mt-2 text-2xl font-bold text-white">Divino Niño Jesús</h3>
+                  <p class="mt-1.5 text-sm text-slate-400">
+                    Asociación Civil · Salud y comunidad en Lima.
                   </p>
                 </div>
 
-                <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+                <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
                   <a
                     href="https://divinoninoperu.org/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl fluid-gradient-bg text-[#04090B] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#2DD4BF]/25 transition-transform hover:-translate-y-0.5"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#030608] text-xs font-extrabold transition-all"
                   >
                     <span>Ver demo en vivo</span>
                     <span aria-hidden="true">↗</span>
                   </a>
-                  <span class="text-xs font-mono text-slate-500">divinoninoperu.org</span>
+                  <span class="font-mono text-[11px] text-slate-500">divinoninoperu.org</span>
                 </div>
               </div>
             </div>
@@ -1699,394 +1212,135 @@
     </section>
 
     <!-- =====================================================
-         ALCANCE + NUESTRA FORMA DE PENSAR + FAQ
+         3.4 CONTACTO TIPO PUZZLE (3 PIEZAS -> WHATSAPP)
          ===================================================== -->
-    <section id="enfoque" class="relative py-24 px-5 sm:px-8 bg-[#081216] border-b border-[#2DD4BF]/15">
-      <div class="max-w-7xl mx-auto">
-        <!-- Qué incluye + Enfoque -->
-        <div class="reveal-unfold grid grid-cols-1 lg:grid-cols-12 gap-10 pb-20 border-b border-[#2DD4BF]/15">
-          <div class="lg:col-span-5">
-            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
-              TU WEB, LISTA PARA SALIR AL MUNDO
-            </span>
-            <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-              El diseño es<br>solo el comienzo.
-            </h2>
-            <p class="mt-4 text-base text-slate-400 leading-relaxed">
-              Una experiencia completa, desde la primera idea hasta el lanzamiento.
-            </p>
-          </div>
-
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="glass-panel rounded-2xl p-5 flex items-start gap-3 text-sm text-slate-200">
-              <span class="font-mono font-bold text-[#2DD4BF]">+</span>
-              <span>Diseño personalizado para tu marca</span>
-            </div>
-            <div class="glass-panel rounded-2xl p-5 flex items-start gap-3 text-sm text-slate-200">
-              <span class="font-mono font-bold text-[#2DD4BF]">+</span>
-              <span>Adaptación a móvil, tablet y escritorio</span>
-            </div>
-            <div class="glass-panel rounded-2xl p-5 flex items-start gap-3 text-sm text-slate-200">
-              <span class="font-mono font-bold text-[#2DD4BF]">+</span>
-              <span>Optimización SEO básica</span>
-            </div>
-            <div class="glass-panel rounded-2xl p-5 flex items-start gap-3 text-sm text-slate-200">
-              <span class="font-mono font-bold text-[#2DD4BF]">+</span>
-              <span>Hosting, dominio y puesta en marcha</span>
-            </div>
-            <div class="glass-panel rounded-2xl p-5 flex items-start gap-3 text-sm text-slate-200">
-              <span class="font-mono font-bold text-[#2DD4BF]">+</span>
-              <span>Panel administrable cuando el proyecto lo requiere</span>
-            </div>
-            <div class="glass-panel rounded-2xl p-5 flex items-start gap-3 text-sm text-slate-200">
-              <span class="font-mono font-bold text-[#2DD4BF]">+</span>
-              <span>Capacitación y soporte según el alcance acordado</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- FAQ Compacto -->
-        <div id="faq" class="reveal-unfold pt-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-5">
-            <span class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#2DD4BF]">
-              PREGUNTAS FRECUENTES
-            </span>
-            <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-              Tu web,<br>sin dudas.
-            </h2>
-          </div>
-
-          <div class="lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
-            <details class="py-5 group" open>
-              <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
-                <span>¿Con qué tipo de negocios trabajan?</span>
-                <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Trabajamos con emprendedores, pymes, mypes, pequeñas empresas, profesionales independientes y startups. Adaptamos el diseño y las funcionalidades a cada sector.
-              </p>
-            </details>
-
-            <details class="py-5 group">
-              <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
-                <span>¿Cuánto tiempo tarda en estar lista mi web?</span>
-                <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Normalmente entre 2 y 4 semanas desde que confirmamos los detalles hasta el lanzamiento. El plazo depende del alcance y del contenido disponible.
-              </p>
-            </details>
-
-            <details class="py-5 group">
-              <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
-                <span>¿Puedo gestionar el contenido yo mismo?</span>
-                <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Sí. Desarrollamos con CMS intuitivos o te damos acceso a un panel simple para actualizar textos, imágenes y contenido sin tocar código.
-              </p>
-            </details>
-
-            <details class="py-5 group">
-              <summary class="flex items-center justify-between gap-4 text-base sm:text-lg font-bold text-white cursor-pointer list-none">
-                <span>¿Pueden mejorar mi web actual?</span>
-                <span class="text-[#2DD4BF] font-mono text-lg transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Sí. Revisamos tu sitio para identificar mejoras en diseño, experiencia de usuario, estructura, SEO y funcionalidades.
-              </p>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         4. NUEVO CONTACTO INTERACTIVO ESTILO PUZZLE ("ARMA TU PROYECTO EN 3 PIEZAS")
-         ===================================================== -->
-    <section id="contacto" class="relative py-24 sm:py-32 px-5 sm:px-8 bg-[#04090B] overflow-hidden">
-      <div
-        class="liquid-orb w-[520px] h-[520px] top-[10%] right-[5%] opacity-50"
-        style="background: radial-gradient(circle, rgba(45,212,191,0.24) 0%, rgba(56,189,248,0.08) 60%, transparent 100%);"
-        aria-hidden="true"
-      ></div>
-
-      <div class="relative z-10 max-w-7xl mx-auto">
-        <div class="reveal-unfold text-center max-w-3xl mx-auto mb-16">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel font-mono text-xs uppercase tracking-[0.18em] text-[#2DD4BF]">
-            <span>🧩 CONSTRUCTOR INTERACTIVO</span>
+    <section id="contacto" class="reveal-section py-28 sm:py-36 px-5 sm:px-10 bg-[#030608]">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-xl mb-16">
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-[#2DD4BF]">
+            04 · CONTACTO
           </span>
-          <h2 class="mt-4 text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.06]">
-            Encaja las <span class="fluid-gradient-text">3 piezas</span> de tu proyecto.
+          <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Arma tu proyecto en 3 piezas
           </h2>
-          <p class="mt-4 text-base sm:text-lg text-slate-300">
-            Selecciona cada pieza a la derecha, observa cómo encaja en el tablero blueprint y envíanos tu configuración lista por WhatsApp.
+          <p class="mt-3 text-sm text-slate-400">
+            Encaja tus opciones y envía por WhatsApp.
           </p>
         </div>
 
-        <div class="reveal-unfold grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <!-- LEFT: VISUAL PUZZLE SNAP BOARD (TABLERO DE ENCAJE VISUAL) -->
-          <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#2DD4BF]/25">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Visual Interlocking Blueprint Board -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-7 sm:p-8">
             <div class="flex items-center justify-between pb-4 border-b border-white/10">
-              <span class="font-mono text-xs uppercase tracking-wider text-slate-300">
-                TABLERO BLUEPRINT
-              </span>
-              <span
-                id="board-counter-badge"
-                class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#2DD4BF]/15 text-[#2DD4BF] border border-[#2DD4BF]/30"
-              >
-                2 / 3 PIEZAS LISTAS
+              <span class="font-mono text-[11px] text-slate-400">TABLERO DE ENCAJE</span>
+              <span id="puzzle-board-count" class="font-mono text-[11px] font-bold text-[#2DD4BF]">
+                2 / 3 LISTAS
               </span>
             </div>
 
-            <!-- 3 Interlocking Puzzle Slots -->
             <div class="mt-6 space-y-3">
-              <!-- SLOT 1: TIPO DE WEB -->
-              <div
-                id="puzzle-slot-1"
-                class="slot-snapped relative rounded-2xl border-2 border-dashed border-white/20 p-5 transition-all"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-[#2DD4BF]">
-                    RANURA 01 · TIPO DE WEB
-                  </span>
-                  <span id="slot-1-check" class="font-mono text-xs font-bold text-[#2DD4BF]">
-                    ✓ ENCAJADA
-                  </span>
+              <!-- Slot 1 -->
+              <div id="slot-box-1" class="contact-slot-active rounded-2xl border border-dashed border-white/20 p-5">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="text-[#2DD4BF]">01 · TIPO DE WEB</span>
+                  <span>✓</span>
                 </div>
-                <p id="slot-1-value" class="mt-2 text-lg font-extrabold text-white">
-                  Landing Page de Ventas
-                </p>
-                <!-- Interlocking Jigsaw Connector Tab -->
-                <div
-                  class="mx-auto -mb-7 mt-3 h-4 w-8 rounded-b-full bg-[#2DD4BF]/30 border-b border-x border-[#2DD4BF]/60"
-                  aria-hidden="true"
-                ></div>
-              </div>
-
-              <!-- SLOT 2: SUPERPODER DE IA / SISTEMA -->
-              <div
-                id="puzzle-slot-2"
-                class="slot-snapped relative rounded-2xl border-2 border-dashed border-white/20 p-5 transition-all"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-[#38BDF8]">
-                    RANURA 02 · SUPERPODER DE IA / SISTEMA
-                  </span>
-                  <span id="slot-2-check" class="font-mono text-xs font-bold text-[#2DD4BF]">
-                    ✓ ENCAJADA
-                  </span>
-                </div>
-                <p id="slot-2-value" class="mt-2 text-lg font-extrabold text-white">
-                  Agendador WhatsApp
-                </p>
-                <!-- Interlocking Jigsaw Connector Tab -->
-                <div
-                  class="mx-auto -mb-7 mt-3 h-4 w-8 rounded-b-full bg-[#06B6D4]/30 border-b border-x border-[#06B6D4]/60"
-                  aria-hidden="true"
-                ></div>
-              </div>
-
-              <!-- SLOT 3: TUS DATOS (LIGHTS UP WHEN USER TYPES NAME) -->
-              <div
-                id="puzzle-slot-3"
-                class="relative rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.02] p-5 transition-all"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400" id="slot-3-label">
-                    RANURA 03 · IDENTIDAD DEL PROYECTO
-                  </span>
-                  <span id="slot-3-check" class="font-mono text-xs font-bold text-slate-500">
-                    PENDIENTE
-                  </span>
-                </div>
-                <p id="slot-3-value" class="mt-2 text-base font-bold text-slate-400">
-                  Escribe tu nombre o empresa →
+                <p id="slot-text-1" class="mt-1.5 text-base font-bold text-white">
+                  Landing Page
                 </p>
               </div>
-            </div>
 
-            <!-- Live WhatsApp Message Preview -->
-            <div class="mt-6 rounded-2xl bg-black/50 border border-white/10 p-4 font-mono text-[11px] text-slate-300 leading-relaxed">
-              <span class="text-[#2DD4BF] block mb-1">// Vista previa del mensaje:</span>
-              <p id="live-wa-preview">
-                Hola CuatroWeb, armé mi proyecto: [Landing Page de Ventas] + [Agendador WhatsApp].
-              </p>
+              <!-- Slot 2 -->
+              <div id="slot-box-2" class="contact-slot-active rounded-2xl border border-dashed border-white/20 p-5">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="text-[#06B6D4]">02 · POTENCIADOR IA</span>
+                  <span>✓</span>
+                </div>
+                <p id="slot-text-2" class="mt-1.5 text-base font-bold text-white">
+                  Agente IA WhatsApp
+                </p>
+              </div>
+
+              <!-- Slot 3 -->
+              <div id="slot-box-3" class="rounded-2xl border border-dashed border-white/20 bg-white/[0.02] p-5 transition-all">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span id="slot-tag-3" class="text-slate-400">03 · TU NOMBRE</span>
+                  <span id="slot-check-3" class="text-slate-500">…</span>
+                </div>
+                <p id="slot-text-3" class="mt-1.5 text-sm font-semibold text-slate-400">
+                  Ingresa tu nombre o empresa →
+                </p>
+              </div>
             </div>
           </div>
 
-          <!-- RIGHT: THE 3 INTERACTIVE PIECES TO CHOOSE -->
-          <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-9 shadow-2xl space-y-8">
-            <!-- PIEZA 1: TIPO DE WEB -->
+          <!-- Right: 3 Interactive Tiles -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-9 space-y-8">
+            <!-- Tile Group 1 -->
             <div>
-              <div class="flex items-center gap-2.5 mb-3.5">
-                <span class="h-6 w-6 rounded-lg fluid-gradient-bg text-[#04090B] font-mono text-xs font-extrabold flex items-center justify-center">
-                  1
-                </span>
-                <h3 class="text-lg sm:text-xl font-extrabold text-white">
-                  Pieza 1 — Tipo de Web
-                </h3>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="piece-1-group">
-                <button
-                  type="button"
-                  data-piece-1="Landing Page de Ventas"
-                  class="puzzle-tile-btn tile-selected p-4 rounded-2xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div>
-                    <span class="block text-sm font-extrabold text-white">Landing Page de Ventas</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Enfocada en campañas y conversión</span>
-                  </div>
-                  <span class="font-mono text-xs text-[#2DD4BF]">🧩</span>
+              <p class="font-mono text-xs font-bold text-[#2DD4BF] mb-3">
+                1. Tipo de Web
+              </p>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-p1="Landing Page" class="p1-btn px-4 py-3.5 rounded-2xl border border-[#2DD4BF] bg-[#2DD4BF]/15 text-left text-sm font-bold text-white transition-all cursor-pointer">
+                  Landing Page
                 </button>
-
-                <button
-                  type="button"
-                  data-piece-1="Web Corporativa"
-                  class="puzzle-tile-btn p-4 rounded-2xl border border-white/15 bg-white/[0.03] hover:border-[#2DD4BF]/50 text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div>
-                    <span class="block text-sm font-extrabold text-white">Web Corporativa</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Autoridad y presencia institucional</span>
-                  </div>
-                  <span class="font-mono text-xs text-slate-500">🧩</span>
+                <button type="button" data-p1="Web Corporativa" class="p1-btn px-4 py-3.5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#2DD4BF]/50 text-left text-sm font-bold text-slate-300 transition-all cursor-pointer">
+                  Web Corporativa
                 </button>
-
-                <button
-                  type="button"
-                  data-piece-1="E-Commerce / Catálogo"
-                  class="puzzle-tile-btn p-4 rounded-2xl border border-white/15 bg-white/[0.03] hover:border-[#2DD4BF]/50 text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div>
-                    <span class="block text-sm font-extrabold text-white">E-Commerce / Catálogo</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Ventas online y panel autogestionable</span>
-                  </div>
-                  <span class="font-mono text-xs text-slate-500">🧩</span>
+                <button type="button" data-p1="E-Commerce" class="p1-btn px-4 py-3.5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#2DD4BF]/50 text-left text-sm font-bold text-slate-300 transition-all cursor-pointer">
+                  E-Commerce
                 </button>
-
-                <button
-                  type="button"
-                  data-piece-1="Rediseño Total"
-                  class="puzzle-tile-btn p-4 rounded-2xl border border-white/15 bg-white/[0.03] hover:border-[#2DD4BF]/50 text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div>
-                    <span class="block text-sm font-extrabold text-white">Rediseño Total</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Eleva tu web actual al siguiente nivel</span>
-                  </div>
-                  <span class="font-mono text-xs text-slate-500">🧩</span>
+                <button type="button" data-p1="Rediseño Total" class="p1-btn px-4 py-3.5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#2DD4BF]/50 text-left text-sm font-bold text-slate-300 transition-all cursor-pointer">
+                  Rediseño Total
                 </button>
               </div>
             </div>
 
-            <!-- PIEZA 2: SUPERPODER DE IA / SISTEMA -->
+            <!-- Tile Group 2 -->
             <div>
-              <div class="flex items-center gap-2.5 mb-3.5">
-                <span class="h-6 w-6 rounded-lg fluid-gradient-bg text-[#04090B] font-mono text-xs font-extrabold flex items-center justify-center">
-                  2
-                </span>
-                <h3 class="text-lg sm:text-xl font-extrabold text-white">
-                  Pieza 2 — Superpoder de IA / Sistema
-                </h3>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="piece-2-group">
-                <button
-                  type="button"
-                  data-piece-2="Agendador WhatsApp"
-                  class="puzzle-tile-btn tile-selected p-4 rounded-2xl border border-white/15 bg-white/[0.03] text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div>
-                    <span class="block text-sm font-extrabold text-white">Agendador WhatsApp</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Citas y consultas directas listas</span>
-                  </div>
-                  <span class="font-mono text-xs text-[#2DD4BF]">⚡</span>
+              <p class="font-mono text-xs font-bold text-[#06B6D4] mb-3">
+                2. Potenciador IA
+              </p>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-p2="Agente IA WhatsApp" class="p2-btn px-4 py-3.5 rounded-2xl border border-[#2DD4BF] bg-[#2DD4BF]/15 text-left text-sm font-bold text-white transition-all cursor-pointer">
+                  Agente IA WhatsApp
                 </button>
-
-                <button
-                  type="button"
-                  data-piece-2="Cotizador / Filtro Inteligente"
-                  class="puzzle-tile-btn p-4 rounded-2xl border border-white/15 bg-white/[0.03] hover:border-[#2DD4BF]/50 text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div>
-                    <span class="block text-sm font-extrabold text-white">Cotizador / Filtro Inteligente</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Calificación automática con IA</span>
-                  </div>
-                  <span class="font-mono text-xs text-slate-500">⚡</span>
+                <button type="button" data-p2="Cotizador Inteligente" class="p2-btn px-4 py-3.5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#2DD4BF]/50 text-left text-sm font-bold text-slate-300 transition-all cursor-pointer">
+                  Cotizador Inteligente
                 </button>
-
-                <button
-                  type="button"
-                  data-piece-2="Diseño Animado Awwwards"
-                  class="puzzle-tile-btn p-4 rounded-2xl border border-white/15 bg-white/[0.03] hover:border-[#2DD4BF]/50 text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div>
-                    <span class="block text-sm font-extrabold text-white">Diseño Animado Awwwards</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Micro-interacciones y 3D impactante</span>
-                  </div>
-                  <span class="font-mono text-xs text-slate-500">⚡</span>
+                <button type="button" data-p2="Diseño 3D Awwwards" class="p2-btn px-4 py-3.5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#2DD4BF]/50 text-left text-sm font-bold text-slate-300 transition-all cursor-pointer">
+                  Diseño 3D Awwwards
                 </button>
-
-                <button
-                  type="button"
-                  data-piece-2="Posicionamiento Google"
-                  class="puzzle-tile-btn p-4 rounded-2xl border border-white/15 bg-white/[0.03] hover:border-[#2DD4BF]/50 text-left flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div>
-                    <span class="block text-sm font-extrabold text-white">Posicionamiento Google</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">SEO técnico y estructura rápida</span>
-                  </div>
-                  <span class="font-mono text-xs text-slate-500">⚡</span>
+                <button type="button" data-p2="SEO & Velocidad" class="p2-btn px-4 py-3.5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-[#2DD4BF]/50 text-left text-sm font-bold text-slate-300 transition-all cursor-pointer">
+                  SEO &amp; Velocidad
                 </button>
               </div>
             </div>
 
-            <!-- PIEZA 3: TUS DATOS + BOTÓN WHATSAPP -->
+            <!-- Tile Group 3 -->
             <div>
-              <div class="flex items-center gap-2.5 mb-3.5">
-                <span class="h-6 w-6 rounded-lg fluid-gradient-bg text-[#04090B] font-mono text-xs font-extrabold flex items-center justify-center">
-                  3
-                </span>
-                <h3 class="text-lg sm:text-xl font-extrabold text-white">
-                  Pieza 3 — Tus Datos
-                </h3>
-              </div>
+              <p class="font-mono text-xs font-bold text-emerald-400 mb-3">
+                3. Nombre / Empresa
+              </p>
+              <input
+                id="p3-name-input"
+                type="text"
+                placeholder="Tu nombre o empresa"
+                class="w-full px-4 py-3.5 rounded-2xl bg-[#030608] border border-white/15 focus:border-[#2DD4BF] focus:outline-none text-sm text-white placeholder:text-slate-500 transition-colors"
+              >
 
-              <div class="space-y-4">
-                <label class="block">
-                  <span class="text-xs font-semibold text-slate-300 block mb-2">
-                    Nombre / Empresa
-                  </span>
-                  <input
-                    id="puzzle-client-name"
-                    type="text"
-                    placeholder="Ej. Carlos Mendoza / Estudio Jurídico Lima"
-                    class="w-full px-4 py-3.5 rounded-xl bg-[#04090B] border border-white/20 focus:border-[#2DD4BF] focus:outline-none text-white placeholder:text-slate-500 text-sm transition-colors"
-                  >
-                </label>
-
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-                  <a
-                    id="puzzle-wa-submit"
-                    href="https://wa.me/?text=Hola%20CuatroWeb"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex-1 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl fluid-gradient-bg text-[#04090B] text-sm sm:text-base font-extrabold shadow-xl shadow-[#2DD4BF]/30 transition-all hover:-translate-y-0.5"
-                  >
-                    <span>Encajar y Enviar por WhatsApp</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    id="download-brief-btn"
-                    class="px-5 py-4 rounded-2xl border border-white/15 hover:border-[#2DD4BF]/50 text-xs font-mono text-slate-300 hover:text-white transition-colors cursor-pointer"
-                  >
-                    Descargar resumen .txt
-                  </button>
-                </div>
-
-                <p id="puzzle-feedback" role="status" class="text-xs font-mono text-[#5EEAD4]"></p>
+              <div class="mt-6">
+                <a
+                  id="p3-wa-link"
+                  href="https://wa.me/?text=Hola%20CuatroWeb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-shimmer w-full inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-[#2DD4BF] to-[#06B6D4] text-[#030608] text-sm font-extrabold shadow-[0_0_30px_rgba(45,212,191,0.3)] hover:brightness-110 transition-all"
+                >
+                  <span>Encajar y Enviar por WhatsApp</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
           </div>
@@ -2096,532 +1350,623 @@
   </main>
 
   <!-- =====================================================
-       FOOTER
+       FOOTER MINIMALISTA
        ===================================================== -->
-  <footer class="bg-[#04090B] border-t border-[#2DD4BF]/15 py-12 px-5 sm:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <a href="#" class="flex items-center gap-3" aria-label="cuatroweb inicio">
+  <footer class="bg-[#030608] border-t border-white/[0.06] py-12 px-5 sm:px-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <a href="#inicio" class="flex items-center gap-2.5" aria-label="cuatroweb inicio">
         <img
           src="assets/cuatroweb-transparent.svg"
           alt="cuatroweb"
-          class="h-9 w-auto max-w-[185px] object-contain"
+          class="h-8 w-auto max-w-[165px] object-contain"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         >
-        <span class="hidden items-center gap-2 font-extrabold text-lg tracking-tight text-white">
-          <span class="h-7 w-7 rounded-lg bg-[#2DD4BF]/15 border border-[#2DD4BF]/50 flex items-center justify-center text-[#2DD4BF] font-mono text-sm">4</span>
+        <span class="hidden items-center gap-2 font-extrabold text-base tracking-tight text-white">
+          <span class="h-6 w-6 rounded-full bg-[#2DD4BF]/20 border border-[#2DD4BF]/60 flex items-center justify-center text-[#2DD4BF] font-mono text-xs">4</span>
           <span>cuatro<span class="text-[#2DD4BF]">web</span></span>
         </span>
       </a>
 
-      <p class="text-xs sm:text-sm text-slate-400">
+      <p class="text-xs text-slate-400">
         Tecnología que escala. Diseño que convierte.
       </p>
 
-      <div class="flex items-center gap-6 text-xs text-slate-400">
-        <a href="#servicios" class="hover:text-[#2DD4BF] transition-colors">
-          Explorar servicios
-        </a>
-        <span>© <span id="year"></span> cuatroweb</span>
-      </div>
+      <span class="font-mono text-xs text-slate-500">
+        © <span id="year"></span> cuatroweb
+      </span>
     </div>
   </footer>
 
   <script>
-    /* =====================================================
-       CONFIGURACIÓN WHATSAPP CUATROWEB
-       ===================================================== */
     const CUATROWEB_WA_NUMBER = ""; // Número oficial configurable (ej. "51999999999")
-
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     /* =====================================================
-       1. AI PIXEL GRID MATRIX IN HERO (RANDOM SHIMMER)
+       1. INTERACTIVE CANVAS CONSTELLATION FOLLOWING MOUSE
        ===================================================== */
     (() => {
-      const gridContainer = document.getElementById("ai-pixel-grid");
-      if (!gridContainer) return;
+      const canvas = document.getElementById("hero-nodes-canvas");
+      const hero = document.getElementById("inicio");
+      if (!canvas || !hero) return;
 
-      const isMobile = window.innerWidth <= 768;
-      const totalCells = isMobile ? 108 : 160;
-      const cells = [];
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
 
-      for (let i = 0; i < totalCells; i++) {
-        const cell = document.createElement("div");
-        cell.className = "ai-pixel-cell";
-        gridContainer.appendChild(cell);
-        cells.push(cell);
-      }
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+      const mouse = { x: -9999, y: -9999 };
+      const palette = ["#2DD4BF", "#06B6D4", "#10B981", "#5EEAD4"];
 
-      const glowClasses = ["px-glow-1", "px-glow-2", "px-glow-3"];
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const pulseRandomCells = () => {
-        const batchSize = isMobile ? 8 : 16;
-        for (let i = 0; i < batchSize; i++) {
-          const idx = Math.floor(Math.random() * cells.length);
-          const cell = cells[idx];
-          const chosenGlow = glowClasses[Math.floor(Math.random() * glowClasses.length)];
-
-          cell.classList.add(chosenGlow);
-          setTimeout(() => {
-            cell.classList.remove("px-glow-1", "px-glow-2", "px-glow-3");
-          }, 900 + Math.random() * 1400);
-        }
+      const resize = () => {
+        width = canvas.width = hero.offsetWidth;
+        height = canvas.height = hero.offsetHeight;
+        const count = width < 768 ? 28 : 54;
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: 1.5 + Math.random() * 1.6,
+          color: palette[i % palette.length],
+        }));
       };
 
-      pulseRandomCells();
-      if (!reduced) {
-        setInterval(pulseRandomCells, 550);
-      }
-    })();
+      resize();
+      window.addEventListener("resize", resize);
 
-    /* =====================================================
-       2. HERO ROTATING WORDS
-       ===================================================== */
-    (() => {
-      const wordEl = document.getElementById("hero-rotating-word");
-      if (!wordEl) return;
-
-      const phrases = [
-        "en clientes.",
-        "en ventas reales.",
-        "en autoridad.",
-        "en crecimiento."
-      ];
-      let currentIdx = 0;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) return;
-
-      setInterval(() => {
-        currentIdx = (currentIdx + 1) % phrases.length;
-        wordEl.classList.remove("word-flip-enter");
-        void wordEl.offsetWidth; // Force reflow for smooth restart
-        wordEl.textContent = phrases[currentIdx];
-        wordEl.classList.add("word-flip-enter");
-      }, 2800);
-    })();
-
-    /* =====================================================
-       3. CENTRAL 3D RUBIK'S CUBE ENERGETIC CORE (27 SUB-CUBES)
-       ===================================================== */
-    (() => {
-      const layerTop = document.getElementById("rubik-layer-top");
-      const layerMid = document.getElementById("rubik-layer-mid");
-      const layerBot = document.getElementById("rubik-layer-bot");
-      const spinEl = document.getElementById("rubik-spin");
-      const tiltEl = document.getElementById("rubik-tilt");
-      const heroSection = document.getElementById("hero-monumental");
-      const satellites = Array.from(document.querySelectorAll("[data-sat-index]"));
-
-      if (!layerTop || !layerMid || !layerBot || !spinEl) return;
-
-      const circuitPattern = `
-        <svg viewBox="0 0 60 60" fill="none" class="w-full h-full opacity-60">
-          <path d="M8 16H24L32 24H52" stroke="#2DD4BF" stroke-width="1.3"/>
-          <path d="M12 44H28L36 36H48" stroke="#38BDF8" stroke-width="1.1"/>
-          <circle cx="24" cy="16" r="2.2" fill="#2DD4BF"/>
-          <circle cx="36" cy="36" r="2.2" fill="#5EEAD4"/>
-        </svg>
-      `;
-
-      const coords = [-1, 0, 1];
-      coords.forEach((y) => {
-        const targetLayer = y === -1 ? layerTop : y === 0 ? layerMid : layerBot;
-
-        coords.forEach((x) => {
-          coords.forEach((z) => {
-            const cubie = document.createElement("div");
-            cubie.className = "cubie";
-            cubie.style.transform = `translate3d(calc(${x} * var(--cubie-step)), calc(${y} * var(--cubie-step)), calc(${z} * var(--cubie-step)))`;
-
-            const isCrystal = (Math.abs(x) + Math.abs(y) + Math.abs(z)) % 2 === 1;
-            const faces = [
-              { name: "front", outer: z === 1 },
-              { name: "back", outer: z === -1 },
-              { name: "right", outer: x === 1 },
-              { name: "left", outer: x === -1 },
-              { name: "top", outer: y === -1 },
-              { name: "bottom", outer: y === 1 },
-            ];
-
-            faces.forEach((f) => {
-              const faceDiv = document.createElement("div");
-              if (!f.outer) {
-                faceDiv.className = `cubie-face face-${f.name} face-inner`;
-              } else if (isCrystal) {
-                faceDiv.className = `cubie-face face-${f.name} face-crystal`;
-              } else {
-                faceDiv.className = `cubie-face face-${f.name} face-obsidian`;
-                if ((x + y + z) % 2 === 0) {
-                  faceDiv.innerHTML = circuitPattern;
-                }
-              }
-              cubie.appendChild(faceDiv);
-            });
-
-            targetLayer.appendChild(cubie);
-          });
-        });
+      hero.addEventListener("pointermove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
       });
 
-      if (heroSection && tiltEl && window.matchMedia("(pointer: fine)").matches) {
-        heroSection.addEventListener("pointermove", (e) => {
-          const rect = heroSection.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / rect.width - 0.5;
-          const ny = (e.clientY - rect.top) / rect.height - 0.5;
-          tiltEl.style.setProperty("--cube-ry", `${32 + nx * 24}deg`);
-          tiltEl.style.setProperty("--cube-rx", `${-22 - ny * 20}deg`);
-        });
-      }
+      hero.addEventListener("pointerleave", () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
 
-      const layerStates = [
-        {
-          top: "translateY(-16px) rotateY(90deg)",
-          mid: "translateY(0px) rotateY(0deg)",
-          bot: "translateY(16px) rotateY(0deg)",
-          sat: 0
-        },
-        {
-          top: "translateY(-8px) rotateY(90deg)",
-          mid: "translateY(0px) rotateY(-90deg)",
-          bot: "translateY(8px) rotateY(0deg)",
-          sat: 1
-        },
-        {
-          top: "translateY(-4px) rotateY(0deg)",
-          mid: "translateY(0px) rotateY(-90deg)",
-          bot: "translateY(4px) rotateY(90deg)",
-          sat: 2
-        },
-        {
-          top: "translateY(0px) rotateY(0deg)",
-          mid: "translateY(0px) rotateY(0deg)",
-          bot: "translateY(0px) rotateY(0deg)",
-          sat: 3
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!prefersReducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+          }
+
+          // Draw node
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.fill();
+
+          // Connect to nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(45, 212, 191, ${(1 - dist / 130) * 0.16})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          // Connect to mouse cursor
+          const mdx = n.x - mouse.x;
+          const mdy = n.y - mouse.y;
+          const mDist = Math.hypot(mdx, mdy);
+          if (mDist < 190) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(94, 234, 212, ${(1 - mDist / 190) * 0.45})`;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
         }
-      ];
 
-      let stateIdx = 0;
-      let yaw = 0;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const applyCubeState = (idx) => {
-        const st = layerStates[idx];
-        layerTop.style.transform = st.top;
-        layerMid.style.transform = st.mid;
-        layerBot.style.transform = st.bot;
-        satellites.forEach((sat, sIdx) => {
-          sat.classList.toggle("sat-active", sIdx === st.sat || idx === 3);
-        });
+        requestAnimationFrame(draw);
       };
 
-      applyCubeState(3);
+      requestAnimationFrame(draw);
+    })();
 
-      if (!reduced) {
+    /* =====================================================
+       2. HERO ROTATING HEADLINES (EVERY 2.5s)
+       ===================================================== */
+    (() => {
+      const hEl = document.getElementById("hero-rotating-headline");
+      if (!hEl || prefersReducedMotion) return;
+
+      const headlines = [
+        "Ingeniería web con IA & 3D",
+        "Diseño web estética Awwwards",
+        "Arquitectura de alta conversión",
+        "Plataformas con velocidad extrema",
+      ];
+      let idx = 0;
+
+      setInterval(() => {
+        idx = (idx + 1) % headlines.length;
+        hEl.classList.remove("headline-swap-in");
+        void hEl.offsetWidth;
+        hEl.textContent = headlines[idx];
+        hEl.classList.add("headline-swap-in");
+      }, 2500);
+    })();
+
+    /* =====================================================
+       3. 3D MODULAR SCULPTURE "CUATROWEB" (EXPLODED VIEW LOOP)
+       ===================================================== */
+    (() => {
+      const layers = [
+        document.getElementById("mod-layer-0"),
+        document.getElementById("mod-layer-1"),
+        document.getElementById("mod-layer-2"),
+        document.getElementById("mod-layer-3"),
+      ];
+      const beam = document.getElementById("core-energy-beam");
+      const spinEl = document.getElementById("sculpture-spin");
+      const tiltEl = document.getElementById("sculpture-tilt");
+      const zoneEl = document.getElementById("sculpture-zone");
+      const captionEl = document.getElementById("sculpture-caption");
+
+      if (!layers[0] || !spinEl) return;
+
+      let exploded = true;
+      let angleZ = -36;
+
+      const applyExplosionState = (isExploded) => {
+        exploded = isExploded;
+        const gap = isExploded ? 62 : 20;
+        const baseOffset = -1.5 * gap;
+
+        layers.forEach((layer, idx) => {
+          if (!layer) return;
+          const zPos = baseOffset + idx * gap;
+          const twist = isExploded ? (idx % 2 === 0 ? 8 : -8) : 0;
+          layer.style.transform = `translateZ(${zPos}px) rotateZ(${twist}deg)`;
+        });
+
+        if (beam) {
+          beam.style.opacity = isExploded ? "0.95" : "0.2";
+        }
+        if (captionEl) {
+          captionEl.textContent = isExploded
+            ? "● VISTA EXPLOSIVA ACTIVA · 4 CAPAS"
+            : "● NÚCLEO ACOPLADO · ARQUITECTURA UNIFICADA";
+        }
+      };
+
+      applyExplosionState(true);
+
+      if (!prefersReducedMotion) {
         setInterval(() => {
-          stateIdx = (stateIdx + 1) % layerStates.length;
-          applyCubeState(stateIdx);
-        }, 2400);
+          applyExplosionState(!exploded);
+        }, 3200);
 
         const spinLoop = () => {
-          yaw = (yaw + 0.28) % 360;
-          spinEl.style.transform = `rotateY(${yaw}deg)`;
+          angleZ = (angleZ + 0.25) % 360;
+          spinEl.style.transform = `rotateZ(${angleZ}deg)`;
           requestAnimationFrame(spinLoop);
         };
         requestAnimationFrame(spinLoop);
       }
+
+      if (zoneEl && tiltEl) {
+        zoneEl.addEventListener("click", () => {
+          applyExplosionState(!exploded);
+        });
+
+        if (window.matchMedia("(pointer: fine)").matches) {
+          zoneEl.addEventListener("pointermove", (e) => {
+            const rect = zoneEl.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            tiltEl.style.setProperty("--sc-rx", `${58 - ny * 18}deg`);
+            tiltEl.style.setProperty("--sc-rz", `${-36 + nx * 24}deg`);
+          });
+        }
+      }
     })();
 
     /* =====================================================
-       4. SCROLL-LINKED WEB PUZZLE ASSEMBLY + REPLAY BUTTON
+       4. BENTO BLOCK 1: LIVE MORPHING MINI INTERFACE
        ===================================================== */
     (() => {
-      const stage = document.getElementById("scroll-puzzle-stage");
-      const pieceTop = document.getElementById("pz-piece-top");
-      const pieceLeft = document.getElementById("pz-piece-left");
-      const pieceRight = document.getElementById("pz-piece-right");
-      const pieceBottom = document.getElementById("pz-piece-bottom");
-      const flashEl = document.getElementById("puzzle-lock-flash");
-      const statusEl = document.getElementById("puzzle-assembly-status");
-      const replayBtn = document.getElementById("replay-puzzle-btn");
+      const dots = Array.from(document.querySelectorAll("[data-theme-idx]"));
+      const canvasBox = document.getElementById("ui-morph-canvas");
+      const pill = document.getElementById("ui-morph-pill");
+      const cta = document.getElementById("ui-morph-cta");
+      const bar1 = document.getElementById("ui-morph-bar1");
+      const card = document.getElementById("ui-morph-card");
 
-      if (!stage || !pieceTop || !pieceLeft || !pieceRight || !pieceBottom) return;
+      if (!canvasBox || dots.length === 0) return;
 
-      let wasLocked = false;
-      let manualOverride = false;
+      const themes = [
+        {
+          label: "SISTEMA VISUAL · AQUA",
+          border: "rgba(45, 212, 191, 0.35)",
+          pillBg: "rgba(45, 212, 191, 0.18)",
+          accent: "#2DD4BF",
+          radius: "16px",
+        },
+        {
+          label: "SISTEMA VISUAL · TURQUESA",
+          border: "rgba(6, 182, 212, 0.45)",
+          pillBg: "rgba(6, 182, 212, 0.18)",
+          accent: "#06B6D4",
+          radius: "24px",
+        },
+        {
+          label: "SISTEMA VISUAL · ESMERALDA",
+          border: "rgba(16, 185, 129, 0.45)",
+          pillBg: "rgba(16, 185, 129, 0.18)",
+          accent: "#10B981",
+          radius: "12px",
+        },
+      ];
 
-      const triggerAquaFlash = () => {
-        if (!flashEl) return;
-        flashEl.classList.remove("shockwave-active");
-        void flashEl.offsetWidth;
-        flashEl.classList.add("shockwave-active");
-      };
+      let currentTheme = 0;
 
-      const setPiecesProgress = (p) => {
-        // p = 0 (scattered) -> p = 1 (locked together)
-        const clamped = Math.max(0, Math.min(1, p));
-        const inv = 1 - clamped;
+      const setTheme = (idx) => {
+        currentTheme = idx;
+        const t = themes[idx];
+        canvasBox.style.borderColor = t.border;
+        canvasBox.style.borderRadius = t.radius;
+        if (pill) {
+          pill.textContent = t.label;
+          pill.style.backgroundColor = t.pillBg;
+          pill.style.color = t.accent;
+        }
+        if (cta) cta.style.backgroundColor = t.accent;
+        if (bar1) bar1.style.backgroundColor = t.accent;
+        if (card) {
+          card.style.borderColor = t.border;
+          card.style.backgroundColor = t.pillBg;
+          card.style.color = t.accent;
+        }
 
-        pieceTop.style.transform = `translate3d(0, ${-72 * inv}px, 0) rotate(${-3 * inv}deg)`;
-        pieceLeft.style.transform = `translate3d(${-85 * inv}px, 0, 0) rotate(${4 * inv}deg)`;
-        pieceRight.style.transform = `translate3d(${85 * inv}px, 0, 0) rotate(${-4 * inv}deg)`;
-        pieceBottom.style.transform = `translate3d(0, ${72 * inv}px, 0) rotate(${3 * inv}deg)`;
-
-        const pct = Math.round(clamped * 100);
-        const locked = clamped >= 0.94;
-
-        [pieceTop, pieceLeft, pieceRight, pieceBottom].forEach((el) => {
-          el.classList.toggle("piece-snapped", locked);
-          el.classList.toggle("border-solid", locked);
-          el.classList.toggle("border-dashed", !locked);
+        dots.forEach((d, i) => {
+          d.classList.toggle("ring-2", i === idx);
+          d.classList.toggle("ring-white/60", i === idx);
+          d.classList.toggle("opacity-50", i !== idx);
         });
+      };
 
-        if (statusEl) {
-          statusEl.textContent = locked
-            ? "✓ Piezas encajadas (100%)"
-            : `Progreso de encaje: ${pct}%`;
-        }
+      dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => setTheme(idx));
+      });
 
-        if (locked && !wasLocked) {
-          wasLocked = true;
-          triggerAquaFlash();
+      if (!prefersReducedMotion) {
+        setInterval(() => {
+          currentTheme = (currentTheme + 1) % themes.length;
+          setTheme(currentTheme);
+        }, 2400);
+      }
+    })();
+
+    /* =====================================================
+       5. BENTO BLOCK 3: CIRCULAR SPEEDOMETER (0 -> 100/100)
+       ===================================================== */
+    (() => {
+      const card = document.getElementById("speedometer-card");
+      const arc = document.getElementById("speedometer-arc");
+      const numEl = document.getElementById("speedometer-number");
+      if (!card || !arc || !numEl) return;
+
+      const circumference = 314.16;
+      let ran = false;
+
+      const animateGauge = () => {
+        if (ran) return;
+        ran = true;
+        const duration = 1600;
+        const start = performance.now();
+
+        const step = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 4);
+          const val = Math.round(eased * 100);
+          numEl.textContent = `${val}/100`;
+          arc.style.strokeDashoffset = String(circumference * (1 - eased));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting) {
+              animateGauge();
+              obs.disconnect();
+            }
+          },
+          { threshold: 0.35 }
+        );
+        obs.observe(card);
+      } else {
+        numEl.textContent = "100/100";
+        arc.style.strokeDashoffset = "0";
+      }
+    })();
+
+    /* =====================================================
+       6. SCROLL-LINKED PUZZLE ASSEMBLY + REPLAY
+       ===================================================== */
+    (() => {
+      const box = document.getElementById("scroll-puzzle-box");
+      const topP = document.getElementById("fly-top");
+      const leftP = document.getElementById("fly-left");
+      const rightP = document.getElementById("fly-right");
+      const botP = document.getElementById("fly-bottom");
+      const flash = document.getElementById("puzzle-aqua-flash");
+      const replayBtn = document.getElementById("replay-scroll-puzzle");
+
+      if (!box || !topP || !leftP || !rightP || !botP) return;
+
+      let lockedBefore = false;
+      let replaying = false;
+
+      const triggerFlash = () => {
+        if (!flash) return;
+        flash.classList.remove("lock-wave-run");
+        void flash.offsetWidth;
+        flash.classList.add("lock-wave-run");
+      };
+
+      const renderPuzzle = (progress) => {
+        const p = Math.max(0, Math.min(1, progress));
+        const inv = 1 - p;
+
+        topP.style.transform = `translate3d(0, ${-65 * inv}px, 0)`;
+        leftP.style.transform = `translate3d(${-75 * inv}px, 0, 0)`;
+        rightP.style.transform = `translate3d(${75 * inv}px, 0, 0)`;
+        botP.style.transform = `translate3d(0, ${65 * inv}px, 0)`;
+
+        const locked = p >= 0.94;
+        [topP, leftP, rightP, botP].forEach((el) => el.classList.toggle("pz-locked", locked));
+
+        if (locked && !lockedBefore) {
+          lockedBefore = true;
+          triggerFlash();
         } else if (!locked) {
-          wasLocked = false;
+          lockedBefore = false;
         }
       };
 
-      const updateOnScroll = () => {
-        if (manualOverride) return;
-        const rect = stage.getBoundingClientRect();
+      const onScroll = () => {
+        if (replaying) return;
+        const rect = box.getBoundingClientRect();
         const vh = window.innerHeight;
-        // Start assembling when top enters 88% of viewport, lock when center reaches 52%
-        const startY = vh * 0.9;
-        const endY = vh * 0.35;
-        const progress = (startY - rect.top) / (startY - endY);
-        setPiecesProgress(progress);
+        const p = (vh * 0.9 - rect.top) / (vh * 0.52);
+        renderPuzzle(p);
       };
 
-      window.addEventListener("scroll", updateOnScroll, { passive: true });
-      updateOnScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
 
       if (replayBtn) {
         replayBtn.addEventListener("click", () => {
-          manualOverride = true;
-          wasLocked = false;
-          setPiecesProgress(0);
+          replaying = true;
+          lockedBefore = false;
+          renderPuzzle(0);
           setTimeout(() => {
-            setPiecesProgress(1);
+            renderPuzzle(1);
             setTimeout(() => {
-              manualOverride = false;
-            }, 900);
-          }, 380);
+              replaying = false;
+            }, 850);
+          }, 350);
         });
       }
     })();
 
     /* =====================================================
-       5. PARALLAX FLOATING GEOMETRY + SPOTLIGHT + REVEAL
+       7. PROJECTS SHOWCASE: SCROLL ZOOM + 3D TILT + AUTO REEL
        ===================================================== */
     (() => {
-      const parallaxItems = Array.from(document.querySelectorAll(".parallax-float"));
-      if (parallaxItems.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        window.addEventListener("scroll", () => {
-          const scrollY = window.scrollY;
-          parallaxItems.forEach((el) => {
-            const speed = parseFloat(el.getAttribute("data-parallax-speed") || "0.1");
-            el.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
+      const items = Array.from(document.querySelectorAll(".project-scroll-item"));
+
+      // Scroll-driven subtle zoom & horizontal drift
+      if (items.length > 0 && !prefersReducedMotion) {
+        const updateProjectsScroll = () => {
+          const vh = window.innerHeight;
+          items.forEach((item) => {
+            const rect = item.getBoundingClientRect();
+            const center = rect.top + rect.height / 2;
+            const norm = Math.max(-1, Math.min(1, (center - vh / 2) / (vh * 0.75)));
+            const scale = 1 - Math.abs(norm) * 0.035;
+            const dir = parseFloat(item.getAttribute("data-scroll-dir") || "0");
+            const shiftX = norm * dir * 14;
+            item.style.transform = `translate3d(${shiftX}px, 0, 0) scale(${scale})`;
           });
-        }, { passive: true });
+        };
+
+        window.addEventListener("scroll", updateProjectsScroll, { passive: true });
+        updateProjectsScroll();
       }
 
-      document.querySelectorAll(".spotlight-card").forEach((card) => {
-        card.addEventListener("mousemove", (event) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
-          card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
-        });
-      });
+      // 3D Tilt on pointer hover
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".project-tilt-shell").forEach((shell) => {
+          shell.addEventListener("pointermove", (e) => {
+            const rect = shell.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            shell.style.transform = `perspective(1000px) rotateY(${nx * 6}deg) rotateX(${-ny * 6}deg)`;
+          });
 
-      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const obs = new IntersectionObserver((entries) => {
+          shell.addEventListener("pointerleave", () => {
+            shell.style.transform = "perspective(1000px) rotateY(0deg) rotateX(0deg)";
+          });
+        });
+      }
+
+      // Auto-rotating mini visual previews inside project browsers
+      if (!prefersReducedMotion) {
+        let reelTick = 0;
+        setInterval(() => {
+          reelTick = (reelTick + 1) % 2;
+          document.querySelectorAll(".reel-slide").forEach((slide) => {
+            const idx = parseInt(slide.getAttribute("data-reel") || "0", 10);
+            slide.style.opacity = idx === reelTick ? "1" : "0";
+          });
+        }, 3400);
+      }
+    })();
+
+    /* =====================================================
+       8. SPOTLIGHT HOVER & SECTION REVEAL
+       ===================================================== */
+    document.querySelectorAll(".glass-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const obs = new IntersectionObserver(
+        (entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-revealed");
+            entry.target.classList.add("is-visible");
             obs.unobserve(entry.target);
           });
-        }, { threshold: 0.08 });
-
-        document.querySelectorAll(".reveal-unfold").forEach((el) => obs.observe(el));
-      } else {
-        document.querySelectorAll(".reveal-unfold").forEach((el) => el.classList.add("is-revealed"));
-      }
-    })();
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll(".reveal-section").forEach((s) => obs.observe(s));
+    } else {
+      document.querySelectorAll(".reveal-section").forEach((s) => s.classList.add("is-visible"));
+    }
 
     /* =====================================================
-       6. INTERACTIVE PUZZLE CONTACT BUILDER (3 PIECES -> WHATSAPP)
+       9. CONTACTO TIPO PUZZLE (3 PIEZAS -> WHATSAPP)
        ===================================================== */
     (() => {
-      let piece1 = "Landing Page de Ventas";
-      let piece2 = "Agendador WhatsApp";
-      let piece3Name = "";
+      let piece1 = "Landing Page";
+      let piece2 = "Agente IA WhatsApp";
+      let piece3 = "";
 
-      const p1Buttons = Array.from(document.querySelectorAll("[data-piece-1]"));
-      const p2Buttons = Array.from(document.querySelectorAll("[data-piece-2]"));
-      const nameInput = document.getElementById("puzzle-client-name");
+      const p1Btns = Array.from(document.querySelectorAll(".p1-btn"));
+      const p2Btns = Array.from(document.querySelectorAll(".p2-btn"));
+      const nameInput = document.getElementById("p3-name-input");
+      const slot1Text = document.getElementById("slot-text-1");
+      const slot2Text = document.getElementById("slot-text-2");
+      const slot3Box = document.getElementById("slot-box-3");
+      const slot3Tag = document.getElementById("slot-tag-3");
+      const slot3Check = document.getElementById("slot-check-3");
+      const slot3Text = document.getElementById("slot-text-3");
+      const countBadge = document.getElementById("puzzle-board-count");
+      const waLinkEl = document.getElementById("p3-wa-link");
 
-      const slot1Val = document.getElementById("slot-1-value");
-      const slot2Val = document.getElementById("slot-2-value");
-      const slot3Box = document.getElementById("puzzle-slot-3");
-      const slot3Label = document.getElementById("slot-3-label");
-      const slot3Check = document.getElementById("slot-3-check");
-      const slot3Val = document.getElementById("slot-3-value");
-      const counterBadge = document.getElementById("board-counter-badge");
-      const livePreview = document.getElementById("live-wa-preview");
-      const waSubmitBtn = document.getElementById("puzzle-wa-submit");
-      const downloadBtn = document.getElementById("download-brief-btn");
-      const feedbackEl = document.getElementById("puzzle-feedback");
-
-      const retriggerBounce = (el) => {
+      const bounceSlot = (id) => {
+        const el = document.getElementById(id);
         if (!el) return;
-        el.classList.remove("slot-snapped");
+        el.classList.remove("contact-slot-active");
         void el.offsetWidth;
-        el.classList.add("slot-snapped");
+        el.classList.add("contact-slot-active");
       };
 
-      const buildWhatsAppMessage = () => {
-        const clientText = piece3Name.trim()
-          ? `Soy ${piece3Name.trim()}.`
-          : "Me gustaría cotizar este proyecto.";
+      const syncBoard = () => {
+        if (slot1Text) slot1Text.textContent = piece1;
+        if (slot2Text) slot2Text.textContent = piece2;
 
-        return [
-          "¡Hola equipo de CuatroWeb! 👋",
-          "Acabo de armar las 3 piezas de mi proyecto en su web:",
-          "",
-          `🧩 Pieza 1 (Tipo de Web): ${piece1}`,
-          `⚡ Pieza 2 (Superpoder IA / Sistema): ${piece2}`,
-          `👤 Pieza 3 (Cliente / Empresa): ${piece3Name.trim() || "Por confirmar"}`,
-          "",
-          `${clientText} ¿Podemos conversar sobre los siguientes pasos?`
-        ].join("\n");
-      };
-
-      const syncPuzzleState = () => {
-        if (slot1Val) slot1Val.textContent = piece1;
-        if (slot2Val) slot2Val.textContent = piece2;
-
-        const hasName = piece3Name.trim().length > 0;
-
-        if (slot3Box && slot3Label && slot3Check && slot3Val) {
+        const hasName = piece3.trim().length > 0;
+        if (slot3Box && slot3Tag && slot3Check && slot3Text) {
           if (hasName) {
-            slot3Box.classList.add("slot-snapped");
-            slot3Label.classList.remove("text-slate-400");
-            slot3Label.classList.add("text-[#10B981]");
-            slot3Check.textContent = "✓ ENCAJADA";
-            slot3Check.classList.remove("text-slate-500");
-            slot3Check.classList.add("text-[#2DD4BF]");
-            slot3Val.textContent = piece3Name.trim();
-            slot3Val.classList.remove("text-slate-400");
-            slot3Val.classList.add("text-white", "text-lg", "font-extrabold");
+            slot3Box.classList.add("contact-slot-active");
+            slot3Tag.classList.replace("text-slate-400", "text-emerald-400");
+            slot3Check.textContent = "✓";
+            slot3Check.classList.replace("text-slate-500", "text-[#2DD4BF]");
+            slot3Text.textContent = piece3.trim();
+            slot3Text.className = "mt-1.5 text-base font-bold text-white";
           } else {
-            slot3Box.classList.remove("slot-snapped");
-            slot3Label.classList.add("text-slate-400");
-            slot3Label.classList.remove("text-[#10B981]");
-            slot3Check.textContent = "PENDIENTE";
-            slot3Check.classList.add("text-slate-500");
-            slot3Check.classList.remove("text-[#2DD4BF]");
-            slot3Val.textContent = "Escribe tu nombre o empresa →";
-            slot3Val.classList.add("text-slate-400");
-            slot3Val.classList.remove("text-white", "text-lg", "font-extrabold");
+            slot3Box.classList.remove("contact-slot-active");
+            slot3Tag.classList.replace("text-emerald-400", "text-slate-400");
+            slot3Check.textContent = "…";
+            slot3Check.classList.replace("text-[#2DD4BF]", "text-slate-500");
+            slot3Text.textContent = "Ingresa tu nombre o empresa →";
+            slot3Text.className = "mt-1.5 text-sm font-semibold text-slate-400";
           }
         }
 
-        if (counterBadge) {
-          counterBadge.textContent = hasName
-            ? "✓ 3 / 3 PIEZAS ENCAJADAS"
-            : "2 / 3 PIEZAS LISTAS";
+        if (countBadge) {
+          countBadge.textContent = hasName ? "✓ 3 / 3 LISTAS" : "2 / 3 LISTAS";
         }
 
-        const msg = buildWhatsAppMessage();
-        if (livePreview) {
-          livePreview.textContent = `Hola CuatroWeb, armé mi proyecto: [${piece1}] + [${piece2}]${
-            hasName ? ` · Cliente: ${piece3Name.trim()}` : ""
-          }.`;
-        }
+        const msg = [
+          "¡Hola CuatroWeb! Armé mi proyecto en 3 piezas:",
+          "",
+          `• Tipo de Web: ${piece1}`,
+          `• Potenciador IA: ${piece2}`,
+          `• Cliente / Empresa: ${piece3.trim() || "Por confirmar"}`,
+        ].join("\n");
 
-        if (waSubmitBtn) {
+        if (waLinkEl) {
           const base = CUATROWEB_WA_NUMBER
             ? `https://wa.me/${CUATROWEB_WA_NUMBER}`
             : "https://wa.me/";
-          waSubmitBtn.href = `${base}?text=${encodeURIComponent(msg)}`;
+          waLinkEl.href = `${base}?text=${encodeURIComponent(msg)}`;
         }
       };
 
-      p1Buttons.forEach((btn) => {
+      p1Btns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          piece1 = btn.getAttribute("data-piece-1") || piece1;
-          p1Buttons.forEach((b) => {
+          piece1 = btn.getAttribute("data-p1") || piece1;
+          p1Btns.forEach((b) => {
             const active = b === btn;
-            b.classList.toggle("tile-selected", active);
-            const icon = b.querySelector("span:last-child");
-            if (icon) {
-              icon.classList.toggle("text-[#2DD4BF]", active);
-              icon.classList.toggle("text-slate-500", !active);
-            }
+            b.classList.toggle("border-[#2DD4BF]", active);
+            b.classList.toggle("bg-[#2DD4BF]/15", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("border-white/10", !active);
+            b.classList.toggle("bg-white/[0.02]", !active);
+            b.classList.toggle("text-slate-300", !active);
           });
-          retriggerBounce(document.getElementById("puzzle-slot-1"));
-          syncPuzzleState();
+          bounceSlot("slot-box-1");
+          syncBoard();
         });
       });
 
-      p2Buttons.forEach((btn) => {
+      p2Btns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          piece2 = btn.getAttribute("data-piece-2") || piece2;
-          p2Buttons.forEach((b) => {
+          piece2 = btn.getAttribute("data-p2") || piece2;
+          p2Btns.forEach((b) => {
             const active = b === btn;
-            b.classList.toggle("tile-selected", active);
-            const icon = b.querySelector("span:last-child");
-            if (icon) {
-              icon.classList.toggle("text-[#2DD4BF]", active);
-              icon.classList.toggle("text-slate-500", !active);
-            }
+            b.classList.toggle("border-[#2DD4BF]", active);
+            b.classList.toggle("bg-[#2DD4BF]/15", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("border-white/10", !active);
+            b.classList.toggle("bg-white/[0.02]", !active);
+            b.classList.toggle("text-slate-300", !active);
           });
-          retriggerBounce(document.getElementById("puzzle-slot-2"));
-          syncPuzzleState();
+          bounceSlot("slot-box-2");
+          syncBoard();
         });
       });
 
       if (nameInput) {
         nameInput.addEventListener("input", (e) => {
-          piece3Name = e.target.value;
-          syncPuzzleState();
+          piece3 = e.target.value;
+          syncBoard();
         });
       }
 
-      if (downloadBtn) {
-        downloadBtn.addEventListener("click", () => {
-          const content = [
-            "PROYECTO ENSAMBLADO — CUATROWEB",
-            "",
-            `PIEZA 1 (TIPO DE WEB): ${piece1}`,
-            `PIEZA 2 (SUPERPODER IA / SISTEMA): ${piece2}`,
-            `PIEZA 3 (NOMBRE / EMPRESA): ${piece3Name.trim() || "No especificado"}`
-          ].join("\n");
-
-          const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = "proyecto-cuatroweb.txt";
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-          if (feedbackEl) {
-            feedbackEl.textContent = "✓ Resumen descargado en proyecto-cuatroweb.txt";
-          }
-        });
-      }
-
-      syncPuzzleState();
+      syncBoard();
     })();
   </script>
 </body>
